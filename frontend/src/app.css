@@ -1,0 +1,33 @@
+
+:root {
+    --mosi-black: #000000;
+    --mosi-white: #FFFFFF;
+    --mosi-background: #CDCDCD;
+    --mosi-background-light: #efefef;
+    --mosi-content: #01B1AF;
+    --mosi-blue-light: #94e8e5;
+
+    --color-gray-1: #9c9c9c;
+    --color-gray-2: #e1e1e1;
+
+    font-size: 65.2%;
+}
+
+body {
+    font-size: 1.6rem;
+    min-height: 100dvh;
+}
+
+.form-control, .form-select, .form-textarea {
+    font-size: inherit !important;
+}
+
+.btn {
+    --bs-btn-font-size: 1.6rem;
+}
+
+h6 {
+    font-size: 1.4rem;
+}
+
+

@@ -1,0 +1,23 @@
+{
+	"name": "frontend",
+	"version": "0.0.1",
+	"private": true,
+	"scripts": {
+		"dev": "vite dev",
+		"dev:host": "vite dev --host",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^3.0.8",
+		"@sveltejs/kit": "^2.21.4",
+		"@sveltejs/vite-plugin-svelte": "^5.1.0",
+		"sign-language-widgets": "link:..\\..\\sign-language-widgets",
+		"svelte": "^5.34.1",
+		"svelte-check": "^4.2.1",
+		"vite": "^6.3.5"
+	},
+	"type": "module"
+}

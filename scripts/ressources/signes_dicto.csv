@@ -1,0 +1,4798 @@
+Name,French,
+0_1,"0, zéro"
+0_2,
+1_1,"1, un"
+1_an_1,1 an
+1_mois_1,
+1_mois_2,
+1_semaine_1,1 semaine
+1_semaine_2,
+10_1,"10, dix (1)"
+10_2,"10, dix (2)"
+100_1,"100, cent"
+1000_1,"1000, mille"
+10h_1,"à 10 heures, à 22 heures (1)"
+10h_2,"à 10 heures, à 22 heures (2)"
+11_1_A,"11, onze"
+11_1_B,"11, onze"
+110_1,"110, cent dix"
+11h_1,"à 11 heures, à 23 heures"
+11h_2,
+12_1_A,"12, douze"
+12_1_B,"12, douze"
+120_1,"120, cent vingt"
+13_1_A,"13, treize"
+13_1_B,"13, treize"
+13_2_A,"13, treize"
+13_2_B,"13, treize"
+130_1,"130, cent trente"
+14_1_A,"14, quatorze"
+14_1_B,"14, quatorze"
+140_1,"140, cent quarante"
+15_1_A,"15, quinze"
+15_1_B,"15, quinze"
+15_2,"15, quinze"
+150_1,"150, cent cinquante"
+16_1_A,"16, seize"
+16_1_B,"16, seize"
+16_2,"16, seize"
+160_1,"160, cent soixante"
+17_1_A,"17, dix-sept"
+17_1_B,"17, dix-sept"
+17_2,"17, dix-sept"
+170_1,"170, cent septante"
+18_1_A,"18, dix-huit"
+18_1_B,"18, dix-huit"
+18_2,"18, dix-huit"
+180_1,"180, cent quatre-vingts"
+19_1_A,"19, dix-neuf"
+19_1_B,"19, dix-neuf"
+19_2_A,"19, dix-neuf"
+19_2_B,"19, dix-neuf"
+19_3,"19, dix-neuf"
+19_4,"19, dix-neuf"
+190_1,"190, cent nonante"
+1h_1,"à 1 heure, à 13 heures"
+2_1,"2, deux"
+2_an_1,2 ans
+2_mois_1,
+2_mois_2,
+2_semaine_1,
+2_semaine_2,
+20_1,"20, vingt"
+20_2,
+200_1,"200, deux cents"
+2000_1,"2000, deux mille"
+2h_1,"à 2 heures, à 14 heures"
+3_1,"3, trois"
+3_2,"3, trois"
+3_an_1,3 ans
+3_an_2,
+3_jours_apres_1,3 jours après
+3_jours_avant_1,3 jours avant
+3_mois_1,
+3_mois_2,
+3_mois_3,
+3_semaine_1,
+3_semaine_2,
+30_1,"30, trente"
+30_2,"30, trente"
+30_3,"30, trente"
+300_1,"300, trois cents"
+300_2,"300, trois cents"
+3000_1,"3000, trois mille"
+3000_2,"3000, trois mille"
+3h_1,"à 3 heures, à 15 heures"
+3h_2,"à 3 heures, à 15 heures"
+4_1,"4, quatre"
+4_an_1,
+4_mois_1,
+4_mois_2,
+4_semaine_1,
+40_1,"40, quarante"
+400_1,"400, quatre cents"
+4000_1,"4000, quatre mille"
+4h_1,"à 4 heures, à 16 heures"
+5_1,"5, cinq"
+5_an_1,
+5_mois_1,
+5_mois_2,
+5_semaine_1,
+5_sens_1,5 sens
+50_1,"50, cinquante"
+500_1,"500, cinq cents"
+5000_1,"5000, cinq mille"
+5h_1,"à 5 heures, à 17 heures"
+6_1_A,"6, six"
+6_1_B,"6, six"
+6_mois_1,6 mois
+60_1,"60, soixante"
+600_1_A,"600, six cents"
+600_1_B,"600, six cents"
+6h_1,"à 6 heures, à 18 heures"
+7_1_A,"7, sept"
+7_1_B,"7, sept"
+7_2,"7, sept"
+7_mois_1,
+70_1,"70, septante"
+700_1_A,"700, sept cents"
+700_1_B,"700, sept cents"
+7h_1,"à 7 heures, à 19 heures"
+8_1_A,"8, huit"
+8_1_B,"8, huit"
+8_2,"8, huit"
+8_mois_1,
+80_1,"80, quatre-vingts"
+800_1_A,"800, huit cents"
+800_1_B,"800, huit cents"
+8h_1,"à 8 heures, à 20 heures"
+9_1_A,"9, neuf"
+9_1_B,"9, neuf"
+9_2_A,"9, neuf"
+9_2_B,"9, neuf"
+9_3,"9, neuf"
+9_mois_1,
+9_mois_2,
+90_1,"90, nonante"
+900_1_A,"900, neuf cents"
+900_1_B,"900, neuf cents"
+900_2_A,"900, neuf cents"
+900_2_B,"900, neuf cents"
+9h_1,"à 9 heures, à 21 heures"
+9h_2,"à 9 heures, à 21 heures"
+a_1_A,A (1)
+a_1_B,A (2)
+a_cote_de_1,
+a_cote_de_2,
+a_la_fin_1,à la fin
+a_mon_avis_1,"à mon avis, opinion"
+a_mon_tour_1,à mon tour
+a_partir_de_1,"à partir de, départ, désormais"
+a_partir_de_mtnt_1,à partir de maintenant
+a_son_avis_1,
+a_son_tour_1,à son tour
+a_suivre_1,"à suivre, suite"
+a_ton_avis_1,"à ton avis, opinion"
+a_ton_tour_1,à ton tour
+aarschot_ville_1,Aarschot (ville)
+abaisse_langue_1,abaisse-langue
+abandonner_1_A,"abandonner, démissionner"
+abces_corps_1,abcès (corps)
+abces_dent_1,abcès (dent)
+abeille_1,abeille
+abeille_2,
+abimer_1,abîmer (1)
+abimer_2,abîmer (2)
+abimer_3,
+abonnement_1,abonnement (1)
+abonnement_2,abonnement (2)
+aboyer_1,aboyer
+abricot_1,abricot (1)
+abricot_2,abricot (2)
+absent_1,"absent, manquer"
+absinthe_1,
+absorber_1,absorber
+academie_1,académie
+accelerer_1,"accélérer, dépêcher, fort, rapide, turbo, vite"
+accepter_1,"accepter, accorder (1)"
+accepter_2,"accepter, accorder (2)"
+acces_1,"accéder, accès"
+accessibilite_1,"accès, accessibilité"
+accident_1,accident
+accident_voiture_1_A,accident (véhicule terrestre)
+accord_1,"accorder, d’accord"
+accord_2,"accorder, d’accord"
+accordeon_1,accordéon
+accrocher_1_A,"accrocher, portemanteau (1)"
+accrocher_1_B,"accrocher, portemanteau (2)"
+accroitre_1,"accroître, améliorer, progresser (1)"
+accroitre_1_B,"accroître, améliorer, progresser (2)"
+accroitre_eco_1_A,"accumuler, accroître (quantité) (1)"
+accroitre_eco_1_B,"accumuler, accroître (quantité) (2)"
+accueil_1,accueil
+accueil_2,
+acheter_1,acheter
+acheter_2,
+acide_1,acide
+acide_2,
+acide_3,
+acompte_1,acompte
+acquerir_1,acquérir
+acteur_1,acteur (1)
+acteur_2,acteur (2)
+acteur_3,
+actionnaire_1,"actionnaire, coupon"
+activite_1,activité
+acupuncture_1,acupuncture
+adapter_1,adapter
+adjoint_1,"adjoint, assistant"
+adjoint_2,
+administration_1,administration
+adn_1,"ADN, génétique"
+ado_1_A,adolescence (1)
+ado_1_B,adolescence (2)
+adopter_1,adopter
+adorer_1,adorer
+adorer_2,
+adresse_1_A,adresse (1)
+adresse_1_B,adresse (2)
+adresse_1_C,adresse (3)
+adulte_1,
+adultere_1,adultère
+adultere_2,
+adversaire_1_A,"adversaire, contre, ennemi (1)"
+adversaire_1_B,"adversaire, contre, ennemi, opposer (2)"
+aerographe_1,aérographe
+affaire_1,affaire
+affaire_2,
+affiche_1_A,"affiche, poster"
+afghanistan_1,Afghanistan
+afghanistan_2,
+afrique_1,Afrique (1)
+afrique_2,Afrique (2)
+afrique_3,
+afrique_du_sud_1,Afrique du Sud (1)
+afrique_du_sud_2,Afrique du Sud (2)
+agacer_1,agacer (1)
+agacer_2,agacer (2)
+agence_1,agence
+agenouiller_1,agenouiller
+agglo_1,agglomération
+agneau_1,agneau
+agrafeuse_1,agrafeuse (1)
+agrafeuse_1_B,agrafeuse (2)
+agreable_1,agréable
+aider_1_A,"aider, au secours (1)"
+aider_1_B,"aider, au secours (2)"
+aigle_1,aigle
+ail_1,ail (1)
+ail_2,ail (2)
+aimer_1,aimer
+aimer_2,
+aimer_folie_1,aimer à la folie (1)
+aimer_folie_2,aimer à la folie (2)
+aimerpas_1,"aimer (ne pas), détester (1)"
+aimerpas_2,"aimer (ne pas), détester (2)"
+aimerpas_3,
+air_1,"aérer, air, frais, rafraîchir"
+ajouter_1,"ajouter, supplément"
+aka_1,AKA (Alphabet des Kinèmes Assistés)
+alarme_1,"alarme, alerte"
+alaska_1,Alaska (USA)
+albanie_1,Albanie
+albanie_2,
+albert_prenom_1,
+albert1_1,Albert Ier (roi de Belgique)
+albert2_1,
+alcool_1_A,alcool (1)
+alcool_1_B,alcool (2)
+aldi_magasin_1,Aldi (1)
+aldi_magasin_1_B,Aldi (2)
+alfa_romeo_1,Alfa romeo
+algerie_1,Algérie (1)
+algerie_2,Algérie (2)*
+algue_1,algue
+allaiter_1,allaiter
+allemagne_1,"Allemagne, allemand (2)"
+allemagne_2,"Allemagne, allemand (1)"
+allemagne_3,"Allemagne, allemand (3)*"
+aller_1,aller (1)
+aller_2,aller (2)
+aller_3,aller (3)
+allergie_1,allergie
+allergie_2,allergie
+allonger_1,allonger (repos)
+allumette_1,allumette
+alors_1_A,alors (1)
+alors_1_B,alors (2)
+alost_1,Alost (ville)
+alphabet_1,"alphabet, dactylologie, épeler"
+alzheimer_1,Alzheimer
+amande_1,
+ambassade_1_A,ambassade (2)
+ambassade_1_B,ambassade (1)
+ambassade_1_C,ambassade (3)
+ambiance_1,ambiance
+ambulance_1,
+ameliorer_1,"améliorer, mieux en mieux"
+amende_1,amende
+amer_1,amer (1)
+amer_2,amer (2)
+amerique_du_nord_1,Amérique du Nord
+amerique_du_sud_1,Amérique du Sud
+ami_1,"ami, amical, camarade, copain"
+ami_2_A,"ami, amical, camarade, copain"
+ami_2_B,"ami, amical, camarade, copain"
+ami_3,"ami, amical, camarade, copain"
+amortisseur_voiture_1,amortisseur (véhicule)
+amour_1,amour (1)
+amour_2,amour
+amsterdam_1,Amsterdam (Pays-Bas)
+amuser_1,amuser
+amuser_2_A,amuser
+amuser_2_B,amuser
+amuser_3,
+amygdale_1,enlever les amygdales
+an_1,an (âge)
+analyse_1,anaylser
+analyse_2,analyser
+ananas_1_A,ananas
+ananas_1_B,ananas
+ananas_2,ananas
+ananas_3,ananas
+ancien_1,ancien
+ancien_2,ancien
+andenne_ville_1,Andenne
+anderlecht_ville_1,Anderlecht
+anderlecht_ville_2,Anderlecht
+ane_1,âne
+ane_2,âne
+ange_1,ange
+ange_1_B,ange
+angleterre_1,"anglais, Angleterre, britannique, Royaume-Uni"
+angola_1,Angola
+animal_1,"animal, bête"
+animateur_1,"animateur, animation"
+anne_1,Anne
+annee_1,année
+anniversaire_1,"âge, anniversaire"
+anniversaire_2,anniversaire
+annoncer_1,"annoncer, déclarer"
+annuler_1,annuler
+anormal_1,anormal
+ans_annee_1,ans (année)
+antenne_1,"antenne, réseau (téléphonique)"
+antoing_ville_1,Antoing
+anvers_1_A,Anvers
+anvers_1_B,Anvers
+aout_1_A,août
+aout_1_B,août
+apercevoir_1_A,"apercevoir, remarquer"
+apercevoir_1_B,"apercevoir, remarquer"
+aperitif_1_A,apéritif
+aperitif_1_B,apéritif
+appareil_auditif_1_A,"appareil auditif, prothèse auditive"
+appareil_auditif_1_B,"appareil auditif, prothèse auditive"
+appartement_1,appartement
+appartenir_1,appartenir
+appeler_1,appeler (insistance sur l’actif)
+appeler_2,appeler (insistance sur le passif)
+appendice_1,appendice
+applaudir_1,"applaudir, bravo, félicitations"
+applaudir_2,"applaudir, bravo, félicitations"
+apporter_1,apporter
+apporter_1_B,apporter
+apprendre_1_A,apprendre
+apprendre_1_B,apprendre
+approcher_1,approcher
+approuver_1,
+apres_1,après
+apres_2_A,après
+apres_2_B,après
+apres_demain_1,après-demain
+apres_midi_1,après-midi
+apres_midi_2,après-midi
+apres_midi_3,après-midi
+apres_midi_4,
+apres_midi_5,
+apres_periode_1,après (période)
+arabe_1_A,arabe
+arabe_1_B,arabe
+arabie_saoudite_1,Arabie Saoudite
+arabie_saoudite_2,Arabie Saoudite
+araignee_1,araignée (2)
+araignee_2,araignée (3)*
+araignee_3,araignée (1)
+arbitre_1,"arbitre, siffler, sifflet (1)"
+arbitre_2,"arbitre, siffler, sifflet (2)"
+arbre_1,arbre
+arc_1_A,arc (1)
+arc_1_B,arc (2)
+arc_en_ciel_1_A,arc-en-ciel (1)
+arc_en_ciel_1_B,arc-en-ciel (2)
+architecte_1,architecte
+ardenne_ville_1,Ardenne
+argent_1,"argent, coût, monnaie, prix, sou, tarif"
+argent_matiere_1,argent (matière)
+argentine_1,Argentine
+argentine_2,Argentine
+argumenter_1,argumenter
+arlequin_1,Arlequin
+arlon_1,Arlon
+armee_1,"armée, militaire, soldat (1)"
+armee_1_B,"armée, militaire, soldat (2)"
+armenie_1,Arménie
+armoire_1,armoire (1)
+armoire_1_B,armoire (2)
+arobase_1,arobase
+arranger_1,arranger
+arret_bus_1,arrêt (transport en commun)
+arreter_1,arrêter (1)
+arreter_2,"arrêter (2), stopper"
+arriver_1,arriver (point de vue interne)
+arriver_2,arriver (point de vue externe)
+arroser_1,arroser
+arroser_tuyau_1,tuyau d’arrosage
+art_1,"art, artiste"
+artichaut_1,artichaut
+as_carte_1,as (jeu de cartes)
+ascenseur_1,ascenseur
+ascension_1,ascension
+asperge_1,asperge
+aspirer_1,"aspiration, aspirer"
+aspirer_2,"aspiration, aspirer"
+assemblee_1,assemblée
+assez_1_A,"assez, suffire"
+assez_1_B,"assez, suffire"
+assiette_1,assiette
+association_1,"association, société"
+assurance_1,assurance (1)
+assurance_2,assurance (2)
+asteroide_1,
+astronomie_1,"astronomie, télescope"
+ath_ville_1,Ath
+athenes_1,Athènes
+atome_1,
+attacher_1,"attacher, lacet, nouer (1)"
+attacher_1_B,"attacher, lacet, nouer (2)"
+attaquant_foot_1,attaquant (football)
+attendre_1,attendre
+attendre_2,attendre
+attendre_3,attendre
+attendre_longtemps_1,attendre longtemps
+attention_1,"attention, danger"
+attention_2,"attention, dangereux"
+attention_3,"attention, dangereux"
+atterrir_1,atterrir
+attirer_1,attirer
+attitude_1,attitude
+attraper_1,attraper
+au_7_ciel_1,
+au_revoir_1,au revoir
+au_revoir_2,au revoir 
+aubel_1,Aubel
+aubergine_1,aubergine
+aucun_1,aucun (1)
+aucun_2_A,aucun (2)
+aucun_2_B,aucun (3)
+aucun_3,"aucun, il n’y a pas (4)"
+aucun_4,"aucun, il n’y a pas (5)"
+auderghem_1,Auderghem (1)
+audi_1,Audi
+audi_2,
+audisme_1,audisme
+augmenter_1,"augmenter, élever"
+aujourdhui_1,"actuel, aujourd’hui, maintenant, présent"
+aussi_1,"aussi, même, pareil (1)"
+australie_1,Australie
+australie_2,Australie
+australie_3,Australie
+autisme_1,autisme
+automatique_1_A,automatique (1)
+automatique_1_B,automatique (2)
+automne_1,automne
+autonome_1,autonome
+autoroute_1_A,autoroute (1)
+autoroute_1_B,autoroute (2)
+autre_1,autre (1)
+autre_2,autre (2)
+autre_3,autre
+autre_theme_1,"à part ça, autre thème"
+autrefois_1_A,autrefois
+autrefois_1_B,autrefois
+autriche_1,Autriche
+autriche_2,Autriche
+autruche_1,autruche
+avaler_1,avaler
+avancer_1,avancer
+avant_1,avant
+avant_2,avant
+avant_3,avant 
+avant_4,avant
+avant_5,avant
+avant_6,avant 
+avant_hier_1,avant-hier
+avantage_1_A,avantage
+avare_1,"avare, radin"
+avatar_1,avatar
+avec_1,"avec, ensemble (1)"
+avec_2,avec (2)
+avenue_1_A,avenue
+avenue_1_B,avenue
+avertir_1,avertir
+aveugle_1,aveugle
+avion_1,avion (1)
+avion_2_A,avion (2)
+avion_2_B,avion (3)
+avocat_1,avocat
+avocat_fruit_1,avocat (fruit) (1)
+avocat_fruit_2,avocat (fruit) (2)
+avoir_1_A,"avoir, exister, il y a, là, posséder (1)"
+avoir_1_B,"avoir, exister, il y a, là, posséder (2)"
+avoir_air_1,avoir l’air
+avoir_envier_1,"avoir envie, vouloir (1)"
+avoir_paupiers_lourdes_1,avoir les paupières lourdes
+avorter_1,avorter
+avouer_1,avouer (1)
+avouer_2,avouer (2)
+avril_1,avril
+avril_2_A,avril
+avril_2_B,avril
+avril_2_C,avril
+avril_3_A,avril
+avril_3_B,avril
+awiph_1,AWIPH
+aywaille_ville_1,Aywaille
+b_1_A,B
+b_1_B,B
+babysitter_1,babysitter
+badminton_1,badminton
+baffle_1,"baffle, musique résonnante"
+bague_1_A,
+bague_1_B,
+baguette_magic_1,baguette (magique)
+bailler_1,bailler (1)
+bain_1,"bain, salle de bain (1)"
+baise_par_plusieurs_personnes_1,
+baiser_vulgaire_1,
+bal_1,"bal, boîte de nuit, discothèque (1)"
+balai_1,"balai, balayer"
+balancer_1,"balancer, peser"
+balancoire_1_A,balançoire (2)
+balancoire_1_B,balançoire (1)
+balayette_1,balayette
+bale_suisse_1,Bâle (Suisse)
+baleine_1,baleine
+bali_1,Bali (Indonésie)
+balle_1,balle (1)
+balle_2,balle (2)
+balle_fusil_1,"balle, cartouche (arme)"
+ballon_1,"balle (3), ballon de foot"
+banane_1,banane (2)
+banane_2,banane (1)
+banane_3,banane (3)
+banc_1,banc
+bande_rue_1,
+bandeau_1,bandeau
+banderole_1,banderole
+bangladesh_1,Bangladesh
+banque_1,"banque, compte (1)"
+banque_2,"banque, compte (2)"
+banquet_1,banquet (1)
+banquet_2_A,banquet (2)
+bapteme_1,
+bapteme_2_A,
+bapteme_2_B,
+bar_1,bar
+barbe_1_A,barbe (1)
+barbe_1_B,barbe (2)
+barbecue_1,barbecue (1)
+barbecue_2,barbecue (2)
+barcelone_1,"Barcelone (Espagne), catalan"
+barque_1,"barque, pagayer, ramer"
+barre_oblique_1,"barre oblique, diagonale, fraction"
+barrer_1,barrer (1)
+barrer_1_B,barrer (2)
+barriere_1,"barrière, douane, frontière"
+bas_1_A,bas (localisation) (1)
+bas_1_B,bas (localisation) (2)
+bas_collant_1,bas (vêtement)
+base_1_A,base
+base_ball_1,base-ball
+basket_1,basket-ball (1)
+basket_2,basket-ball (2)
+basket_3,basket-ball (3)
+bastogne_1,Bastogne
+bateau_1,
+bateau_2,
+bateau_speedster_1,
+battre_1,"bagarre, se battre"
+battre_jeu_1_A,battre (en jeu) (1)
+battre_jeu_1_B,battre (en jeu) (2)
+baudouin1_1,
+bavarder_1,
+bavarder_sourd_1,
+baver_1,
+baver_2,
+baver_3,
+bavoir_1,
+bavoir_1_B,
+bd_1,bande dessinée
+beau_1,"beau, joli, magnifique (1)"
+beau_2,"beau, joli, magnifique (2)"
+beaucoup_1,"beaucoup (1), trop"
+beaucoup_2,beaucoup (2)
+beaucoup_3,
+beaumont_ville_1,Beaumont
+bebe_1_A,bébé (1)
+bebe_2,bébé (2)
+bec_1,
+bechamel_1,
+beche_1,
+beige_1,
+belgique_1_A,Belgique (1)
+belgique_1_B,Belgique (2)
+belier_1,bélier
+benefice_1,bénéfice
+benin_1,Bénin
+bequille_1,béquille
+berchem_1_A,
+berchem_1_B,
+berlin_1,
+berne_ville_1,
+besoin_1,"besoin, nécessaire, utile, utiliser (1)"
+besoin_2,"besoin, nécessaire, utile, utiliser (2)"
+bete_1,
+beton_1,
+beurre_1,beurre (1)
+beurre_2,beurre (2)
+bhoutan_1,
+biberon_1,
+bible_1,
+biblio_1_A,bibliothèque
+biblio_1_B,bibliothèque
+bic_1,
+bic_2,
+biche_1,
+bielorussie_1,Biélorussie
+bien_1,bien (2)
+bien_2,bien (3)*
+bien_2_B,bien (1)
+bientot_1_A,à bientôt (1)
+bientot_1_B,à bientôt (2)
+bientot_2,à bientôt (3)*
+bientot_3,à bientôt (4)*
+biere_1,bière (1)
+biere_2,bière (2)
+bierset_ville_1,Bierset
+bikini_1,
+bilingue_1_A,
+bilingue_1_B,
+billet_1,
+binche_ville_1,
+biplan_avion_1,
+birmanie_1,
+biscuit_1,
+bisexuel_1,
+bisou_bouche_1,
+bisou_bouche_2,
+bisou_joue_1,
+bizarre_1,"bizarre, drôle, étrange (1)"
+blabla_1,
+blague_1,"blague (1), plaisanter (1)"
+blague_2,blague (histoire) (2)
+blague_3,
+blanc_1_A,blanc (1)
+blanc_1_B,blanc (2)
+blesser_1,blesser (1)
+blesser_2,blesser (2)
+bleu_1,bleu (1)
+bleu_2,bleu (2)*
+blond_1_A,blond (1)
+blond_1_B,blond (2)
+blond_2,blond (3)
+bloquer_1,"bloquer, coincer (1)"
+bloquer_2,"bloquer, coincer (2)"
+bmw_1,
+boeuf_1,
+boire_1,
+boire_bcp_alcool_1,boire (beaucoup d’alcool)
+bois_1,
+bois_1_B,
+bois_2,
+boisson_1,
+boite_1,
+boiter_1,
+bol_1,
+bolivie_1,
+bolivie_2,
+bolognaise_1,
+bombarder_1_A,bombarder (1)
+bombarder_1_B,bombarder (2)
+bombarder_2,bombarder (3)
+bombe_exp_1,
+bombe_exp_2,
+bon_1,
+bon_2,
+bon_coeur_1,
+bonbon_1,
+bonbon_2,
+bonjour_1,
+bonjour_2,
+bonnet_1,
+bonsoir_1,
+bordeaux_1,
+bordeaux_ville_1,
+bosnie_1,
+bossu_1_A,
+bossu_1_B,
+boston_1,
+botte_1,
+bouche_1,bouche
+bouche_probleme_1,
+boucherie_1_A,"abattoir, boucher, boucherie (2)"
+boucherie_1_B,"abattoir, boucher, boucherie (1)"
+boucle_oreille_1,
+boucle_oreille_1_B,
+boucle_oreille_1_C,
+bouddha_1_A,
+bouddha_1_B,
+boudin_1,boudin
+bouge_ville_1,Bouge (ville)
+bouger_1,"action, bouger (1)"
+bouger_2,bouger (2)
+bougie_1,bougie (1)
+bougie_2,bougie (2)
+bouillir_1,bouillir
+boulanger_1,"boulanger, boulangerie"
+bouleau_1,bouleau (1)
+bouleau_2,
+boulevard_1,boulevard
+bourgmestre_1,"bourgmestre, maire"
+bourse_1,bourse (1)
+bourse_2,bourse (2)
+bout_1,"à bout, à fond, jusqu’au bout"
+bouteille_1,bouteille (1)
+bouteille_2,bouteille (2)
+bouton_1,bouton
+bouton_vetement_1,bouton (vêtement)
+bowling_1,
+boxe_1_A,
+braille_1,
+braille_1_B,
+braine_le_comte_ville_1,
+branche_1,
+bras_1,
+bras_honneur_1,
+brassard_1,
+bratislava_slovaquie_1,
+bresil_1,
+bresil_2,
+bresil_3,
+bricoler_1,
+brique_1,
+briquet_1,
+brochette_1_A,brochette
+brocoli_1,brocoli
+bronzage_1,bronzage
+bronzer_1_A,bronzer (1)
+bronzer_1_B,bronzer (2)
+brossedent_1,brosse à dents (1)
+brossedent_2,brosse à dents (2)
+brossedentelec_1,brosse à dent électrique
+brouette_1,brouette
+brouillard_1,brouillard
+brouillon_1,brouillon
+broyer_1,broyer
+bruce_lee_1,Bruce Lee
+bruges_1_A,Bruges (1)
+bruges_1_B,Bruges (2)
+bruit_1,"bruit, son (bruitage) (2)"
+bruit_2,"bruit, son (bruitage) (3)"
+bruit_3,"bruit, son (bruitage) (1)"
+bruler_1,"brûler, flambe, incendie"
+brun_1,brun (1)
+brun_2,brun (2)
+brun_3,brun (3)
+brushing_1,brushing
+bruxelles_1_A,Bruxelles (1)
+bruxelles_1_B,Bruxelles (2)
+buanderie_1,buanderie
+buffet_1,buffet
+buffle_1,buffle
+bulgarie_1,Bulgarie (1)
+bulldozer_1,bulldozer
+bulletin_1,bulletin (1)
+bulletin_2,bulletin (2)*
+bureau_1,bureau (1)
+bureau_2,bureau (2)
+bureau_3,bureau (3)
+burkina_faso_1,Burkina Faso
+bus_1,"autobus, bus (1)"
+bus_2,"autobus, bus (3)*"
+bus_3,"autobus, bus (2)"
+c_1,C
+c_est_1,"c’est, il s’agit de"
+c_est_la_vie_1,
+c_est_la_vie_2,
+c_est_tout_1,c’est tout
+ca_1,conseil d’administration (CA)
+ca_arrive_1,ça arrive
+ca_coute_les_yeux_de_la_tete_1,ça coûte les yeux de la tête
+ca_monte_ca_descend_1,ça monte et ça descend
+ca_ne_va_pas_1,"ça ne marche pas, ça ne va pas"
+ca_ne_veut_pas_la_peine_1,ça ne veut pas la peine
+ca_va_1,ça-va
+ca_veut_dire_1,"ça veut dire, cela signifie que, c’est à dire que"
+ca_veut_dire_2,
+cabine_1,
+caca_1,"caca, crotte, selle"
+cacao_1,cacao (5)*
+cacao_2,cacao (1)
+cacao_3,cacao (2)
+cacao_4,cacao (3)
+cacao_5,cacao (4)
+cacher_1,
+cacher_2,
+cactus_1,
+cadeau_1,
+cadeau_2,
+cadenas_1,
+cafe_1,café
+cafe_lieu_1,café (lieu) (2)
+cafe_lieu_2,café (lieu) (1)
+cafetiere_1_A,
+cafetiere_1_B,
+cage_grand_1,cage (point de vue interne)
+cage_petit_1,cage (point de vue externe)
+cagoule_1,cagoule
+cahier_1,
+caisse_1_A,
+caissiere_1,
+calculatrice_1,
+calculer_1,
+calculer_2,
+calculer_3,
+calculer_4,
+calendrier_1,
+californie_1,
+calin_1,
+calme_1,
+calme_1_B,
+cambodge_1,
+camera_1,
+camion_1_A,camion
+camion_1_B,camion
+camion_2,camion
+camion_3,camion
+canada_1,Canada (1)
+canada_2,Canada (2)
+canada_3,Canada (3)*
+canal_eau_1,
+canard_1_A,canard (1)
+canard_2,canard (2)
+canard_3,canard (3)
+canari_1,canari
+cancer_maladie_1,Cancer (maladie) (1)
+cancer_maladie_2,Cancer (maladie) (2)
+candidature_1,candidature
+canif_1,canif
+cannabis_joint_1,"cannabis, joint"
+canon_1_A,canon (1)
+canon_1_B,canon (2)
+canon_marque_1,Canon (marque)
+capable_1,
+capacite_1,
+capitaine_foot_1,
+capitale_1,
+capitale_1_B,
+capitulation_1,
+car_1,autocar
+caracas_venezuela_1,Caracas (Venezuela)
+caractere_1,caractère
+caravane_1,caravane
+caresser_1,
+caresser_2,
+carnaval_1,
+carotte_1,
+carreau_1,
+carrefour_1,
+carrefour_magasin_1,
+carrefour_magasin_2,
+cartable_1,
+carte_1,
+carte_d_identite_1,
+carte_jeu_1_A,
+carton_1,
+carton_2,
+carton_3,
+cash_1,
+casque_moto_1,
+casquette_1,
+casquette_2,
+casser_1,
+casser_2,
+casser_3,
+casserole_1,
+catastrophe_1,
+catch_1,
+catherine_1,
+catholique_1,
+cauchemar_1,
+cave_1,
+cave_2,
+cd_1,
+ceb_1,CEB
+ceder_voiture_1,
+ceinture_1,
+ceinture_securite_1,
+celebrite_1_A,
+celibataire_1,
+celibataire_2,
+centime_1,
+centime_1_B,
+centime_2,
+centime_3,
+centimetre_1,
+centimetre_2,
+centre_1_A,
+centre_1_B,
+cerf_1,
+cerf_volant_1,
+cerise_1,
+cerise_2,
+cerner_1,
+cerner_police_1,
+certain_1,
+certain_2,
+certificat_1_A,
+certificat_1_B,
+cerveau_1_A,
+cerveau_1_B,
+cesarienne_1,
+chagrin_1,
+chagrin_2,
+chaine_1,
+chaine_tv_1,
+chaise_1,
+chaise_2,
+chaise_monte_escalier_1,
+chambre_1,
+chambre_2,
+chameau_1,
+chamois_1,
+champagne_1,
+champignon_1,
+champion_1,
+champion_2,
+champion_magasin_1,
+champion_ville_1,
+chance_1,
+chandeleur_1,
+changer_1,changer
+changer_2,changer
+changer_3,changer
+changer_4,changer
+changer_5,changer
+changer_avis_1_A,
+changer_avis_1_B,
+changer_avis_2,
+chanter_1,
+chanter_2,
+chape_1,
+chapeau_1,
+chaperon_1,
+chapitre_1,
+chapitre_2,
+chaplin_charles_1,
+chaplin_charles_2,
+chaque_1,
+chaque_annee_1,
+charbon_1,
+charger_1,
+charger_1_B,
+chargeur_1,
+chariot_1,
+charite_1,
+charleroi_1,
+charleroi_1_B,
+charrette_1,
+chasse_eau_1,
+chasse_eau_2,
+chasseur_1,
+chasseur_2,
+chat_1_A,
+chat_1_B,
+chataigne_1,
+chateau_1,
+chateau_2,
+chatouiller_1,
+chaud_1,
+chaud_lapin_1,
+chauffage_1,
+chaussee_1,
+chaussette_1,
+chaussette_2,
+chaussette_3,
+chaussure_1,
+chauve_1,
+chauve_2,
+chef_1,
+chef_2,
+chef_3_A,
+chef_3_B,
+chef_4,
+chemin_1,
+chemin_2,
+cheminee_1,
+chemise_1_A,
+chemise_1_B,
+chemise_2,
+chene_1,
+chenille_1,
+cheque_1,
+cher_1_A,
+cher_1_B,
+cher_2,
+cher_3,
+chercher_1,
+cheval_1,
+cheval_2,
+cheval_3,
+cheval_4,
+cheveux_1,
+chevre_1,
+chevre_2,
+chevre_3,
+chewing_gum_1,
+chiant_1,
+chiant_2,
+chiant_3,
+chic_1,
+chic_2,
+chicon_1,
+chien_1,
+chien_2,
+chien_3,
+chien_4,
+chievres_ville_1,
+chiffre_1,
+chili_1,
+chimie_1,
+chine_1,
+chine_2,
+chiny_ville_1,
+chips_1,
+chips_2,
+chique_1,
+chisinau_moldavie_1,
+chocolat_1_A,
+chocolat_1_B,
+chocolat_1_C,
+chocolat_2,
+chocolat_3,
+chocolat_4_A,
+chocolat_4_B,
+choisir_1,
+chomage_1_A,
+chomage_1_B,
+chomage_1_C,
+choquer_1,
+chose_1,
+choubxl_1,
+chouette_1,
+choufleur_1,
+christophe_1,
+chuchoter_entendant_1,
+chuchoter_sourd_1,
+chut_1,
+chypre_1,
+cible_1,
+ciel_1,
+cigare_1,
+cigarette_1,
+cigogne_1,
+cinema_1,
+cinema_2,
+cinema_3,
+ciney_ville_1,
+cinquieme_1,
+circulation_deux_sens_1,
+circulation_deux_sens_2,
+circulation_sanguine_1,
+cirque_1,
+cirque_2,
+ciseaux_1,
+citadelle_1,
+citadelle_2,
+citroen_1,
+citroen_2_A,
+citroen_2_B,
+citron_1_A,
+citron_1_B,
+citron_2,
+civil_1,
+civil_2,
+clair_1,
+clair_ls_1_A,
+clair_ls_1_B,
+claquer_fatiguer_1,
+clarinette_1,
+classe_1,
+classe_2,
+classificateur_1,
+classique_1,
+clavier_1,
+cle_1,
+cle_2,
+cle_asbl_1,LA Clé asbl
+clenche_1,
+client_1_A,
+client_1_B,
+client_2,
+cligner_oeil_1,cligner l’oeil
+cliquer_1,
+cloche_1,
+cloture_1,
+clou_1,
+club_1,
+club_2,membre
+cobra_1,
+cobra_2,
+coca_1,
+cocaine_1,
+coccinelle_1,
+cochon_1,
+cochon_sale_1,
+cochonnerie_1,
+cocktail_1,
+coda_1,
+coda_2,
+coda_3,
+coeur_1,
+coffre_1,
+coffre_banque_1,
+cognac_1,
+cogner_1,
+coiffeur_1_A,
+coiffeur_1_B,
+coin_1,
+coin_2,
+col_romain_1,col romain
+colere_1,
+colere_2,
+colere_3,
+colere_4,
+collection_1,
+collection_2,
+collection_groupe_1,
+collegue_1,
+coller_1,
+coller_2,
+coller_3,
+collier_1,
+colloque_1,
+cologne_1,
+cologne_1_B,
+cologne_2,
+colombe_1,
+colombie_1_A,
+colombie_1_B,
+colombie_2,
+colruyt_1,
+colruyt_2,
+coma_1,
+coma_2,
+combattre_1_A,
+combattre_1_B,
+combien_1,
+comedie_1,
+comedie_2,
+comete_1,
+comite_1,
+commander_1,
+comme_1,
+comme_ca_1,
+commencer_1,
+commencer_2,
+comment_1_A,
+comment_1_B,
+commerce_1,
+commissaire_1,
+commissaire_police_1,
+commission_1,
+commode_1,
+commun_1,
+communaute_1,
+commune_1,
+commune_1_B,
+communion_1,
+communion_2,
+communion_3,
+communion_4,
+communiquer_1,
+communiquer_dur_1,
+communiquer_malentendu_1,
+comparer_1,
+compas_1,
+competence_1,
+competition_1,
+complementaire_1,
+complet_1_A,
+complet_1_B,
+complet_2,
+complique_1,
+comportement_1,comportement
+compote_1,
+comprendre_1,
+comprendre_contenu_1,
+comprendre_contenu_2,
+comptable_1_A,
+comptable_1_B,
+con_1,
+con_2,
+con_3,
+concept_1,
+concierge_1,
+concierge_2,
+conclure_1,
+concombre_1,
+concret_1,
+condition_1,
+conduire_1,
+conduireqq1_1,
+conference_1,
+conference_2,
+confiance_1,
+configuration_1,
+confiture_1,
+confondre_1_A,
+confondre_1_B,
+confortable_1,
+conge_1,
+conge_2,
+conge_3,
+congo_1,
+congo_2,
+conjugaison_1,
+connaitre_1,
+conseiller_1,
+consequence_1,
+conserve_1,
+conserver_1_A,
+conserver_1_B,
+consommer_1,
+consonne_1,
+construire_1_A,
+construire_1_B,
+consulter_1,
+contacter_1,contacter
+contacter_2,contacter
+contaction_enceinte_1,
+conte_1_A,
+conte_1_B,
+contenir_1,
+content_1,
+contexte_1,
+continent_1,
+continuer_1,
+continuer_2,
+continuer_3,
+contourner_1,
+contraction_1,
+contraire_1,
+contre_detester_1,
+convaincre_1,
+convenir_1,
+convoquer_1,
+cool_1,
+copenhague_1,
+copier_1,
+copier_objet_1,
+coq_1,
+coq_1_B,
+corbeau_1,
+corde_1,
+corde_2,
+corde_a_sauter_1,
+cordonnier_1,
+coreenord_1,
+coreesud_1,
+corps_1,
+corpus_1,
+corriger_1,
+corse_france_1,
+costarica_1,
+cote_d_ivoire_1,
+cote_os_1,
+cotisation_1,
+cotiser_1,
+coton_tige_1,
+cou_1,
+coude_1,
+coudre_1,
+couler_1,
+couler_2,
+couler_bateau_1,
+couleur_1_A,
+couleur_1_B,
+couleur_2,
+couloir_1_A,
+couloir_1_B,
+coupable_1,
+coupe_1,
+couper_cheveux_1,
+couper_ongles_1,
+couple_1,
+couple_2,
+courage_1,
+courage_2,
+courage_3,
+courgette_1,
+courir_1,
+courir_2,
+couronne_1,
+cours_1,
+course_1,
+courses_1,
+courses_2,
+court_1,
+courtrai_1,
+couscous_1,
+couscous_2,
+cousin_1,
+cousin_2,
+cousine_1,
+coussin_1,
+couteau_1,
+couverture_1,
+couverture_livre_1,
+cow_boy_1,
+cow_boy_2,
+crabe_1,
+cracher_1,
+craie_1,
+craie_2,
+crampe_1,
+crampon_1,
+cravate_1_A,
+cravate_1_B,
+crayon_1,
+crayon_2,
+crayon_3,
+creche_1,
+creeasbl_1_A,
+creeasbl_1_B,
+creer_1,
+creme_1,
+creme_2,
+creme_chantilly_1,
+crepe_1,
+crever_objet_1,
+crever_pneu_1,
+crevette_1,
+crier_1_A,
+crier_1_B,
+crier_2_A,
+crier_2_B,
+crier_3,
+crise_argent_1,"crise, serrer la ceinture (finance)"
+crise_coeur_1,crise cardiaque
+crise_dispute_1,"bouleversement, chaos, crise, révolution"
+crise_dispute_2,crise (disputer) (1)
+crise_disputer_3,crise (disputer) (2)
+critiquer_1,
+croatie_1,
+crocheter_1,
+crocodile_1,
+croire_1,
+croire_2,
+croiser_1,
+croiser_doigts_1,
+croix_1,
+croque_madame_1,
+croque_monsieur_1,
+croquer_1,
+croquer_2,
+croquette_1,
+cross_fitness_1,
+cuba_1,
+cuba_2,
+cube_1,
+cuillere_1,
+cuir_1,
+cuir_2,
+cuire_1,
+cuire_2,
+cuisine_1,
+cuisine_2,
+cuisiner_1,
+culotte_1,
+culotte_2,
+culture_1,
+cunnilingus_1,
+cunnilingus_2,
+cunnilingus_3,
+curieux_1,
+curieux_2,
+cv_1,
+cycle_groupe_1,
+cycle_nature_1,
+cygne_1,
+d_1_A,D
+d_1_B,D
+d_1_C,D
+d1h_1,
+d2h_1,
+d3h_1,
+d3h_2,
+d4h_1,
+d5h_1,
+d6h_1,
+d7h_1,
+d8h_1,
+d9h_1,
+d9h_2,
+danemark_1,
+daniel_prenom_1,
+dans_1,
+danser_1,
+danser_2,
+date_1,
+dauphin_1,
+david_1_A,
+de_1,
+de_brouckere_1,
+debarrasser_1,
+debout_1,
+debout_2,
+debrouiller_1,
+decapitation_1,
+decapsuleur_1,
+decembre_1,
+decembre_2,
+decembre_3,
+decembre_4,
+decevoir_1,
+dechirer_1_A,
+dechirer_1_B,
+decider_1,
+decimetre_dm_1,
+decoller_1,
+decolletee_1,
+decolletee_2,
+decorer_1,
+decouper_1,
+decouverte_1,
+decouvrir_1,
+decu_1,
+defaut_objet_1,
+defendre_1,
+defenseur_foot_1,
+definition_1,
+definition_2,
+definition_3,
+degager_1,
+degouter_1,
+degre_descend_1,
+degre_monte_1,
+degueulasse_1,
+degueulasse_1_B,
+deguster_1,
+deguster_2,
+dehors_1,
+dehors_2,
+deja_1_A,
+deja_1_B,
+delhaize_1,
+delhi_1,
+delicieux_1_A,
+delicieux_1_B,
+delicieux_2,
+demain_1_A,
+demain_1_B,
+demander_1_A,
+demander_1_B,
+demander_2,
+demanger_1,
+demarreur_voiture_1,
+demenager_1,
+demi_1,"demi, moitie"
+demi_heure_1,
+demissionner_1,
+democratie_1,
+demolir_1,
+demolir_2,
+dent_1,
+dentifrice_1,
+dentiste_1,
+dentiste_2,
+dents_requin_1,
+deontologie_1,
+depanneuse_1,dépanneuse
+depasser_1,dépasser
+depasser_plus_1,dépasser (plus)
+depecher_1_A,se dépêcher (1)
+depecher_1_B,se dépêcher (2)
+dependance_1,"addiction, dépendance"
+dependre_1,dépendre
+depenser_1,"dépenser, frais (finance)"
+deposer_1,déposer
+deposer_2,
+depoussierer_1,dépoussiérer
+depression_1_A,dépression (1)
+depression_1_B,dépression (2)
+depression_1_C,dépression (3)
+depuis_1,
+depuis_2,
+deranger_1,
+dernier_1,
+dernier_2,
+dernier_3,
+derriere_1_A,
+derriere_1_B,
+derriere_2,
+des_fois_1,
+descendre_1,
+descendre_2,
+desert_1,
+deshabiller_1,
+desirer_1,
+desobeir_1,
+desole_1,
+desordre_1,
+desordre_2,
+dessert_1,
+dessert_2,
+dessin_anime_1,
+dessiner_1,
+dessiner_2,
+dessiner_3,
+dessous_1,
+dessous_1_B,
+dessus_1,
+detail_1,
+dette_1,
+deux_point_1,
+deuxieme_1,
+devant_1,
+developper_1,
+developper_photo_1,
+devenir_1,
+devisager_1,
+devoirs_1_A,
+devoirs_1_B,
+devoirs_2,
+diabete_1,
+diabete_2,
+diable_1,
+diamant_1,
+diapositive_1,
+dictature_1,
+dictee_1_A,
+dictee_1_B,
+dictionnaire_1,
+dictionnaire_2,
+diest_ville_1,Diest
+dieu_1,
+different_1,
+difficile_1,
+difficile_2,
+difficile_3,
+diffuser_1,
+digerer_1,
+digerer_2,
+dimanche_1,
+diminuer_1,
+diminuer_2,
+diminuer_3,
+diminuer_4,
+diminuer_5,
+dinant_ville_1,
+dindon_1,
+dindon_2,
+dinosaure_1,
+dinosaure_2,
+diplome_1_A,
+diplome_1_B,
+diplome_2,
+dire_1,
+dire_2,
+directeur_1,
+directeur_2,
+discrimination_1,
+discrimination_2,
+discuter_1,
+disney_1,
+dison_verviers_1,
+disparaitre_1,
+disputer_1,
+disque_dur_1_A,
+disque_dur_1_B,
+divers_1,
+divers_2,
+divers_3,
+diviser_1_A,
+diviser_1_B,
+diviser_2,
+divorcer_1,
+djibouti_1,
+docteur_1,
+docteur_2_A,
+docteur_2_B,
+docteur_2_C,
+doigt_1,
+doigt_honneur_1,
+dollar_1,
+dollar_2,
+domino_1,
+dommage_1,
+don_1,
+don_2,
+donner_1,
+doodle_1,
+dormir_1,
+dos_1,
+dos_2,
+dos_3,
+dossier_1,
+double_1,
+double_2,
+double_tennis_1,
+douche_1,
+doux_1,
+dracula_1,
+dragon_1,
+dragon_ball_1,
+draguer_1,
+drapeau_1,
+dreamland_1,
+dressing_1,
+drogue_1_A,
+drogue_1_B,
+droit_1,
+droit_2,
+droite_1,
+droite_2,
+droite_coderoute_1,
+droitier_1,
+ds1an_1,
+ds2an_1,
+ds3an_1,
+ds3an_2,
+ds4an_1,
+ds5an_1,
+dur_1,
+dur_2_A,
+dur_2_B,
+durbuy_1,
+durbuy_2,
+durer_1,
+dvd_1,
+dynamique_1,
+e_1_A,E
+e_1_B,E
+e_2,E
+eau_1,
+eau_2,
+ebay_1,
+ebola_1,
+echanger_1,
+echangiste_1,
+echarpe_1,
+echasseur_1,
+echelle_1,
+echographie_1,
+eclipse_1,
+eclipse_2,
+ecluse_1,
+ecole_1,
+ecole_2,
+ecole_3,
+ecologie_1,
+economie_1,
+economie_2,
+ecosse_1,
+ecouter_1,
+ecouter_entendre_1,
+ecraser_1,
+ecraser_2,
+ecrire_1_A,
+ecrire_1_B,
+ecureuil_1,
+edition_1,
+educateur_1_A,
+educateur_1_B,
+effacer_1_A,
+effacer_1_B,
+effort_1,
+egal_1,
+eghezee_ville_1,
+eglise_1,
+egoiste_1_A,
+egoiste_1_B,
+egoiste_2,
+egorger_1,
+egratignure_1,
+egypte_1,
+egypte_2,
+egypte_3,
+ejaculation_1,
+elan_1,
+elastique_1_A,
+elastique_1_B,
+electricite_1,
+electricite_2,
+electricite_3,
+electron_1,
+elephant_1,
+eleve_1,
+elever_1,
+elfe_1,
+elire_1,
+elvis_presley_1,
+elvis_presley_2,
+embetant_1,
+embouteillage_1,
+embouteillage_2,
+embrasser_1,
+embrasser_2,
+emission_1,
+emission_2,
+empereur_1,
+emplacement_1,
+employe_1,
+employer_1,
+en_forme_1,
+en_voie_de_1,
+enceinte_1,
+enceinte_1_B,
+enceinte_1_C,
+encore_1,
+encore_1_B,
+encore_pas_1,
+encourager_1,
+encre_1,
+enculer_1,
+enculer_2,
+enculer_3,
+endormir_1,
+enfant_1,
+enfant_1_B,
+enfin_1,
+enfin_2,
+engager_1,
+enlever_1,
+enlever_2,
+enlever_3,
+ennuyer_1,
+enqueter_1,
+enregistrer_1_A,
+enregistrer_1_B,
+enseignement_1,
+enseigner_1,
+enseigner_2,
+ensemble_long_1,
+ensuite_1,
+entendant_1,
+entendre_1,
+entendre_2,
+entendre_apprendre_1,entendre dire
+entendre_apprendre_2,
+enterrement_1,
+enterrement_2,
+entourer_1,
+entre_1,
+entre_2,
+entree_1,
+entrer_1,
+envahir_1,
+enveloppe_1,
+environ_1_A,
+environ_1_B,
+environnement_1,
+envoyer_1,
+envoyer_message_1,
+epais_1_A,
+epais_1_B,
+epaule_1,
+epinard_1,
+eponge_1,
+epoque_1,
+equateur_1,
+equateur_terrestre_1,
+equilibre_1,
+equilibre_2,
+equipe_1,
+equipe_2,
+equitation_1,
+erable_1,
+erotique_1,
+escalade_1,
+escalade_ennui_1,
+escalier_1,
+escargot_1,
+escargot_2,
+esclave_1,
+escrime_1,
+espagne_1,
+esperer_1,
+espion_1,
+espion_2,
+esprit_1,
+essayer_1,
+essayer_2,
+essence_1_A,
+essence_1_B,
+essence_1_C,
+est_1,
+est_2,
+estomac_1,
+estomac_2,
+estonie_1,
+etage_1_A,
+etage_1_B,
+etagere_1,
+ete_1,
+eteindre_1,
+eteindre_2,
+eternuer_1,
+eternuer_2,
+ethiopie_1,
+etiquette_1,
+etiquette_personne_1,
+etiquette_personne_2,
+etoile_1_A,
+etoile_1_B,
+etoile_2,
+etoile_filante_1,
+etoile_resto_1,
+etonner_1,
+etonner_2,
+etouffer_1,
+etouffer_2,
+etourdissement_1,
+etranger_1,
+etterbeek_1,
+etudier_1,
+etudier_2,
+etudier_3,
+etymologie_1,
+eupen_1,
+euro_1,
+europe_1,
+europe_2,
+europe_3,
+eux_1,
+evaluation_1,
+evaluation_2,
+evanouir_1,
+evenement_1,
+eveque_1,
+evere_1,
+evere_2,
+eviter_1,
+exagerer_1,
+exagerer_2,
+examen_1,
+excel_1,
+exclamer_1,
+excursion_1,
+exemple_1,
+exercice_1,
+exhibition_1,
+experience_1,
+expliquer_1,
+expliquer_2,
+expliquer_3,
+exploser_1,
+exposition_1,
+exposition_2,
+exposition_3,
+expres_1,
+expression_francais_1,
+exprimer_1,
+exprimer_2,
+exterminer_1,
+extrait_1,
+f_1_A,F
+f_1_B,F
+fable_1,
+fable_2,
+fabriquer_1,
+fabriquer_2,
+face_face_1,
+facebook_1,Facebook
+facebook_2,Facebook
+facebook_3,Facebook
+facile_1,
+facile_2,
+facile_3,
+facile_4,
+facteur_1,
+facteur_2,
+facteur_3,
+facture_1,
+faible_fort_1,
+faible_niveau_1,
+faible_sante_1,
+faillite_1_A,
+faillite_1_B,
+faim_1,
+faire_1,
+faire_2,
+faire_3,
+faire_4,
+faire_amour_1,
+faire_amour_2,
+faire_amour_3,
+faire_des_imbeciles_1,
+faire_lit_1,
+falloir_1_A,
+falloir_1_B,
+famille_1,
+famille_2_A,
+famille_2_B,
+famille_3,
+fantastique_1,
+fantome_1,
+farde_1,
+farine_1,
+fatigue_1_A,
+fatigue_1_B,
+faute_1,
+fauteuil_1,
+fauteuil_2,
+fauteuil_a_bascule_1,
+fauteuil_roulant_1,
+faux_1,
+faux_2,
+fax_1,
+federation_1,
+federation_2,
+fee_1,
+fellation_1,
+fellation_2,
+femme_1_A,
+femme_1_B,
+fenetre_1,
+fenetre_2,
+fenetre_3,
+fer_1,
+fer_2,
+ferme_1_A,
+ferme_1_B,
+fermer_1,
+ferrari_1_A,
+ferrari_1_B,
+fesse_1,
+fesse_2,
+fete_1,
+fete_2,
+fete_3,
+fete_4,
+feu_1,
+feu_rouge_1,
+feuille_1,
+feuille_2,
+feuille_arbre_1,
+feutre_1,
+fevrier_1,
+ffsb_jeune_1,FFSB jeunes
+fiancailles_1,
+fiance_1_A,
+fiance_1_B,
+fiat_1_A,
+fiat_1_B,
+fiat_2,
+fiat_3,
+fidele_1,
+fier_1,
+fier_2,
+fievre_1,
+fievre_2,
+fil_1,
+fil_1_B,
+filet_1,
+filet_americain_1,
+fille_1,
+filleul_1,
+film_1_A,
+film_1_B,
+fils_1_A,
+fils_1_B,
+fils_pute_1,
+filtre_1,
+fin_1,
+fin_malin_1,
+fin_mince_1,
+final_1,
+finir_1,
+finir_1_B,
+finir_1_C,
+finir_2,
+finir_2_B,
+finlande_1,
+fitness_1,
+fixer_1,
+flamand_1,
+flamant_rose_1,
+flash_photo_1,
+fleche_1,
+fleche_2,
+fleur_1,
+fleur_2,
+fleurus_1,
+fleurus_1_B,
+fleuve_1,
+floreffe_1,
+floride_1,
+flou_1_A,
+flou_1_B,
+fluo_1,
+flute_1,
+foie_1_A,foie
+foie_1_B,foie
+foin_1,
+foire_1,
+foire_2,
+foire_3,
+fois_1,
+fonce_1,
+fonctionner_1,
+fond_1,
+fonder_1,
+fondre_1,
+fondu_1,
+fontaine_1,
+football_1,
+football_2,
+ford_1,
+ford_2,
+forem_1,
+forest_1,
+foret_1,
+formation_1,
+forme_1,
+formule_1_1,
+fort_1_A,
+fort_1_B,
+fort_2,
+fort_3,
+forum_1,
+fou_1,
+fou_2_A,
+fou_2_B,
+fouet_1,
+foulard_1,
+foulard_religion_1,
+foule_1,
+four_1,
+fourche_1,
+fourchette_1,
+fourmi_1,
+foutre_1,
+foutre_2,
+foutre_3,
+fr_imparfait_1,
+fragile_1,
+fraise_1,
+fraise_2_A,
+fraise_2_B,
+framboise_1,
+franc_1,
+franc_argent_1,
+francais_1,
+francais_2,
+francais_signe_1_A,
+francais_signe_1_B,
+france_1,
+france_2,
+francfort_1,
+frapper_1,
+frapper_2,
+fraude_1,fraude
+freiner_main_1,
+freiner_voiture_1,
+frere_1_A,
+frere_1_B,
+frere_religieux_1,
+frigo_1,
+frimer_1,
+frite_1,
+frite_2,
+friterie_1,
+friteuse_1,
+froid_1,
+fromage_1,
+fromage_2_A,
+fromage_2_B,
+front_1_A,
+front_1_B,
+fruit_1,
+frustre_1,
+fuir_1,
+fuite_1,
+fumee_1,
+fumer_1,
+funambule_1,
+fusee_1,
+fusee_2,
+fusil_1,
+futur_1,
+futur_2,
+g_1_A,G
+g_1_B,G
+g_2_A,G
+g_2_B,G
+g_3,G
+gagner_argent_1,"emporter de l’argent, gagner de l’argent"
+galaxie_1,
+gallaudet_1,Gallaudet
+galoper_1,
+gamin_1,gamin
+gand_1,Gand (1)
+gand_1_B,Gand
+ganshoren_1,Ganshoren
+gant_1_A,gant
+gant_1_B,gant
+garage_1,garage
+garantie_1,garantie
+garcon_1,garçon
+garcon_2,garçon
+garcon_3,garçon
+garder_1,garder (1)
+garder_2,garder
+gardien_foot_1,gardien de foot
+gare_1,gare
+gare_2,gare
+gateau_1,gâteau
+gateau_2,gâteau
+gater_1,gâter
+gauche_1,gauche
+gauche_2,gauche
+gauche_coderoute_1,à gauche
+gaucher_1,gaucher
+gaufre_1,gaufre
+gaz_1,gaz (1)
+gaz_2,gaz (2)
+geant_1,géant
+geler_1,geler
+geler_2,geler
+geler_3,geler
+gembloux_1,Gembloux
+gembloux_2,Gembloux
+gendarme_1,gendarme
+gendarme_2,gendarme
+gene_1,gêner
+general_1,général
+general_2,général
+generation_1,génération
+genereux_1,généreux
+genou_1,genou
+gens_1,gens
+gentil_1,gentil (1)
+gentil_2,gentil (2)
+gentil_3,
+geographie_1,géographie (1)
+geographie_2_A,géographie (2)
+geographie_2_B,géographie (3)
+geometre_1_A,géométrie
+geometre_1_B,géométrie
+georgie_1,Géorgie
+gerer_1,"diriger, gérer"
+geuze_1,Gueuze
+ghlin_1,Ghlin
+ghlin_1_B,Ghlin
+gilet_1,gilet
+gilet_2,gilet
+gilet_sans_manche_1,gilet sans manche
+gille_binche_1,Gilles (Binche)
+girafe_1,girafe
+gitan_1,gitan
+gitan_2,gitan
+glace_1,glace
+glace_2,glace
+glisser_1,glisser
+goinfre_1_A,goinfre
+goinfre_1_B,goinfre
+goinfre_2,goinfre
+golf_1,golf
+gomme_1,gomme
+gonflable_1,gonfler
+google_1,Google
+gorge_1,gorge
+gorille_1,gorille
+gosselies_ville_1,Gosselies
+gourmand_1_A,gourmand
+gourmand_1_B,gourmand
+gourmand_2,gourmand
+gout_1_A,goût (1)
+gout_1_B,goût (2)
+gouter_aliment_1,"goût (alimentation), goûter"
+goutte_1,goutte
+gouvernement_1,gouvernement
+gps_1,GPS
+gps_2,GPS
+gps_2_B,GPS
+grace_hollogne_1,Grâce-Hollogne
+graine_1,graine
+graisse_1,graisse
+graisse_2,graisse
+graisse_3,graisse
+grammaire_1_A,grammaire (1)
+grammaire_1_B,grammaire (2)
+grammaire_2,grammaire (3)
+gramme_1,
+gramme_2,
+grand_excessif_1,
+grand_format_1,grand (format)
+grand_hauteur_1,grand (hauteur)
+grand_immense_1,
+grand_largeur_1_A,grand (largeur)
+grand_largeur_1_B,grand (largeur)
+grand_mere_1,grand-mère
+grand_pere_1,grand-père
+gratter_1,
+gratter_jeu_1,
+gratuit_1,gratuit
+gratuit_2,gratuit
+gratuit_3,gratuit
+grave_1_A,grave
+grave_1_B,grave
+graver_cd_1,graver
+grece_1,Grèce
+grece_2,Grèce
+grele_1,grêle
+grele_2,grêle
+grele_3,grêle
+grenadine_1,grenadine
+grenier_1,grenier
+grenier_2,grenier
+grenouille_1,grenouille
+grenouille_2,grenouille
+griffer_1,
+grille_1,grille
+grimper_1,
+grimper_2,
+grincer_dents_1,grincer les dents
+grippe_1,grippe
+gris_1,gris
+gris_2,gris
+gris_3,gris
+gronder_1,gronder
+gronder_2,
+gros_1 ,gros (physique)
+gros_cou_1,gros cou
+groseille_1,groseille
+grossier_1,grossier
+grotte_1,grotte
+grue_1,grue
+gsm_1,GSM
+guepe_1,guèpe
+guerir_1,guérir
+guerre_1,guerre
+guerre_2,guerre
+guerre_declarer_1,guerre déclarée
+guillemins_gare_1,Gare Guillemins
+guitare_1,guitare
+guyane_francaise_1,Guyane Française
+gym_1,gymnastique (1)
+gym_2,gymnastique (2)
+h_1_A,H
+h_1_B,H
+h_1_C,H
+h_1_D,H
+habiter_1_A,habiter
+habiter_1_B,habiter
+habiter_2,habiter
+habiter_3,habiter
+habitude_1,habitude
+habitude_1_B,habitude
+hache_1,hache
+hache_viande_1_A,haché
+hache_viande_1_B,haché
+haguette_1,Haguette
+hainaut_1_A,"Hainaut, Mons"
+hainaut_1_B,"Hainaut, Mons"
+haleine_mauvais_1,mauvaise haleine
+halloween_1,Halloween
+hambourg_1,Hambourg
+hamburger_1,hamburger
+hamburger_2,hamburger
+hamster_1,hamster
+handicape_1,handicap
+handicape_2,handicap
+hannut_1,Hannut
+haricot_1,haricot
+haricot_2,haricot
+harpe_1,harpe
+hasard_1,hasard
+haschich_1,haschich
+hasselt_1_A,Hasselt
+hasselt_1_B,Hasselt
+hater_1,hâter
+hater_2,
+haut_1_A,haut
+haut_1_B,haut
+helico_1,hélicoptère
+helico_2,hélicoptère
+helico_3,
+helsinki_1,Helsinki
+herbe_1,herbe
+herbe_2,herbe
+herisson_1,hérisson
+heritier_1,héritier
+herstal_ville_1,Herstal
+hesiter_1,hésiter
+hesiter_2,hésiter
+hetero_1,hétéro
+hetre_1,
+heure_1,heure
+heureux_1,heureux
+heysel_1,Heysel
+hibou_1,hibou
+hibou_2,hibou
+hibou_3,hibou
+hier_1_A,hier
+hippocampe_1,hippocampe
+hippopotame_1,hippopotame
+hirondelle_1,hirondelle
+histoire_1,histoire
+histoire_2,histoire
+histoire_3,histoire
+historique_1,historique
+hitler_1,Hitler
+hitler_2,Hitler
+hiver_1,hiver
+hiver_2,hiver
+hockey_glace_1,hockey sur glace
+hockey_herbe_1,hockey sur herbe
+hollande_1,"Hollande, Pays-Bas"
+hollande_2,"Hollande, Pays-Bas"
+hollande_3,"Hollande, Pays-Bas"
+hollywood_1,Hollywood
+homard_1_A,homard
+home_1,home
+homme_1,homme
+homme_2,homme
+homosexuel_1,homosexuel
+honda_1,
+hong_kong_1,Hong Kong
+hongrie_1,Hongrie
+hongrie_2,Hongrie
+hongrie_3,Hongrie
+honnete_1,
+honneur_1,
+honte_1,honte
+hopital_1_A,hôpital
+hopital_1_B,hôpital
+hopital_2,hôpital
+hoquet_1,"hoquet, roter"
+horaire_1,horaire
+horoscope_1,horoscope
+horreur_1,horreur
+horreur_2,horreur
+horreur_3,horreur
+hot_dog_1,Hot Dog
+hotel_1_A,hôtel
+hotel_1_B,hôtel
+hotel_2,hôtel
+hotesse_1,hôtesse
+houffalize_1,Houffalize
+htva_1,HTVA
+huile_1,huile
+huitieme_1,huitième
+humide_1,humide
+huy_1,Huy
+hypocrite_1,hypocrite
+hypocrite_2,hypocrite
+i_1_A,I
+i_1_B,I
+ic_1_A,"IC, implant cochléaire"
+ic_1_B,"IC, implant cochléaire"
+ic_1_C,"IC, implant cochléaire"
+ici_1,ici
+iconicite_1,iconicité
+idee_1,idée
+identite_sourd_1,identité sourde
+idiot_1,
+idiot_2,
+ignorer_1,ignorer
+ignorer_pas_ecouter_1,
+il_reste_1,il reste
+ile_1,île
+ilya1an_1,il y a un an
+ilya2an_1,il y a deux ans
+ilya3an_1,il y a trois ans
+ilya3an_2,il y a trois ans
+ilya4an_1,il y a quatre ans
+ilya5an_1,il y a cinq ans
+image_1,image
+imaginer_1,imaginer
+imbecile_1,imbécile
+immersion_1,immersion
+immeuble_1,immeuble
+important_1,important
+impossible_1,impossible
+impossible_2_A,impossible
+impossible_2_B,impossible
+impot_1,impôt
+impot_2,impôt
+impot_3,impôt
+imprimer_1,imprimer
+improviser_1,improviser
+inclusion_1,
+incroyable_1,
+inde_1_A,Inde
+inde_1_B,Inde
+independant_1,indépendant
+indien_1_A,indien
+indien_1_B,indien
+indifference_1,indifférence
+individuel_1,individuel
+indonesie_1,Indonésie
+infirmiere_1_A,infirmière
+infirmiere_1_B,infirmière
+infirmiere_2,infirmière
+influencer_1,influencer
+informer_1,informer
+infra_rouge_1,infrarouge
+ingenieur_1,ingénieur
+ingredient_1,
+innocent_1,
+inondation_1,
+inquieter_1,
+inquieter_2,
+inquieter_3,
+inquieter_4,
+inscrire_1_A,inscrire
+inscrire_1_B,inscrire
+insecte_1,
+insister_1,
+insister_2,
+inspecteur_1,
+inspecteur_2,
+installer_1,installer
+institut_1,institut
+insulter_1,
+integration1_1,intégration
+integration5_1,intégration
+intelligent_1,intelligent
+intelligent_2,intelligent
+interdire_1,interdire
+interdire_2,
+interessant_1_A,intéressant
+interessant_1_B,intéressant
+interessant_pas_1,
+interessant_pas_2,
+interet_1,intérêt
+internat_1,internat
+international_1_A,international
+international_1_B,international
+international_sport_1,international sportif
+internet_1,internet
+interprete_1,interprète
+interrogation_1,interrogation
+intervenir_1,intervenir
+intestin_grele_1,
+inventer_1,inventer
+investir_1,investir
+inviter_1,inviter
+inviter_2,
+iran_1,Iran
+iraq_1,Iraq
+iraq_2,Iraq
+irhov_1,IRHOV
+irlande_1,Irlande
+irlande_nord_1,
+isabelle_prenom_1,Isabelle
+islande_1,Islande
+islande_2,Islande
+isolation_1,isolation
+isole_1,isole
+israel_1,Israel
+israel_2,Israel
+israel_3,Israel
+italie_1,Italie
+italie_2,Italie
+italie_3,Italie
+ivre_1,ivre
+ivre_2,ivre
+ixelles_1_A,Ixelles
+ixelles_1_B,Ixelles
+ixelles_2,Ixelles
+j_1,J
+j_en_ai_marre_1,J'en ai marre
+j_en_ai_marre_2,J'en ai marre
+jacques_prenom_1,Jacques
+jaloux_1,jaloux
+jamais_1,jamais
+jambe_1,jambe
+jambes_ville_1,Jambes
+jambon_1,jambon
+jambon_2,jambon
+janvier_1,janvier
+janvier_2,janvier
+japon_1,Japon
+japon_2,Japon
+japon_3,Japon
+jardin_1,jardin
+jarretiere_1,jarretière
+jaune_1_A,jaune
+jaune_1_B,jaune
+jeans_1,Jeans
+jeep_1,Jeep
+jeep_2,Jeep
+jehovah_temoin_1,Témoins de Jéhovah
+jehovah_temoin_2,Témoin Jéhovah
+jesus_1,Jésus
+jeter_1,jeter
+jeter_2,jeter
+jette_ville_1,Jette
+jeu_echec_1,Echecs (jeu)
+jeudi_1,jeudi
+jeudi_2,jeudi
+jeune_1,jeune
+jeune_2,
+jeux_video_1,jeux vidéos
+jms_1,Journée mondiale des sourds
+jo_1,Jeux Olympiques
+jongleur_1,jongleur
+jordanie_1,Jordanie
+joseph_1,Joseph
+jouer_1_A,jouer
+jouer_1_B,jouer
+joueur_foot_1,joueur de foot
+jouir_sexe_1,jouir
+jour_1,jour
+jour_2,jour
+journal_1,journal
+journal_2,journal
+journal_3,journal
+journee_1,journée
+journee_2,
+joyeux_1,joyeux
+judo_1,judo
+juif_1,juif
+juif_2,juif
+juif_2_B,juif
+juillet_1,juillet
+juin_1_A,juin
+juin_1_B,juin
+jumeau_1,jumeau
+jumeau_2,jumeau
+jupe_1,jupe
+jupe_2,jupe
+jupiter_1,Jupiter
+jurer_1,"jurer, promis"
+jury_1,
+jury_2,
+jusorange_1,jus d'orange
+jusque_1,jusque
+jusque_2,jusque
+juste_1,juste
+juste_2,juste
+justice_1,justice
+k_1,K
+k_2,K
+kangourou_1,kangourou
+karate_1,karaté
+karting_1,karting
+kayak_1,kayak
+kazakhstan_1,Kazakhstan
+kenya_1,Kenya
+ketchup_1,Ketchup
+kia_1,
+kilogramme_1,"kilogramme, kilo"
+kilogramme_2,"kilogramme, kilo"
+kilometre_1,kilomètre
+kinesitherapeute_1,kinésithérapeute
+kiwi_1,kiwi
+klaxon_1,klaxon
+koekelberg_1,Koekelberg
+koh_lanta_1,
+koh_lanta_2,
+kosovo_1,Kosovo
+koweit_1,Koweit
+l_1,L
+la_1,
+la_2,
+la_bas_1,
+la_panne_ville_1,
+labo_1,
+lac_1,
+lacher_1,
+lada_1,
+laeken_1,
+laine_1,
+laisser_1,
+laisser_tomber_1,
+lait_1_A,
+lait_1_B,
+lait_1_C,
+lama_1,
+lampe_1,
+lampe_2,
+lampechevet_1,
+lange_1,
+langue_1,
+langue_2,
+langue_anatomie_1,
+laos_1,
+lapin_1,
+lapin_1_B,
+lapin_2,
+lard_1,
+large_1,
+large_esprit_1,
+larme_pleurer_1,
+lasagne_1,
+latin_1,
+latte_1,
+latte_2,
+laurent_clerc_1,
+lausanne_suisse_1,
+lavabo_1,
+lave_linge_1,
+laver_1,
+laver_1_A,
+laver_1_B,
+laver_2,
+leche_cul_1,
+lecher_1,
+lecher_animal_1,
+lecon_1,
+lecture_1,
+leger_1_A,
+leger_1_B,
+lego_1,
+legumes_1,
+legumes_2,
+lent_1,
+lent_2,
+lent_3,
+lentille_contact_1,
+leopard_1,
+leopold1_1,
+leopold2_1,
+leopold2_2,
+leopold3_1,
+les_dates_sont_deja_prises_1,
+lesbienne_1,
+lesbienne_2,
+lettonie_1,
+lettre_abc_1,
+lettre_envoi_postal_1,
+lever_1,
+lever_2,
+lever_3,
+levier_de_vitesse_1,
+levure_1,
+lexique_1,"lexique, liste"
+lezard_1,
+liban_1,
+libellule_1,
+libramont_1,
+libramont_2,
+libre_1,
+libre_1_B,
+libye_1,
+licence_informatique_1,
+lidl_1,
+lidl_2,
+liege_1,Liège
+lien_1,
+lievre_1,
+lille_france_1,
+limace_1,
+lime_1,
+limite_1_A,limite
+limite_1_B,limite
+limonade_1,
+linge_1,
+lion_1,
+lire_1,
+lit_1,
+lit_2,
+litre_1,
+lituanie_1,
+livre_1,
+local_1,
+logiciel_1,
+logiciel_2,
+logique_1,
+logique_2,
+logo_1,
+logopedie_1,
+logopedie_2,
+logopedie_3,
+loi_1_A,
+loi_1_B,
+loin_1,
+londres_1,
+long_1_A,
+long_1_B,
+longtemps_1,
+losange_1,
+losange_2,
+louer_1_A,
+louer_1_B,
+louer_2,
+loup_1,
+loupe_1,
+lourd_1,
+louvain_1_A,
+louvain_1_B,
+lpc_1,
+ls_1,
+lui_1_A,
+lumiere_1,
+lundi_1_A,
+lundi_1_B,
+lune_1_A,
+lune_1_B,
+lunettes_1,
+luxe_1,
+luxembourg_1_A,
+luxembourg_1_B,
+luxembourg_1_C,
+m_1,M
+mac_1,Macintosh (MAC)
+mac_2,Macintosh (MAC)
+macedonie_1,Macédonie
+macher_1,mâcher
+machine_1_A,machine
+machine_1_B,machine
+machine_a_coudre_1,machine à coudre
+machine_a_coudre_2,
+macho_1,macho
+macon_1,maçon
+madame_1_A,madame
+madame_1_B,madame
+madame_1_C,madame
+madame_2,madame
+mademoiselle_1,
+madou_metro_1,Madou
+madrid_1,Madrid (Espagne)
+mafia_1,mafia
+mafia_2,mafia
+magasin_1,magasin
+magasin_2,magasin
+magasin_3,magasin
+magasin_4,magasin
+magasin_5,magasin
+magique_1_A,magique
+magique_1_B,magique
+magique_1_C,magique
+magique_2,magique
+magnifique_1,magnifique
+mai_1,mai
+mail_1,mail
+maillot_1,maillot (féminin)
+maillot_masc_1,maillot (masculin)
+main_1,main
+main_oeuvre_1,main d'œuvre
+mais_1,mais
+mais_2_A,mais
+mais_2_B,mais
+mais_legume_1,maïs
+maison_1_A,maison
+maison_1_B,maison
+maison_1_D,maison
+majorite_1,majorité
+mal_1,mal
+mal_2,mal
+mal_3,
+mal_au_ventre_1,mal au ventre
+mal_avoir_1,mal (avoir)
+mal_avoir_2,mal (avoir)
+mal_avoir_3,mal (avoir)
+malade_1,malade
+maladroit_1,maladroit
+maladroit_2,
+malaisie_1,Malaisie
+malentendant_1,malentendant
+malheureux_1,malheureux
+malin_1,malin
+malin_2,malin
+malines_1,Malines
+malmedy_1,Malmedy (ville)
+malno_indonesie_1,Malno (Indonésie)
+malte_1,Malte
+maman_1,maman
+maman_2,maman
+maman_3,maman
+maman_3_B,maman
+mammifere_1,mammifère
+mandarine_1,
+mandat_1,mandat
+manger_1,manger
+manhattan_1,Manhattan (USA)
+maniaque_1,maniaque
+manifestation_1,manifestation
+manipuler_1,manipuler
+manivelle_1,manivelle
+manneke_pis_1,Manneken Pis
+mannequin_1,mannequin
+manteau_1,manteau
+maquiller_1,maquiller
+marche_1,marché
+marche_2,marché
+marche_3,marché
+marche_4,
+marche_en_famenne_1,Marche-en-Famenne (ville)
+marcher_1,marcher
+marcher_2,marcher
+mardi_1,mardi
+mari_femme_1,mari
+mariage_1,mariage
+marie_1,marié
+marie_prenom_1,Marie (prénom)
+maroc_1,Maroc
+maroc_2,Maroc
+marquage_au_sol_1,
+marque_1,
+marque_2,
+marque_3,
+marquer_foot_1,marquer (football)
+marraine_1,marraine
+marraine_2,marraine
+marron_1,
+mars_1_A,mars
+mars_1_B,mars
+mars_2,mars
+mars_3,mars
+mars_4,mars
+mars_planete_1,mars (planète)
+marseille_1,Marseille
+marteau_1_A,marteau
+marteau_1_B,marteau
+masque_1,masque
+massage_1,massage
+master_1_A,master
+master_1_B,master
+masturber_femme_1,masturber (femme)
+masturber_homme_1,masturber (homme)
+masturber_homme_2,
+match_1,match
+match_magasin_1,Match (magasin)
+match_tennis_1,match (tennis)
+materiel_1,matériel
+maternelle_1,maternelle
+math_fraction_1,
+matiere_1,matière
+matin_1_A,matin
+matin_1_B,matin
+matin_2,matin
+matin_3,
+matin_4,
+maturite_1,maturité
+mauvais_1,mauvais
+mauvais_2,mauvais
+mauvais_3,mauvais
+mauve_1_A,mauve
+mauve_1_B,mauve
+mauve_1_C,mauve
+mauve_2,mauve
+mauve_3,mauve
+mauve_4,mauve
+maximum_1,maximum
+mayonnaise_1,mayonnaise
+mc_donald_1_A,McDonald's
+mc_donald_1_B,McDonald's
+mecanicien_1,mécanicien
+mechant_1,méchant
+mechant_2,méchant
+mechant_3,méchant
+mechant_4,méchant
+mechant_5,méchant
+medaille_1,médaille
+media_1,média
+media_markt_1,Media Market (magasin)
+mediateur_1,médiateur
+medicament_1,médicament
+medicament_2,
+meduse_1,méduse
+meilleur_1_A,meilleur
+meilleur_1_B,meilleur
+melanger_1,mélanger
+melon_1,melon
+membre_1,membre
+meme_1,même
+meme_inchange_1,même
+memoire_1,mémoire
+menage_1,ménage
+menage_2,ménage
+mendiant_1,mendiant
+menthe_1,menthe
+mentir_1,mentir
+menton_1,
+menu_1,menu
+menuisier_1,menuisier
+mer_1_A,mer
+mer_1_B,mer
+mercedes_1,Mercedes
+mercedes_2,Mercedes
+mercedes_3,Mercedes
+merci_1,merci
+mercredi_1,mercredi
+mercredi_2,mercredi
+mercredi_3_A,mercredi
+mercredi_3_B,mercredi
+mercure_1,Mercure (planète)
+merde_1,merde
+merde_2,merde
+mesurer_1,mesurer
+metaphore_frais_1,
+meteo_1,météo
+methode_1,méthode
+metre_1,
+metro_1,métro
+mettre_1,
+meuble_1,meuble
+meuse_1,
+mexique_1_A,Mexique
+mexique_1_B,Mexique
+mexique_2,Mexique
+mexique_3,Mexique
+miami_1,
+michael_jackson_1,Michael Jackson
+micro_ondes_1,micro-onde
+microbe_1,microbe
+midi_1,midi
+miel_1,miel
+miel_2,miel
+mieux_1,mieux
+mignon_1,mignon
+milan_1,Milan
+milieu_1,milieu
+milliard_1,milliard
+milliard_2,
+millimetre_1,millimètre (mm)
+million_1,million
+million_2,
+mime_1,mime
+mince_1,mince
+mince_2,mince
+mini_1,mini
+ministre_1_A,ministre
+ministre_1_B,ministre
+ministre_1_C,ministre
+minitel_1,Minitel
+minorite_1,minorité
+minorite_2,minorité
+minuit_1_A,minuit
+minuit_1_B,minuit
+minute_1,minute
+miroir_1,miroir
+miroir_1_B,miroir
+miss_1,miss
+miss_2,miss
+mitrailleuse_1,mitrailleuse
+mitsubishi_1,
+mm_marque_1,M&M's
+mobylette_1,mobylette
+moche_1,moche
+mode_1_A,mode
+mode_1_B,mode
+mode_1_C,mode
+modele_1,modèle
+moi_1,moi
+moi_meme_1,moi-même
+moi_meme_2,
+moine_1,moine
+moins_1,moins
+moins_cher_1,moins cher
+mois_1,mois
+moitie_1,moitie
+moitie_2,moitie
+moldavie_1,Moldavie
+moldavie_2,Moldavie
+molecule_1,
+molecule_2,
+molenbeek_ville_1,Molenbeek (ville)
+molenbeek_ville_2,Molenbeek (ville)
+mon_1,mon
+mon_2,mon
+mon_3,mon
+mon_oeil_1,mon œil
+monaco_1,Monaco
+monaco_2,Monaco
+monde_1,monde
+monde_2,monde
+monsieur_1,monsieur
+monsieur_2,monsieur
+montage_1,montage
+montagne_1,montagne
+montegnee_1,Montegnée (ville)
+montenegro_1,Monténégro
+montenegro_2,Monténégro
+monter_1,monter
+monter_2,monter
+monter_3,monter
+montgolfiere_1,montgolfière
+montre_1,montre
+montre_2,montre
+montreal_1,Montréal (Canada)
+moquer_1,moquer
+morceaux_1,
+mordre_1,mordre
+morse_animal_1,morse (animal)
+mort_1_A,mort
+mort_1_B,mort
+mort_2,mort
+mot_1,mot
+mot_2,mot
+moteur_1,moteur
+moteur_2,moteur
+motiver_1,motiver
+moto_1,moto
+moto_2,moto
+moto_3,
+mou_1,mou
+mouche_1,mouche
+mouche_2,mouche
+mouchoir_1,mouchoir
+mouette_1,mouette
+moule_1,moule
+mousse_1,
+mousse_savon_1,
+moustache_1,moustache
+moustique_1,moustique
+moutarde_1,moutarde
+mouton_1,mouton
+mouton_2,
+mouton_3,
+mozette_1,mozette
+muet_1,muet
+muguet_1,
+multiplier_1,multiplier
+mur_1,mur
+mure_1,murée
+muscle_1,
+musee_1,musée
+musique_1,musique
+musulman_1,musulman
+mutiple_de_femmes_1,
+mutuelle_1,mutuelle
+mutuelle_1_B,mutuelle
+mutuelle_2,mutuelle
+mygale_1,
+mystere_1,
+n_1,N
+nager_1,nager
+naif_1,naïf
+nain_1,nain
+naitre_1,naître
+naitre_1_B,naître
+naitre_2,naître
+namur_1,Namur (ville)
+namur_2,Namur (ville)
+namur_3,Namur (ville)
+napoleon_1,Napoleon
+nappe_1,nappe
+narcose_1,narcose
+national_1,
+nature_1_A,nature
+ne_pas_comprendre_tout_1,
+ne_pas_ecouter_1,
+ne_pas_ecouter_2,
+ne_pas_etre_capable_de_faire_1,
+ne_pas_peur_1,
+ne_pas_peur_2,
+negatif_caractere_1,
+negatif_caractere_2,
+negation_gram_1,
+neige_1,neige
+neige_2,neige
+nemo_disney_1,Nemo (Disney)
+neozelande_1,Nouvelle-Zélande
+neozelande_2,Nouvelle-Zélande
+nepal_1,Népal
+neptune_1,Neptune
+nerveux_1,nerveux
+nerveux_2,nerveux
+nettoyer_1,nettoyer
+nettoyer_2,nettoyer
+neutre_1_A,neutre
+neutre_1_B,neutre
+neutron_1,
+neuvieme_1,neuvième
+neuvieme_2,neuvième
+neveu_1,neveu
+neveu_2,neveu
+new_york_1,New-York (USA)
+nez_1,nez
+nicaragua_1,Nicaragua
+nid_1,
+niece_1,nièce
+niveau_1,niveau
+niveau_outil_1_A,niveau (outil)
+niveau_outil_1_B,niveau (outil)
+noel_1,noël
+noel_2,noël
+noel_3,noël
+noel_4,noël
+noeud_1,nœud
+noir_1,noir
+noir_africain_1,Noir (Africain)
+noir_africain_2,Noir (Africain)
+noisette_1,noisette
+noix_1,noix
+noix_coco_1,noix de coco
+noix_muscade_1,
+nom_1,nom
+nom_commun_1,
+nom_propre_1,
+nom_signe_1,nom de signe
+nombre_1,nombre
+non_1,non
+non_merci_1,non merci (vulgaire)
+nord_1_A,nord
+nord_1_B,nord
+nord_2,nord
+normal_1,normal
+normal_2,normal
+normal_3,normal
+normal_4,normal
+norvege_1,Norvège
+norvege_2,Norvège
+noter_1,noter
+nounours_1,nounours
+nourrir_1,nourrir
+nous_1,nous
+nouveau_1_A,nouveau
+nouveau_1_B,nouveau
+nouveau_2,nouveau
+nouvel_an_1,
+nouvelles_1_A,nouvelle (prendre la)
+nouvelles_1_B,nouvelle (prendre la)
+novembre_1,novembre
+novembre_2,novembre
+novembre_3,novembre
+noyer_1_A,noyer
+noyer_1_B,noyer
+nu_1,nu
+nu_1_B,nu
+nuage_1,nuage
+nucleaire_1,nucléaire
+nuit_1_A,nuit
+nuit_1_B,nuit
+nuit_blanche_1,nuit blanche
+nul_1,
+nul_2,
+numerique_1,numérique
+numero_1,numéro
+numero_2,numéro
+numero_3,numéro
+nuque_1_A,nuque
+nuque_1_B,nuque
+o_1,O
+obeir_1,obéir
+objectif_1,objectif
+objectif_photo_1,objectif (photo)
+objet_1,objet
+obliger_1,obliger
+obliger_2_A,obliger
+obliger_3_A,obliger
+obliger_3_B,obliger
+occasion_1,occasion
+occassion_evenement_1,occasion (évènement)
+occuper_1,occuper
+occuper_2,occuper
+occuper_3,occuper
+ocean_1,
+octobre_1,octobre
+oeil_1,œil
+oeil_beurre_noir_1,œil au beurre noir
+oeuf_1_A,œuf
+oeuf_1_B,œuf
+oeuf_2,œuf
+oeuf_coque_1,
+officiel_1,
+officiel_2,
+officiel_3,
+offrir_1_A,offrir
+offrir_1_B,offrir
+oie_1,oie
+oie_2,oie
+oignon_1,oignon
+oignon_2,oignon
+oignon_3,oignon
+oiseau_1,oiseau
+oiseau_2,oiseau
+ok_1,OK
+ombre_1,ombre
+ombre_2,ombre
+omelette_1,
+oncle_1,oncle
+ongle_1,
+oovoo_1,Oovoo
+opel_1,Opel
+opel_2,Opel
+operer_1,"chirurgien, opérer"
+option_1,option
+or_1,or
+or_2,or
+orage_1,orage
+orage_2,
+oral_1,oral (articulation)
+orange_1,orange
+orange_2,orange
+orange_3,orange
+orbite_1,orbite
+ordinateur_1,ordinateur
+ordinateur_portable_1,ordinateur portable
+ordre_alphabetique_1,ordre alphabétique
+oreille_1,oreille
+oreille_2,
+organigramme_1,organigramme
+organiser_1,organiser
+orientation_1,orientation (paramètre)
+origine_nation_1,origine (nation)
+orthographe_1,orthographe
+os_1,os
+ostende_1,Ostende (ville)
+ostende_2,Ostende (ville)
+otite_1_A,otite
+otite_1_B,otite
+ou_1,où
+ou_1_A,ou
+ou_1_B,ou
+ou_2,où
+ou_3,où
+oublier_1,oublier
+ouest_1,ouest
+ouest_2,ouest
+ouganda_1,Ouganda
+oui_1_A,oui
+oui_1_B,oui
+ouragan_1,
+ours_1,ours
+ours_polaire_1,ours polaire
+outil_1,outil
+ouvre_boite_1,ouvre-boîte
+ouvrier_1,ouvrier
+ouvrier_2,ouvrier
+ouvrir_1,ouvrir
+ouvrir_2,ouvrir
+ouzbekistan_1,Ouzbékistan
+ovaire_1,ovaire
+p_1,P
+p_2,
+page_1_A,
+page_1_B,
+paille_1,
+pain_1,
+pain_2,
+pain_francaise_1,
+pain_grille_1,pain grillé
+pain_pistolet_1,
+paire_1,
+paire_2,
+paix_1,
+paix_2,
+pakistan_1,
+pakistan_2,
+palais_1,
+palaos_1,
+pale_1,
+palestine_1,
+palme_1,
+pampers_1,
+pamplemousse_1,
+panama_1,
+panda_1,
+panier_1,
+panne_1,
+panneau_signalisation_1,
+panneau_signalisation_2,
+pansement_1,
+pantalon_1,
+pantoufle_1,
+pantoufle_2,
+paon_1,
+papa_1,
+papa_2,
+papa_3,
+papa_4,
+pape_1,
+papier_1,
+papier_2,
+papier_wc_1,
+papier_wc_2,
+papier_wc_3,
+papillon_1,
+paques_1,
+paques_2,
+paques_3,
+paques_4,
+paquet_cigarette_1,
+par_1,
+par_2,
+parachute_1,
+parachute_2,
+paragraphe_1,
+paraguay_1,
+parallele_1,
+parametres_1,
+parapluie_1,
+parapluie_1_B,
+parasol_1,
+parc_1,
+parc_2,
+parceque_1,
+parcoeur_1,
+pardon_1_A,
+pardon_1_B,
+pardon_2,
+pare_choc_1,
+parents_1,
+parents_2,
+paresseux_1_A,
+paresseux_1_B,
+paresseux_2,
+parfois_1,
+parfois_2,
+parfum_1,
+parfum_2,
+parfum_3,
+paris_1,
+paris_2_A,
+paris_2_B,
+parking_1,
+parking_2,
+parlement_1,
+parler_1,
+parler_2,
+parler_3,
+parler_dos_1,
+parrain_1,
+parrain_2,
+partager_1,
+participer_1_A,
+participer_1_B,
+participer_1_C,
+partie_1,
+partir_1,
+partir_2,
+partout_1,
+partout_corps_1,
+pas_1,
+passage_pour_pietons_1,
+passe_1,
+passer_1_A,
+passer_1_B,
+pasteque_1,
+patch_nicotine_1,
+pate_spaghetti_1,
+patient_1,
+patin_1,
+patin_roulette_1,
+patron_1,
+patron_2,
+patte_1,
+paul_prenom_1,
+paume_1,
+paupiere_1,
+pauvre_1_A,
+pauvre_1_B,
+pauvre_argent_1,
+payer_1,
+payer_2,
+payer_3,
+payer_par_mois_1_A,
+payer_par_mois_1_B,
+pays_1,
+pays_de_galles_1,
+paysan_1,
+peau_1,
+peau_2,
+peche_religion_1,
+peche_religion_2,
+pecher_1,
+pecher_personne_1,
+pedaler_1_A,
+pedaler_1_B,
+pede_1,
+peigne_1,
+peignoir_1,
+peindre_1,
+peindre_1_B,
+pekin_1,
+pelle_1,
+pelleteuse_1,
+pellicule_1,
+peloter_sexe_1,
+pendant_1,
+penetrer_sexe_1,
+penis_1,
+penis_2,
+penis_3,
+penser_1,
+pension_1,
+pentecote_1,
+pepinster_verviers_1,
+perceuse_1,
+perdre_1,
+perdre_2,
+perdre_competition_1,
+perdre_competition_2,"perdre, échec"
+perdre_competition_3,
+pere_noel_1,
+pere_noel_2,
+perforeuse_1,
+permis_conduire_1,
+perou_1,
+perroquet_1,
+personne_1,
+prive_3,
+pervers_1,
+pervers_2,
+petard_1,
+peter_1_A,
+peter_1_B,
+petit_1,
+petit_2,
+petit_ami_1,
+petit_format_1,
+petit_hauteur_1_A,
+petit_hauteur_1_B,
+petit_largeur_1_A,
+petit_largeur_1_B,
+petit_serrer_1,
+petition_1,
+petrole_1,"mazout, pétrole"
+petrole_2,
+peu_1,
+peu_2,
+peu_3_A,
+peu_3_B,
+peugeot_1,
+peugeot_2,
+peugeot_3,
+peur_1,
+peur_1_B,
+peur_1_C,
+peur_2,
+peur_3,
+peut_etre_1,
+peut_etre_2,
+phare_1,
+phare_voiture_1,
+pharmacie_1,
+philippe_1,
+philippe_2,
+philippe1_1,
+philippe1_2,
+philippines_1,
+philippines_2,
+philips_marque_1,
+philips_marque_2,
+philosophie_1,
+philosophie_2,
+philosophie_3,
+phoque_1,
+photo_1,
+photo_2,
+photo_3,
+photocopier_1,
+phrase_1,
+phrase_fr_1,
+physique_1,
+piano_1,
+pic_vert_1,
+piece_1,
+piece_monnaie_1,
+piece_monnaie_2,
+piece_objet_1,
+piece_objet_2,
+piece_objet_3,
+pied_1,
+piege_1,
+piege_2,
+pierre_1,
+pierre_2,
+pierre_prenom_1,
+pierrot_1,
+pieton_1,
+pieuvre_1,
+pigeon_1,
+pigeon_2,
+pigeon_3,
+pile_1,
+pilote_avion_1,
+pilote_informatique_1,
+piment_1,
+piment_2,
+pingouin_1_A,
+pingpong_1_A,
+pingpong_1_B,
+pinocchio_1_A,
+pinocchio_1_B,
+pipe_1,
+pipi_1,
+pique_carte_1,
+pique_carte_2,
+piquer_1,
+piquer_2,
+piqure_1,
+piqure_2,
+pirate_1,
+pire_1,
+pisang_1,
+piste_cyclable_1,
+pizza_1,
+place_1,
+plafond_1,
+plafonner_1,
+plafonner_2,
+plaindre_1,
+plaisir_1,
+plan_1,
+plan_2,
+plan_a_trois_1,
+planete_1,
+plante_1,
+planter_1,
+planter_2,
+plaque_immatriculation_1,
+plastique_1,
+plastique_2,
+plat_1,
+platre_1,
+playmobil_1,
+playmobil_2,
+plein_1,
+pleurer_1,
+plier_1,
+plongeur_1,
+pluie_1,
+pluie_1_B,
+pluie_2,
+plumier_1,
+pluriel_1,
+plus_1,"et, plus"
+plus_jamais_1,
+plus_ne_plus_1,
+plus_ne_plus_2,
+plus_plus_1,
+plus_quantite_1,
+plus_tard_duree_1,
+pneu_1,
+pneu_2,
+pneu_4saison_1,
+poche_1,
+poche_argent_1,
+poele_1,
+poesie_1,
+poids_1,
+poil_1,
+poil_2,
+point_1,
+point_2,
+point_virgule_1,
+pointage_1,
+pointu_1_A,
+pointu_1_B,
+poire_1,
+poire_2,
+poireau_1,
+poireau_2,
+pois_1,
+poison_1,
+poison_2,
+poisson_1,
+poisson_manger_1,
+poivre_1,
+poivron_1,
+polaroid_1,
+poli_1,
+police_1,
+politique_1,
+pollution_1,
+pologne_1,
+pologne_2,
+pologne_3,
+pommade_1,
+pomme_1,
+pomme_1_B,
+pomme_de_terre_1,
+pompe_1,
+pompier_1,
+pondre_1,
+pont_1,
+popcorn_1,
+porc_1,
+pornographie_1,
+porsche_1,
+porte_1,
+porte_2,
+porte_3,
+porte_jarretelle_1,
+portefeuille_1,
+portemanteau_1,#
+portemanteau_2,#
+porter_1,
+portugal_1,
+portugal_2,
+portugal_3,
+positif_1,
+poste_1,
+pot_1,
+pot_2,
+poubelle_1,
+pouce_1,
+poudre_1,
+poule_1,
+poule_2,
+poule_3,
+poumon_1,
+poupee_1,
+pour_1,
+pour_2,
+pour_ca_1,
+pourcent_1_A,
+pourcent_1_B,
+pourquoi_1_A,
+pourquoi_1_B,
+pourrir_1,
+poursuivre_1,
+pousser_1,
+pousser_dent_1,
+pousser_fleur_1,
+poussette_1,
+poussiere_1,
+poussin_1,
+pouvoir_1_A,
+pouvoir_1_B,
+pouvoir_1_C,
+pouvoir_2,
+poux_1,
+powerpoint_1,
+prague_1,
+precis_1,
+preferer_1,
+premier_1,
+premier_1_B,#
+premier_2_A,
+premier_2_B,
+prendre_1,
+prendre_sur_le_fait_1,
+prenom_1,
+preparer_1,
+pres_1,
+presenter_1,
+presenter_etre_1,
+preservatif_1,
+preservatif_2,
+president_1,
+presque_1,
+presser_1,
+presser_comprimer_1,
+pret_1,
+preter_1,
+preter_2,
+pretre_1,
+preuve_1,
+preuve_2,
+prevenir_1,
+prevoir_1,
+prevoir_2,
+primaire_1,
+primaire_1_B,
+prince_1,
+printemps_1,
+printemps_2,
+priorite_1,
+priorite_de_droite_1,
+prise_courant_1,
+prison_1,
+prison_2,
+prive_1,"personnel, privé (1)"
+prive_2,privé (2)
+prix_1,
+prix_nobel_1,
+probleme_1,
+probleme_2,
+produire_1,
+professeur_1,
+professeur_2,
+professionnel_1,
+profil_1,
+profiter_1_A,
+profiter_1_B,#
+profond_1,
+programme_1,
+progresser_1,
+projet_1,
+prolonger_1,
+prolonger_2,
+promener_1,
+promener_2,
+pronom_personnel_1,
+proposer_1,
+propre_1,
+propre_2,
+proprietaire_1,
+proprietaire_1_B,
+prostituer_1,
+proteger_1,
+proteger_2,
+protestante_1,
+proton_1,
+province_1,
+provisoire_1,
+provoquer_1,
+prudent_1,
+prudent_2,
+prune_1,
+psy_1,
+psychiatrie_1,
+pub_1,
+pub_2,
+public_1,
+public_2,
+puer_1,
+puer_2,
+puissant_1,
+puit_1,
+puit_2,
+pull_1,
+pull_a_col_roule_1,
+punir_1,
+punir_2,
+punir_3,
+putain_1,
+puzzle_1,
+pygama_1,pyjama
+pyramide_1,
+q_1_A,Q
+q_1_B,#
+qatar_1,
+qu_il_y_a_1,
+quadrille_1_A,
+quadrille_1_B,
+quadruple_1,
+quand_1,
+quand_2,
+quand_3,
+quand_meme_1,
+quand_meme_2,
+quart_1,
+quart_2,
+quart_3,
+quart_4,
+quatrieme_1,
+quebec_1_A,
+quebec_1_B,
+quelque_chose_1,#
+question_1,
+questionnaire_1,
+questionnaire_2,
+queue_1,
+qui_1,
+qui_2,
+quitter_ecole_1,
+quoditien_1_A,
+quoditien_1_B,
+quoi_1,
+quoi_2,
+quoifaire_1,
+r_1,R
+r_1_B,R
+rabbin_1,
+race_1,
+race_2,
+racine_1,
+racine_2,
+raciste_1,
+raciste_1_B,
+raclette_1,
+raclette_savoyarde_1,
+raconter_1,
+raconter_2,
+raconter_3,
+radar_1,
+radio_1,
+radio_photo_1,
+radiotelescope_1,
+radis_1,
+raie_1,
+raisin_1,
+raison_1_A,
+raison_1_B,
+raler_1,
+raler_2,
+raler_3,
+rally_1,
+ramasser_1,
+ramer_1,#
+rampe_skateboard_1,
+randonnee_1,
+ranger_1,
+ranger_2,
+rapide_1,
+rappeler_1,
+rappeler_2,
+rappeler_3,
+rapport_1,
+rare_1,
+rasage_electrique_1,
+raser_1,
+rat_1,
+rat_2,
+rateau_1,
+rater_1,
+rater_2,
+rattraper_1,
+recemment_1,
+reception_1,
+recette_1,
+recevoir_1,
+rechercher_1,
+reclamer_1,
+recommencer_1,
+recommencer_2,
+recommencer_3,
+record_1,
+recreation_1,
+recruter_1,
+reculer_1,
+reculer_voiture_1,
+reflechir_1,
+reflechir_2_A,
+reflechir_2_B,
+refuser_1_A,
+refuser_1_B,#
+regarder_assister_1,
+regie_1,
+region_1,
+region_2,
+registre_1,
+regle_1,règle (instrument de mesure)
+regle_1_A,règle (d'un règlement)
+regle_1_B,règle (d'un règlement)
+regle_sante_1,règle (menstruation)
+regretter_1,
+regulier_1,
+reine_1,
+reine_mathilde_1,
+rejoindre_1,
+relation_1,
+religion_1,
+religion_2,
+remarquer_1_A,#
+remarquer_1_B,#
+rembourser_1,
+remorque_1,remorque
+remplacer_1_A,
+remplacer_1_B,
+remplir_1,
+renard_1,
+renault_1,
+renault_2,
+rencontrer_1,
+rendez_vous_1,
+rendez_vous_2,
+rendez_vous_3,
+renfermer_1,
+renseigner_1,
+renseigner_2,
+renvoyer_1,
+reparer_1,
+repasser_1,
+repeter_1,
+repondre_1,
+reporter_1,
+repos_1,
+repu_1,
+repu_2,
+requin_1,
+reseau_1,
+reserver_1,
+respecter_1,
+respirer_1,
+responable_1,
+responable_2,
+responable_3,
+ressembler_1,
+restaurant_1,
+rester_1_A,
+rester_1_B,
+resultat_1,
+retard_1,
+retenir_1_A,
+retenir_1_B,
+retourner_1,
+retroviseur_1,
+reunion_1_A,
+reunion_1_B,
+reussir_1,
+reveil_1,
+reveiller_1,
+rever_1,
+rever_2,
+revision_1,
+revolte_1,
+rez_de_chaussee_1,
+rhino_1,
+rhume_1_A,
+rhume_1_B,
+riche_1,
+riche_2,
+ride_1,
+rideau_1,
+rien_1,
+rien_2,
+riga_lettonie_1,
+rincer_1,
+rire_1_A,
+rire_1_B,
+rire_2_A,
+rire_2_B,
+risquer_1,
+riviere_1,
+riviere_2,
+riz_1,
+riz_2,
+riz_3,
+robe_1,
+robinet_1,
+robinet_2,
+robot_1,
+robot_menager_1,
+rochefort_1,
+roi_1,
+role_1,
+role_2,
+rollers_1,
+rolls_royce_1,
+rolls_royce_2,
+romain_1,
+rome_1,
+rompre_1,
+rond_1,
+rond_2,
+rond_point_1_A,
+rond_point_1_B,
+ronger_ongles_1,
+rose_1,
+rose_1_B,
+rose_2,
+rose_fleur_1,
+rouge_1_A,rouge
+rouge_1_B,
+rouge_levres_1,
+rouiller_1,
+rouleau_a_patisserie_1,
+rouleau_bandage_1,
+rouler_1,
+roumanie_1,
+roumanie_2,
+roumanie_3,
+roux_1_A,
+roux_1_B,
+roux_2,
+rue_1_A,
+rue_1_B,
+rue_2,
+rugby_1,
+rugby_2,#
+rugby_3,
+ruisseau_1,
+russie_1,
+russie_2,
+russie_3,
+rwanda_1,
+rythme_1,
+s_1_A,S
+s_1_B,S
+s_1_C,S
+s_envoyer_en_l_air_1,
+s_envoyer_en_l_air_2,
+sabena_1,
+sable_1,
+sabot_1,
+sabot_2,
+sabot_animal_1,
+sac_1,
+sac_2,
+sac_banane_1,
+sac_main_1,
+sado_1,
+sage_1,
+saigner_1,
+saigner_2,
+saint_1,
+saint_2,
+saint_gilles_ville_1,
+saint_gilles_ville_2,
+saint_josse_ten_noode_1,
+saint_marin_1,
+saint_nicolas_ville_1,
+saisir_1,
+saison_1_A,
+saison_1_B,
+saison_2,
+salade_1,
+salade_ble_1,
+salami_1,
+salami_2,
+salarie_1,
+sale_1_A,
+sale_1_B,
+sale_2,
+sale_3,
+salle_1,
+salle_2,
+salon_1,
+salon_2,
+salon_3,
+salon_4,
+salon_5,
+salon_auto_1,
+salope_1,
+salope_2,
+salopette_1,
+sambre_1,
+samedi_1,
+sandwich_1,
+sandwich_beurre_1,
+sang_1,
+sang_2,
+sanglier_1,
+sangloter_1,
+sans_1,
+sans_1_B,
+sans_2,
+sante_1,
+sapin_1,
+sarajevo_1,
+sardaigne_1_A,
+sardaigne_1_B,
+sardaigne_2,
+saturne_1,
+sauce_1,
+saucisson_1,"saucisse, saucisson"
+sauna_1_A,
+sauna_1_B,
+sauter_1,
+sauter_2,
+sauterelle_1,
+sauvage_1,
+sauvage_2,
+sauver_1,
+savoir_1,
+savoir_2,
+savon_1,
+scanner_1,
+schaerbeek_1,
+schaerbeek_2,
+scie_1,
+sciences_1,
+sciences_2,
+sciences_3,
+sciences_4,
+sclessin_liege_1,
+scorpion_1,
+se_pencher_1,
+seau_1,
+sec_1,
+sec_2,
+sechoir_1,
+secondaire_1,
+seconde_1,
+secret_1,
+secretaire_1,
+secretaire_2,
+section_1,
+securite_1,
+seducteur_1,
+sein_1_A,
+sein_1_B,
+sein_1_C,
+sein_1_D,
+sein_2,
+seisme_1,
+sel_1,
+sel_2,
+sel_3,
+selfie_1,
+semaine_1,
+semer_1,
+senegal_1,
+sens_1,
+sens_unique_1,
+sens_unique_2,
+senseo_marque_1,
+sentiment_1,
+sentir_1_A,
+sentir_1_B,
+sentir_2,
+sentir_ne_pas_bien_1,
+sentir_penser_1_A,
+sentir_penser_1_B,
+sentir_penser_2,
+separer_1,
+septembre_1,
+septembre_2,
+septembre_3,
+septieme_1,
+serbie_1,
+serie_1,
+serieux_1,
+serieux_2,
+seropositive_1,
+serpent_1,
+serre_1,
+serrer_main_1,
+serrer_main_1_B,
+serrer_main_2,
+serrer_presser_1,
+serveur_cafe_1,
+serveur_informatique_1,
+service_1,
+serviette_1,
+serviette_2,
+serviette_essui_1,
+seul_1,
+seul_2,
+seul_3,
+seul_4,
+severe_1,
+severe_2_A,
+severe_2_B,
+shampooing_1,
+shopping_1,
+short_1,
+si_1,
+sicile_1,
+sida_1,
+sida_2,
+signature_1,
+signer_mal_1,
+signwriting_1,
+silence_1,
+simple_1,
+singapour_1,
+singapour_2,
+singe_1,
+site_1,
+situation_1_A,
+situation_1_B,
+sixieme_1,
+skateboard_1,
+ski_1,
+skype_1,
+slovaquie_1,
+slovenie_1,
+sms_1,
+snob_1,
+social_1,
+sodomie_1,
+soeur_1_A,
+soeur_1_B,
+soeur_religieuse_1,
+soif_1,
+soif_2,
+soigner_1,
+soignies_ville_1,
+soignies_ville_2,
+soir_1,
+soir_2,
+soleil_1,
+soleil_2,
+solidarite_1,
+solide_1,
+solution_1,
+somalie_1,
+sommet_1,
+son_1,
+son_2,
+son_3,
+sonde_spatiale_1,
+sonner_1,
+sonner_2,
+sonner_3,
+sonnerie_ecole_1,
+sorciere_1,
+sorteur_1,
+sortie_autoroute_1,
+sortir_1,
+souffler_1,
+souffrir_1,
+soulager_1,
+soulager_2,
+soulager_3,
+soupe_1,
+source_1_A,
+source_1_B,
+sourcil_1,
+sourd_1,
+sourd_2,
+sourire_1,
+souris_1,
+souris_2,
+sous_1,
+sous_marin_1,
+sous_titre_1_A,
+sous_titre_1_B,
+soustraction_1_A,
+soustraction_1_B,
+soutenir_1,
+soutien_gorge_1,
+souvenir_1,
+souvent_1,
+souvent_2,
+souvent_3,
+spaghetti_1,
+special_1,
+special_2,
+sperme_1,
+sperme_2,
+sport_1,
+sport_2_A,
+sport_2_B,
+spray_1,
+sprite_1,
+squash_1,
+sri_lanka_1,
+stade_1,
+stage_1,
+stage_2,
+standard_club_foot_1,
+standard_club_foot_2,
+station_lavage_1,
+statistique_1,
+statue_1,
+statue_2,
+statut_1,
+stavelot_1,
+stethoscope_1,
+stnicolas_1,
+stnicolas_1_B,
+stnicolas_2,
+stresser_1,
+stresser_1_B,
+string_1,
+stupide_1,
+stupide_2,
+sucer_son_doigt_1,
+sucette_1,
+sucre_1,
+sucre_2,
+sucre_3,
+sucre_4_A,
+sucre_4_B,
+sud_1,
+sud_2,
+suede_1_A,
+suede_1_B,
+suede_2,
+suisse_1,
+suisse_2_A,
+suisse_2_B,
+suisse_3,
+suisse_4,
+suivant_1,
+suivre_1,
+superieur_1,
+supporter_1,
+supporter_soumis_1,
+supporteur_1,
+supporteur_2,
+sur_1,
+sur_lui_1,
+sur_moi_1,
+sur_toi_1,
+surface_1,
+surgir_1,
+surprise_1,
+surprise_2,
+surveiller_1,
+surveiller_2,
+sushi_1,
+suspendre_1,
+svp_1,
+svp_2,
+sympa_1,
+syndicat_1,
+syrie_1,
+systeme_1,
+t_1,T
+t_2_A,T
+t_2_B,T
+t_3,T
+tabac_1,
+table_1,
+tableau_1,
+tableau_2,
+tablette_1,
+tache_1,
+tache_2,
+taille_1,
+tailleur_1,
+taire_1_A,
+taire_1_B,
+taire_2_A,
+taire_2_B,
+taiwan_1,
+talent_1,
+talon_1,
+talon_2,
+tambour_1,
+tank_1,
+tante_1,
+tantot_1_A,
+tantot_1_B,
+tantot_2,
+taper_ordinateur_1,
+tapis_1,
+taquiner_1,
+taquiner_2,
+tard_1,
+tartiflette_1,
+tasse_1,
+taureau_1,
+taxe_1,
+taxe_2,
+taxe_3,
+taxe_4,
+taxi_1,
+taxi_2,
+taxi_3,
+taxi_4,
+tchequie_1,
+tchetchenie_1,
+technique_1,
+technique_2,
+teheran_iran_1,
+teinture_1,
+telecommande_1,
+telephone_1,
+telephone_2,
+television_1,
+television_2,
+television_3,
+temoin_1_A,
+temoin_1_B,
+tempe_1_A,
+tempe_1_B,
+temperature_1,
+temps_avoir_1,
+temps_avoir_2,
+temps_avoir_3,
+tenir_1,
+tennis_1_A,
+tennis_1_B,
+tente_1,
+tente_2,
+terrasse_1,
+terre_1,
+terre_planete_1,
+terrible_1,
+terroriste_1,
+tete_1,
+tete_2,
+tete_3,
+tete_tourne_1,
+tetine_1,
+teton_1,
+tetu_1_A,
+tetu_1_B,
+tetu_2,
+texas_1,
+texte_1,
+tgv_1,
+thailande_1,
+the_1,
+the_2,
+theatre_1_A,
+theatre_1_B,
+theatre_1_C,
+thermometre_1,
+thyroide_1,
+tibet_1,
+tigre_1,
+tilleur_ville_1,
+timbre_1_A,
+timbre_1_B,
+timide_1_A,
+timide_1_B,#
+tintin_1,
+tiramisu_1,
+tirer_ballon_1,
+tirer_fusil_1,
+tirer_fusil_2,
+tiroir_1,
+tiroir_2,
+tissu_1,
+tissu_2,
+titre_1,
+titulaire_1,titulaire
+toboggan_1,
+toi_1_A,
+toi_1_B,#
+toile_araignee_1,
+toilette_1,
+toilette_2,
+toilette_3,
+toit_1,
+toit_2,
+toit_ouvrant_voiture_1,
+tokyo_1,
+tomate_1,
+tomate_2,
+tomate_3,
+tomber_1,
+tomber_2,
+tomber_3,
+tomber_a_la_renverse_1,
+tomber_amoureux_1,
+tomber_dans_les_pommes_1,
+tomber_objet_1,
+tomber_objet_2,
+ton_1,
+ton_2,
+ton_3,
+tondeuse_1,
+tongres_1,
+toque_1,
+toronto_1,
+torrent_1,
+tortue_1,
+tortue_de_mer_1,
+torturer_1,
+tot_1,
+tot_2,
+total_1,
+total_2,
+total_3,
+toucher_1,
+toucher_2,
+toujours_1,
+toupie_1,
+tour_1,
+tour_batiment_1,
+tour_eiffel_1_A,
+tour_eiffel_1_B,#
+tourisme_1,
+tournai_1,
+tournesol_1,
+tournevis_1,
+tournoi_1,
+tous_deux_1,
+tous_dimanche_1,
+tous_jeudi_1,
+tous_les_deux_1,
+tous_les_deux_2,
+tous_lundi_1,
+tous_mardi_1,
+tous_mercredi_1,
+tous_mercredi_2,
+tous_mercredi_2_B,
+tous_mercredi_3,
+tous_samedi_1,
+tous_vendredi_1,
+toussaint_1,
+tousser_1,
+tout_1,
+tout_2,
+tout_de_suite_1,
+tout_est_en_ordre_1,
+tout_monde_1,
+toyota_1,
+tp_1,
+trace_1,
+tracteur_1,
+tradition_1,
+traduire_1_A,
+traduire_1_B,
+train_1_A,
+train_1_B,
+train_2,
+trainer_1,
+tram_1_A,
+tram_1_B,
+tram_2,
+tram_3,
+tram_4,
+tranche_1,
+tranchee_1,
+tranchee_2,
+trancheuse_1,
+tranquille_1,
+transexuel_1,
+transparent_1,
+transparent_2,
+transpirer_1_A,
+transpirer_1_B,
+transpirer_2,
+transport_1,
+transport_2,
+transporter_1,
+transporter_2,
+travailler_1,
+travailler_2,
+travailler_3,
+travailler_4,
+travaux_1,
+travaux_2,
+trefle_carte_1,
+trefle_carte_2,
+trefle_carte_3,
+trembler_1,
+trepied_1,
+tresorerie_1,
+triangle_1,
+triangle_2,
+triathlon_1,
+tricher_1,
+tricher_2,
+tricoter_1,
+triple_1,
+trisomique_1,
+triste_1,
+triste_1_B,
+troisieme_1,
+troisieme_2,
+trombone_1,
+trompe_1,
+tromper_1_A,
+tromper_1_B,
+tromper_2,
+trompette_1,
+tronc_1,
+tronc_2,
+tronc_humain_1,
+tronc_humain_2,
+trottinette_1_A,
+trottinette_1_B,
+trottoir_1,
+trou_1_A,
+trou_1_B,
+trouver_1,
+trouver_idee_1,
+ts_1,
+tshirt_1_A,
+tshirt_1_B,
+tsunami_1,
+ttf_1,
+tuba_plongee_1,
+tuer_1,
+tuer_2,
+tuer_3,
+tuer_4,
+tunisie_1,
+tunnel_1,
+turkmenistan_1,
+turnhout_1,
+turquie_1,
+turquie_2,
+turquoise_1,
+turquoise_1_B,
+tuyau_1,
+tuyau_2,
+tva_1,
+twix_1,
+typique_1,
+u_1,U
+u_2,U
+uccle_1,
+ukraine_1,
+ukraine_2,
+un_par_mois_1,
+unir_1,
+universite_1,
+universite_2,
+uranus_1,
+urgent_1,
+uruguay_1,
+usa_1,
+usa_2,
+user_1,
+usine_1,
+v_1,
+va_ordre_1,vas-y !
+vacances_1,
+vaccine_1,
+vaccine_2,
+vache_1,
+vagin_1,
+vagin_2,
+vagin_3,
+vague_1,
+vaisselle_1,
+vaisselle_2,
+valais_suisse_1,
+valencia_venezuela_1,
+valeur_1,
+valise_1,
+vallee_1,
+valoir_1,
+vanille_1,
+vanille_2,
+vapeur_train_1,
+varsovie_pologne_1,
+vase_1_A,
+vase_1_B,
+vaste_1,
+vatican_1,
+veau_1,
+veau_2,
+vedette_bateau_1,
+vegan_1,
+vegetal_1,
+vegetalien_1,
+veine_1,
+velo_1,
+velo_2,
+velo_3,
+velo_4,
+velours_1,
+vendre_1_A,
+vendre_1_B,
+vendredi_1,
+venezuela_1,
+venger_1,
+venger_2,
+venir_1,
+vent_1,
+ventre_1,
+ventre_tourne_1,
+venus_1,
+ver_de_terre_1,
+veranda_1,
+verbe_1,
+verglas_1,
+verifier_1,#
+vernis_a_onglets_1,
+verre_1,
+verser_1,
+vert_1_A,vert
+vert_1_B,
+vert_1_C,
+vert_2,
+verviers_1,
+veste_1,
+vetement_1,
+veterinaire_1,
+veterinaire_2,
+veuf_1,
+viande_1,
+vibrer_1,
+vice_versa_1,
+vide_1,
+vide_2,
+vide_3,
+vide_4,
+video_1,
+video_2,
+video_3,
+vie_1,
+vie_2,
+vielsam_1,
+viens_1,
+vietnam_1,
+vietnam_2,
+vieux_1,
+villa_1,
+villa_2,
+village_1,
+village_2,
+ville_1_A,ville (1)
+ville_1_B,ville (2)
+ville_2,ville (3)
+vin_1,
+vinaigre_1,
+vinaigre_2_A,
+vinaigre_2_B,
+viol_1_A,
+viol_1_B,
+violon_1,
+violoncelle_1,
+virgule_1,
+vis_1,
+visa_banque_1,
+visiter_1,
+visiter_2,
+visiter_rendre_1,
+visuel_1,
+vitamine_1,
+vite_1_A,
+vite_1_B,
+vitrine_1,
+vivant_1,
+vocabulaire_1,
+vocabulaire_2,
+voici_1,
+voie_1,
+voila_1,
+voir_1,
+voir_2,
+voir_2_B,
+voisin_1,
+voisin_2,
+voiture_1,
+voiture_2,
+voix_1,
+voix_2,
+volcan_1,
+volcan_2,
+voler_1,
+voler_2,
+voler_3,
+voler_oiseau_1,
+volleyball_1,
+volonte_1,
+volume_grandeur_1,
+volvo_1,
+vomir_1_A,
+vomir_1_B,
+voter_1,
+voter_2,
+vouloir_1,
+vous_1,
+voyage_1,
+voyage_2,
+voyage_3,
+voyage_3_B,
+voyage_4,
+voyelle_1,
+voyou_1,
+vrai_1,
+vw_1,
+w_1,
+w_2,
+walibi_1,
+walibi_2,
+wallonie_1,
+wallonie_2,
+waremme_ville_1,
+washington_dc_1,
+waterloo_1,
+waterloo_2,
+watermael_boitsfort_1,
+wavre_1,
+wavre_2,
+webcam_1,
+webcam_2,
+weekend_1_A,
+weekend_1_B,
+weekend_1_C,
+whisky_1,
+whisky_2,
+wifi_1,
+windows_1,
+wok_1,
+woluwe_1_A,
+woluwe_1_B,
+woluwe_2,
+word_1,
+x_1,
+x_2_A,
+x_2_B,
+xylophone_1,
+y_1_A,
+y_1_B,
+y_2,
+yaourt_1,
+yeux_1,
+yougoslavie_1,
+youtube_1,
+z_1_A,
+z_1_B,
+zambie_1,
+zaventem_1,
+zaventem_2,
+zebre_1,
+zen_1_A,
+zen_1_B,
+zizi_gros_1,
+zizi_petit_1,
+zizi_petit_2,
+zoo_1,zoo
+zut_1_A,
+zut_1_B,
+zut_2,
+poney_1,
+marbre_1,
+lumiere_2,
+lunch_garden_1,
+leger_2,
+lettre_abc_2,
+gonfler_1,
+lourd_2,
+manage_ville_1,
+marionnette_1,
+maquiller_2,
+que_comparaison_1,
+aborigenes_australie_1,
+lisbonne_portugal_1,
+mathematique_1,
+guide_1,
+kot_1,
+souple_1,
+avoir_le_bras_long_1,

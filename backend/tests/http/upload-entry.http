@@ -1,0 +1,24 @@
+### 1. POST request to get an access token
+POST http://127.0.0.1:8000/auth/generate/access_token
+Content-Type: application/json
+
+{
+  "username_or_email": "ppoitier",
+  "password": "john_password"
+}
+
+> {% client.global.set("access_token", response.body.access_token) %}
+
+###
+
+### 2. POST request to upload a new lexicon entry
+POST http://127.0.0.1:8000/lexicon/upload?words=word1&words=word2&words=actuel&lexicon_ids=74746975-cdd2-4621-bc39-594703f7dd9b
+Authorization: Bearer {{access_token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="video_file"; filename="example.webm"
+Content-Type: video/webm
+
+< ./example.webm
+------WebKitFormBoundary7MA4YWxkTrZu0gW--

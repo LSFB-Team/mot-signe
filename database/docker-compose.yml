@@ -1,0 +1,46 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:16.2-alpine
+    volumes:
+      - ./scripts:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: "give_me_a_sign"
+      POSTGRES_USER: "gmas"
+      POSTGRES_PASSWORD: "password"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  backend:
+    image: gmas/backend
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:80"
+    environment:
+      DB_HOST: "db"
+      DB_PORT: "5432"
+      DB_NAME: "give_me_a_sign"
+      DB_USER: "gmas"
+      DB_PASSWORD: "password"
+      DB_DATABASE: "give_me_a_sign"
+    depends_on:
+      db:
+        condition: service_healthy

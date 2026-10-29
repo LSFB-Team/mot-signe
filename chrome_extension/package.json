@@ -1,0 +1,18 @@
+{
+  "name": "mot-signe",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build:main": "vite build --mode main",
+    "build:content": "vite build --mode content",
+    "build:background": "vite build --mode background",
+    "build": "vite build --mode main && vite build --mode content && vite build --mode background"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@types/chrome": "^0.0.297",
+    "svelte": "^5.28.2",
+    "vite": "^6.3.3"
+  }
+}

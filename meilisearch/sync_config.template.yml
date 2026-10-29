@@ -1,0 +1,27 @@
+debug: true
+meilisearch:
+  api_url: http://meilisearch:7700/
+  api_key: __MEILI_MASTER_KEY__
+  insert_size: 1000
+  insert_interval: 10
+
+progress:
+  type: file
+
+source:
+  type: postgres
+  host: database
+  port: 5432
+  database: __POSTGRES_DB__
+  user: __POSTGRES_USER__
+  password: __POSTGRES_PASSWORD__
+
+sync:
+  - table: words
+    index: words
+    pk: id
+    full: true
+    fields:
+      id:
+      word:
+      normalized:

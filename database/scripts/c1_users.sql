@@ -1,0 +1,1 @@
+INSERT INTO public.users (id, username, email, firstname, lastname, hashed_password, email_verified) VALUES ('a955888b-587c-4ff4-89ad-a36ff6c08bab', 'john', 'john@example.com', 'John', 'Smith', '$2b$12$rvVcvAV0wiuk4TbUW0tcOuzAwB.X85/MYw0qbmYI8fBMJdeuk2Vku', true);

@@ -1,0 +1,66 @@
+# Backups
+backups/
+!backups/.gitkeep
+
+# Video Files
+*.webm
+*.mp4
+*.gif
+*.webp
+backend/static/videos/tmp/*.png
+!not-found.webm
+
+
+# Python
+__pycache__
+venv
+virtualenv
+.vscode
+
+# Node modules and build destinations
+node_modules/
+dist/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+scripts/outputs
+./populate_db_package
+populate_db_package/d_create_mock_data.sql
+populate_db_package/README.md
+scripts/ressources/website_users.csv
+meilisearch/data/data.ms
+meilisearch/data/dumps
+meilisearch/progress.json
+backend/app/mail.env
+backend/mail.env
+
+# Sensitive data
+deploy_config/secrets/*
+!deploy_config/secrets/.gitkeep
+/.env
+backend/.env
+*.pem
+database/data/
+!database/data/.gitkeep

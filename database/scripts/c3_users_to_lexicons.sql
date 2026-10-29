@@ -1,0 +1,1 @@
+INSERT INTO public.users_to_lexicons (user_id, lexicon_id, is_admin, is_approved) VALUES ('a955888b-587c-4ff4-89ad-a36ff6c08bab', '74746975-cdd2-4621-bc39-594703f7dd9b', true, true);

@@ -1,0 +1,5 @@
+### 1. GET public Lexicon
+@lexicon_id = d85c7755-7909-4123-95c3-8e0c867568f1
+GET http://127.0.0.1:8000/lexicons/{{lexicon_id}}
+
+###

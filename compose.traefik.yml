@@ -1,0 +1,58 @@
+services:
+  database:
+    ports: []
+
+  backend:
+    ports: []
+    networks:
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+
+      # --- HTTPS Router ---
+      - "traefik.http.routers.${PROJECT_NAME}_backend.rule=Host(`${BACKEND_URL_HOST}`)"
+      - "traefik.http.routers.${PROJECT_NAME}_backend.entrypoints=websecure"
+      - "traefik.http.routers.${PROJECT_NAME}_backend.tls.certresolver=${TRAEFIK_CERTRESOLVER}"
+
+      # --- Service ---
+      # Point Traefik to the internal port of the backend service
+      - "traefik.http.services.${PROJECT_NAME}_backend.loadbalancer.server.port=80"
+
+  frontend:
+    ports: []
+    networks:
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+
+      # --- HTTPS Router ---
+      - "traefik.http.routers.${PROJECT_NAME}_frontend.rule=Host(`${FRONTEND_URL_HOST}`)"
+      - "traefik.http.routers.${PROJECT_NAME}_frontend.entrypoints=websecure"
+      - "traefik.http.routers.${PROJECT_NAME}_frontend.tls.certresolver=${TRAEFIK_CERTRESOLVER}"
+      
+      # --- Service ---
+      - "traefik.http.services.${PROJECT_NAME}_frontend.loadbalancer.server.port=80"
+
+  meilisearch:
+    ports: []
+    networks:
+      - traefik-net
+    labels:
+      # Optional: This exposes your Meilisearch instance publicly.
+      # You can remove these labels if you want to keep it private.
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+
+      # --- HTTPS Router ---
+      - "traefik.http.routers.${PROJECT_NAME}_meilisearch.rule=Host(`meili.${FRONTEND_URL_HOST}`)"
+      - "traefik.http.routers.${PROJECT_NAME}_meilisearch.entrypoints=websecure"
+      - "traefik.http.routers.${PROJECT_NAME}_meilisearch.tls.certresolver=${TRAEFIK_CERTRESOLVER}"
+      
+      # --- Service ---
+      - "traefik.http.services.${PROJECT_NAME}_meilisearch.loadbalancer.server.port=7700"
+
+networks:
+  traefik-net:
+    external: true

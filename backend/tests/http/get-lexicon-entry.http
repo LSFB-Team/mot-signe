@@ -1,0 +1,7 @@
+### 1. GET public lexicon entry
+@public_entry_id = 119422f0-6a55-43c0-a599-58fb7b8acfd7
+GET http://127.0.0.1:8000/lexicon-entries/{{public_entry_id}}
+
+### 2. GET private lexicon entry
+@private_entry_id = d8426afb-40ca-42c8-89cd-414043efeb10
+GET http://127.0.0.1:8000/lexicon-entries/{{private_entry_id}}

@@ -1,0 +1,17 @@
+
+:root {
+    --mosi-black: #000000;
+    --mosi-white: #FFFFFF;
+    --mosi-background: #CDCDCD;
+    --mosi-content: #01B1AF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}

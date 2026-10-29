@@ -1,0 +1,1 @@
+from .corpus_lexicon import load_corpus_lexicon_entries

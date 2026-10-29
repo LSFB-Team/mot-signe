@@ -1,0 +1,15 @@
+### 1. POST request to get an access token
+POST http://127.0.0.1:8000/auth/generate/access_token
+Content-Type: application/json
+
+{
+  "username_or_email": "ppoitier",
+  "password": "john_password"
+}
+
+> {% client.global.set("access_token", response.body.access_token) %}
+
+
+### 2. GET request to users/me using the token
+GET http://127.0.0.1:8000/users/me
+Authorization: Bearer {{access_token}}
