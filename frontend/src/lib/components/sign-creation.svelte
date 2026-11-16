@@ -1,92 +1,181 @@
+<!--
+@component
+Form creating a new sign: a video (recorded with the webcam or imported from a file),
+its French words and the private lexicons it is added to.
+Once saved, the user is redirected to their signs.
+
+```svelte
+<SignCreation words={["bonjour"]} />
+```
+-->
+
 <script>
     import { onMount } from "svelte";
     import {
+        MediaCard,
         MultiSelectField,
         TagList,
-        VideoImport,
-        VideoRecording,
+        VideoImporter,
+        VideoRecorder,
     } from "sign-language-widgets";
     import {
         get_lexicons,
         upload_new_sign,
     } from "$lib/services/lexicons.service.js";
-    import { LexiconMembership } from "$lib/entities/lexicon.js";
     import { goto } from "$app/navigation";
 
     /**
-     * @typedef SignCreationProps
-     * @property {string[] | Null} words - List of words associated with the sign.
-     **/
+     * @typedef {import('sign-language-widgets').TagItem} TagItem
+     * @typedef {import('sign-language-widgets').MultiSelectOption} MultiSelectOption
+     * @typedef {import('$lib/entities/lexicon.js').LexiconMembership} LexiconMembership
+     *
+     * @typedef {'recording' | 'importing'} CreationMode - How the video is provided.
+     * @typedef {'idle' | 'countdown' | 'recording' | 'recorded'} RecordingStatus - Step of the `VideoRecorder`.
+     *
+     * @typedef {Object} Props
+     * @property {string[]} [words] - Initial words associated with the sign.
+     */
 
-    /** @type {SignCreationProps} */
-    let { words = ["Mot associé (à modifier)"] } = $props();
+    /** Placeholder word: the sign can't be saved until it is replaced. */
+    const DEFAULT_WORD = "Mot associé (à modifier)";
+
+    /** @type {Props} */
+    let { words = [DEFAULT_WORD] } = $props();
+
+    /** @type {CreationMode} */
     let mode = $state("recording");
-    let current_recording_state = $state("waiting");
+    /** @type {RecordingStatus} */
+    let recording_status = $state("idle");
 
-    /** @type {{id: string, name: string, selected: boolean}[]} */
-    let lexicon_options = $state([]);
-    /** @type {{url: string, mime_type: string} | null} */
-    let new_video = $state(null);
+    /**
+     * Video recorded with the webcam.
+     * @type {Blob | undefined}
+     */
+    let recorded_video = $state();
+    /**
+     * Video imported from a file (`undefined` when the user removes it).
+     * @type {File | undefined}
+     */
+    let imported_video = $state();
 
-    let has_modified_words = $derived.by(() => {
-        return (
-            words && words.length > 0 && words[0] !== "Mot associé (à modifier)"
-        );
+    /**
+     * Video that will be uploaded, according to the current mode.
+     * A recording is only kept while the recorder shows it (not while re-recording).
+     * @type {Blob | undefined}
+     */
+    let new_video = $derived.by(() => {
+        if (mode === "importing") {
+            return imported_video;
+        }
+        return recording_status === "recorded" ? recorded_video : undefined;
     });
 
     /**
-     * @param {{url: string, mime_type: string}} recorded_video
+     * Words of the sign, as tags. Seeded from the `words` prop, and seeded again
+     * when it changes (e.g. once the reference sign is loaded); edited locally afterwards.
+     * @type {TagItem[]}
      */
-    function on_new_sign(recorded_video) {
-        new_video = recorded_video;
+    let tags = $derived(
+        words.map((text) => ({ id: crypto.randomUUID(), text })),
+    );
+
+    /** @type {MultiSelectOption[]} */
+    let lexicon_options = $state([]);
+
+    let has_modified_words = $derived(
+        tags.length > 0 && tags[0].text !== DEFAULT_WORD,
+    );
+
+    /**
+     * Switches between recording and importing, dropping the current recording.
+     *
+     * @param {MouseEvent} event - Click on a tab.
+     * @param {CreationMode} new_mode - Selected mode.
+     */
+    function select_mode(event, new_mode) {
+        event.preventDefault();
+        if (new_mode === mode) {
+            return;
+        }
+        mode = new_mode;
+        recording_status = "idle";
+        recorded_video = undefined;
     }
 
+    /**
+     * Tells whether a word is already associated with the sign (ignoring case).
+     *
+     * @param {string} text - Text to look for.
+     * @param {string} [ignored_id] - Id of a tag left out of the search (the edited one).
+     * @returns {boolean}
+     */
+    function has_word(text, ignored_id) {
+        const lowered = text.toLowerCase();
+        return tags.some(
+            (tag) => tag.id !== ignored_id && tag.text.toLowerCase() === lowered,
+        );
+    }
+
+    /**
+     * @param {string} text - New word added to the sign.
+     */
+    function on_word_added(text) {
+        if (has_word(text)) {
+            return;
+        }
+        tags = [...tags, { id: crypto.randomUUID(), text }];
+    }
+
+    /**
+     * @param {string} id - Id of the edited word.
+     * @param {string} text - New text of the word.
+     */
+    function on_word_updated(id, text) {
+        if (has_word(text, id)) {
+            return;
+        }
+        tags = tags.map((tag) => (tag.id === id ? { id, text } : tag));
+    }
+
+    /**
+     * @param {string} id - Id of the word removed from the sign.
+     */
+    function on_word_deleted(id) {
+        tags = tags.filter((tag) => tag.id !== id);
+    }
+
+    /**
+     * Reports an error of the video widgets (camera refused, recording failure...).
+     *
+     * @param {unknown} error
+     */
+    function on_video_error(error) {
+        console.error(error);
+    }
+
+    /**
+     * Uploads the new sign, then goes to the signs of the user (or home on failure).
+     */
     async function on_save_sign() {
         if (!new_video) {
             return;
         }
-        const video_blob = await (await fetch(new_video.url)).blob();
         const lexicon_ids = lexicon_options
             .filter((lex) => lex.selected)
             .map((lex) => lex.id);
+        // Recorded videos have types such as "video/webm;codecs=vp9": keep the bare MIME type.
+        const mime_type = new_video.type.split(";")[0];
         try {
-            const lexicon_entry = await upload_new_sign(
-                video_blob,
-                new_video.mime_type,
-                words,
+            await upload_new_sign(
+                new_video,
+                mime_type,
+                tags.map((tag) => tag.text),
                 lexicon_ids,
             );
             await goto("/signs/me");
         } catch (err) {
             await goto("/");
         }
-    }
-
-    /**
-     * @param {number} index - Index of the updated word.
-     * @param {string} new_word - New word that replace the old word at that index.
-     */
-    function on_update_word(index, new_word) {
-        const updated_words = [...words];
-        updated_words[index] = new_word;
-        words = [...new Set(updated_words)];
-    }
-
-    /**
-     * @param {string} new_word - New word added to the sign.
-     */
-    function on_new_word(new_word) {
-        const updated_words = [...words, new_word];
-        words = [...new Set(updated_words)];
-    }
-
-    /**
-     * @param {number} index - A word is deleted from the sign.
-     */
-    function on_delete_word(index) {
-        const updated_words = [...words];
-        updated_words.splice(index, 1);
-        words = [...new Set(updated_words)];
     }
 
     onMount(() => {
@@ -115,32 +204,37 @@
         <li class="nav-item">
             <!-- svelte-ignore a11y_invalid_attribute -->
             <a
-                class="nav-link"
-                class:active={mode === "recording"}
+                class={["nav-link", { active: mode === "recording" }]}
                 href="#"
-                onclick={() => (mode = "recording")}>Enregistrer</a
+                onclick={(event) => select_mode(event, "recording")}
+                >Enregistrer</a
             >
         </li>
         <li class="nav-item">
             <!-- svelte-ignore a11y_invalid_attribute -->
             <a
-                class="nav-link"
-                class:active={mode === "importing"}
+                class={["nav-link", { active: mode === "importing" }]}
                 href="#"
-                onclick={() => (mode = "importing")}>Importer</a
+                onclick={(event) => select_mode(event, "importing")}
+                >Importer</a
             >
         </li>
     </ul>
 
     <div class="sign-creation_video">
-        {#if mode === "recording"}
-            <VideoRecording
-                bind:current_state={current_recording_state}
-                on_recorded={on_new_sign}
-            />
-        {:else if mode === "importing"}
-            <VideoImport on_imported={on_new_sign} />
-        {/if}
+        <MediaCard fluid highlighted={recording_status === "recording"}>
+            {#snippet media()}
+                {#if mode === "recording"}
+                    <VideoRecorder
+                        bind:status={recording_status}
+                        on_recorded={(blob) => (recorded_video = blob)}
+                        on_error={on_video_error}
+                    />
+                {:else}
+                    <VideoImporter bind:file={imported_video} />
+                {/if}
+            {/snippet}
+        </MediaCard>
     </div>
 
     <div class="sign-creation_info">
@@ -148,10 +242,10 @@
             <h3>Mots en français :</h3>
             <TagList
                 editable
-                on_new={on_new_word}
-                on_updated={on_update_word}
-                on_deleted={on_delete_word}
-                texts={words}
+                {tags}
+                on_added={on_word_added}
+                on_updated={on_word_updated}
+                on_deleted={on_word_deleted}
             />
         </div>
         <div>

@@ -1,8 +1,29 @@
+<!--
+@component
+Searchable, paginated list of signs. The search criteria live in the URL (see `SignSearchBar`).
+Each sign can be downloaded, opened, hidden (when editable) or used as a reference for a new sign;
+lexicon administrators can also approve or reject the signs waiting in their lexicon.
+
+```svelte
+<SignSearch />
+<SignSearch lexicon_id={lexicon.id} />
+<SignSearch my_signs />
+```
+-->
+
 <script>
     import { page } from "$app/state";
     import { onMount } from "svelte";
 
-    import { SignGroup } from "sign-language-widgets";
+    import {
+        AddVideoIcon,
+        DownloadIcon,
+        HideIcon,
+        InfoIcon,
+        SignGroup,
+        VideoAction,
+        VideoDownloadDialog,
+    } from "sign-language-widgets";
 
     import SignSearchBar from "$lib/components/signs/interaction/sign-search-bar.svelte";
     import Pagination from "$lib/components/navigation/pagination.svelte";
@@ -25,13 +46,21 @@
         update_sign_word,
     } from "$lib/services/words.service.js";
     import { goto } from "$app/navigation";
+    import { to_sign_item } from "$lib/entities/sign-item.js";
 
     /**
      * @typedef {import('$lib/entities/lexicon-entry.js').LexiconEntry} LexiconEntry
      * @typedef {import('$lib/entities/lexicon.js').LexiconMembership} LexiconMembership
+     * @typedef {import('sign-language-widgets').SignItem} SignItem
+     * @typedef {import('sign-language-widgets').MultiSelectOption} MultiSelectOption
+     *
+     * @typedef {Object} Props
+     * @property {string} [lexicon_id] - Restricts the search to this lexicon (hides the lexicon selector).
+     * @property {boolean} [my_signs=false] - If true, only the signs of the current user are searched.
+     * @property {boolean} [show_sign_status=true] - If true, the search bar shows the sign status filter.
      */
 
-    /** @type {{lexicon_id?: string, my_signs?: boolean, show_sign_status?: boolean, with_actions?: boolean}} */
+    /** @type {Props} */
     let { lexicon_id, my_signs = false, show_sign_status = true } = $props();
     let show_lexicon_selector = $derived(!lexicon_id);
     /** @type {LexiconMembership | null} */
@@ -52,12 +81,26 @@
     /** @type {string} */
     let sign_status = $state("all");
 
-    /** @type {{id: string, url: string, mime_type: string, words: string[]}[]} */
+    /** @type {SignItem[]} */
     let signs = $state([]);
-    /** @type {{id: string, name: string, selected: boolean}[]} */
+    /**
+     * Ids of the signs the user can approve or reject in the current lexicon.
+     * @type {Set<string>}
+     */
+    let approvable_sign_ids = $state.raw(new Set());
+    /** @type {MultiSelectOption[]} */
     let lexicon_options = $state([]);
 
+    /** @type {ConfirmModal | undefined} */
     let delete_sign_modal = $state();
+
+    /** Whether the download dialog is open. */
+    let download_open = $state(false);
+    /**
+     * Sign being downloaded (chosen before the format).
+     * @type {string | undefined}
+     */
+    let download_sign_id = $state();
 
     $effect.pre(() => {
         const url_params = page.url.searchParams;
@@ -119,6 +162,9 @@
         }
     });
 
+    /**
+     * Runs the search with the current criteria and refreshes the displayed signs.
+     */
     function update_entries() {
         search_lexicon_entries({
             search: current_search,
@@ -133,6 +179,8 @@
              */
             ({ total_pages, entries }) => {
                 nb_pages = total_pages;
+                /** @type {Set<string>} */
+                const approvable_ids = new Set();
                 signs = entries.map((entry) => {
                     let can_approve = false;
                     if (lexicon_id && !!lexicon_membership) {
@@ -142,29 +190,41 @@
                         can_approve =
                             lexicon_membership.is_admin && !is_entry_approved;
                     }
-                    return {
-                        id: entry.id,
-                        url: entry.url,
-                        mime_type: entry.mime_type,
-                        words: entry.words,
-                        editable: entry.editable,
-                        with_actions: can_approve,
-                        highlighted: can_approve,
-                    };
+                    if (can_approve) {
+                        approvable_ids.add(entry.id);
+                    }
+                    return to_sign_item(entry, { highlighted: can_approve });
                 });
+                approvable_sign_ids = approvable_ids;
             },
         );
     }
 
     /**
-     * @param {string} sign_id
-     * @param {string} extension
+     * Opens the download dialog for a sign: the format is chosen there.
+     *
+     * @param {string} sign_id - Id of the sign to download.
      */
-    function handle_sign_download(sign_id, extension) {
-        download_sign(sign_id, extension).then().catch();
+    function ask_sign_download(sign_id) {
+        download_sign_id = sign_id;
+        download_open = true;
     }
 
     /**
+     * Downloads the sign chosen with `ask_sign_download`.
+     *
+     * @param {string} extension - Chosen format (gif, webp, mp4 or webm).
+     */
+    function handle_sign_download(extension) {
+        if (!download_sign_id) {
+            return;
+        }
+        download_sign(download_sign_id, extension).then().catch();
+    }
+
+    /**
+     * Opens the page of a sign.
+     *
      * @param {string} sign_id
      */
     function handle_sign_info(sign_id) {
@@ -172,6 +232,8 @@
     }
 
     /**
+     * Deletes a sign, after a confirmation.
+     *
      * @param {string} sign_id
      */
     function handle_hide_sign(sign_id) {
@@ -191,6 +253,8 @@
     }
 
     /**
+     * Opens the creation form with a sign as reference.
+     *
      * @param {string} sign_id
      */
     function handle_sign_add_from(sign_id) {
@@ -198,37 +262,47 @@
     }
 
     /**
-     * @param {string} sign_id
-     * @param {string} new_word
+     * Adds a word to a sign.
+     *
+     * @param {SignItem} sign - Sign receiving the word.
+     * @param {string} text - Text of the new word.
      */
-    function handle_new_word(sign_id, new_word) {
-        add_word_to_sign(sign_id, new_word)
+    function handle_word_added(sign, text) {
+        add_word_to_sign(sign.id, text)
             .then(() => update_entries())
             .catch();
     }
 
     /**
-     * @param {string} sign_id
-     * @param {string} word_id
-     * @param {string} new_word
+     * Renames a word of a sign.
+     *
+     * @param {SignItem} sign - Sign owning the word.
+     * @param {string} word_id - Id of the edited word.
+     * @param {string} text - New text of the word.
      */
-    function handle_word_update(sign_id, word_id, new_word) {
-        update_sign_word(sign_id, word_id, new_word)
+    function handle_word_updated(sign, word_id, text) {
+        update_sign_word(sign.id, word_id, text)
             .then(() => update_entries())
             .catch();
     }
 
     /**
-     * @param {string} sign_id
-     * @param {string} word_id
+     * Removes a word from a sign.
+     *
+     * @param {SignItem} sign - Sign owning the word.
+     * @param {string} word_id - Id of the deleted word.
      */
-    function handle_word_deletion(sign_id, word_id) {
-        delete_sign_word(sign_id, word_id)
+    function handle_word_deleted(sign, word_id) {
+        delete_sign_word(sign.id, word_id)
             .then(() => update_entries())
             .catch();
     }
 
-    /** @param {string} sign_id */
+    /**
+     * Approves a sign waiting in the current lexicon.
+     *
+     * @param {string} sign_id
+     */
     function handle_approve_sign(sign_id) {
         if (!lexicon_membership) {
             return;
@@ -238,7 +312,11 @@
         );
     }
 
-    /** @param {string} sign_id */
+    /**
+     * Rejects a sign waiting in the current lexicon.
+     *
+     * @param {string} sign_id
+     */
     function handle_reject_sign(sign_id) {
         if (!lexicon_membership) {
             return;
@@ -269,57 +347,66 @@
     />
 {/if}
 
-{#snippet compact_actions(sign_id)}
-    <div class="approval-compact-actions">
-        <button
-            class="btn btn-sm btn-outline-success"
-            title="Approuver"
-            onclick={() => handle_approve_sign(sign_id)}
-        >
-            &#10004;
-        </button>
-        <button
-            class="btn btn-sm btn-outline-danger"
-            title="Rejeter"
-            onclick={() => handle_reject_sign(sign_id)}
-        >
-            &#10006;
-        </button>
-    </div>
-{/snippet}
-
-{#snippet actions(sign_id)}
-    <div class="approval-actions">
-        <button
-            class="btn btn btn-outline-success"
-            title="Approuver"
-            onclick={() => handle_approve_sign(sign_id)}
-        >
-            &#10004; <span>Approuver</span></button
-        >
-        <button
-            class="btn btn btn-outline-danger"
-            title="Rejeter"
-            onclick={() => handle_reject_sign(sign_id)}
-        >
-            &#10006; <span>Rejeter</span></button
-        >
-    </div>
-{/snippet}
-
 <div class="search-results">
     <SignGroup
-            on_add_from_sign={handle_sign_add_from}
-            on_hide_sign={handle_hide_sign}
-            on_new_word={handle_new_word}
-            on_sign_download={handle_sign_download}
-            on_sign_info={handle_sign_info}
-            on_updated_word={handle_word_update}
-            on_deleted_word={handle_word_deletion}
-            {compact_actions}
-            {actions}
-            {signs}
-    />
+        {signs}
+        on_word_added={handle_word_added}
+        on_word_updated={handle_word_updated}
+        on_word_deleted={handle_word_deleted}
+    >
+        {#snippet video_actions_left(sign)}
+            {#if sign.editable}
+                <VideoAction
+                    label="Supprimer"
+                    onclick={() => handle_hide_sign(sign.id)}
+                >
+                    <HideIcon />
+                </VideoAction>
+            {/if}
+            <VideoAction
+                label="Ajouter un signe à partir de celui-ci"
+                onclick={() => handle_sign_add_from(sign.id)}
+            >
+                <AddVideoIcon />
+            </VideoAction>
+        {/snippet}
+        {#snippet video_actions_right(sign)}
+            <VideoAction
+                label="Télécharger"
+                onclick={() => ask_sign_download(sign.id)}
+            >
+                <DownloadIcon />
+            </VideoAction>
+            <VideoAction
+                label="Informations"
+                onclick={() => handle_sign_info(sign.id)}
+            >
+                <InfoIcon />
+            </VideoAction>
+        {/snippet}
+        {#snippet actions(sign)}
+            {#if approvable_sign_ids.has(sign.id)}
+                <div class="approval-actions">
+                    <button
+                        type="button"
+                        class="btn btn-outline-success"
+                        title="Approuver"
+                        onclick={() => handle_approve_sign(sign.id)}
+                    >
+                        &#10004; <span>Approuver</span></button
+                    >
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger"
+                        title="Rejeter"
+                        onclick={() => handle_reject_sign(sign.id)}
+                    >
+                        &#10006; <span>Rejeter</span></button
+                    >
+                </div>
+            {/if}
+        {/snippet}
+    </SignGroup>
 
     {#if signs.length === 0}
         <div class="no-sign-alert text-center">
@@ -338,17 +425,12 @@
 
 <ConfirmModal bind:this={delete_sign_modal} />
 
+<VideoDownloadDialog
+    bind:open={download_open}
+    on_download={handle_sign_download}
+/>
+
 <style>
-    .approval-compact-actions {
-        padding: 0 0.5rem;
-    }
-
-    .approval-compact-actions > button {
-        width: 2.4rem;
-        height: 2.4rem;
-        font-size: 1.4rem;
-    }
-
     .approval-actions {
         display: flex;
         flex-direction: column;

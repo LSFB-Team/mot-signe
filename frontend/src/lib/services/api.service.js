@@ -2,7 +2,7 @@ import { ServerNotRespondingError } from '$lib/errors/server-not-responding.js'
 import { HttpError } from '$lib/errors/http-error.js'
 import { InternalServerError } from '$lib/errors/internal-server-error.js'
 import { error as error_store } from '$lib/stores/error.js'
-import { PUBLIC_API_HOST } from '$env/static/public'
+import { PUBLIC_API_HOST } from '$app/env/public'
 
 export const API_HOST = PUBLIC_API_HOST;
 

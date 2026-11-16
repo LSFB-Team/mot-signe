@@ -6,7 +6,7 @@
     import Notification from '$lib/components/notification.svelte'
     import {onMount} from 'svelte'
     import {try_auto_login} from '$lib/services/login.service.js'
-    import { PUBLIC_FRONT_HOST } from '$env/static/public'
+    import { PUBLIC_FRONT_HOST } from '$app/env/public'
 
     let {children} = $props()
 

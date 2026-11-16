@@ -87,7 +87,10 @@
     <form
         id="sign-up-form"
         class="mt-6"
-        on:submit|preventDefault={submit_signup_form}
+        onsubmit={(event) => {
+            event.preventDefault();
+            submit_signup_form();
+        }}
         bind:this={form}
     >
         <TextField

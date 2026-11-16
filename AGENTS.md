@@ -1,0 +1,56 @@
+# mot-signe (MOSI)
+
+Collaborative sign language lexicon ("Give Me a Sign V2"): users record or import videos of signs, tag them with French words and share them in lexicons.
+
+## Layout
+
+- `frontend/` — SvelteKit 3 single-page app (Svelte 5, static adapter, Bootstrap 5 from CDN). Package manager: pnpm.
+- `backend/` — FastAPI REST API (Python), with a database and Meilisearch (see `docker-compose.yml`, `doc/`).
+- `chrome_extension/` — browser extension (Svelte + Vite), independent of the frontend.
+
+## Frontend commands (run in `frontend/`)
+
+- `pnpm dev` — dev server. Needs the API URL in `.env` (`PUBLIC_API_HOST`, `PUBLIC_FRONT_HOST`).
+- `pnpm build` — static build into `build/`. Must pass after any change.
+- `pnpm check` — `svelte-check` with `checkJs`. It reports many older errors (loosely typed services, stores, forms): don't add new ones in the files you touch, and don't treat the existing ones as part of an unrelated task.
+- No tests, no linter.
+
+## Frontend conventions
+
+- **Svelte 5 only** in new or edited code: runes (`$state`, `$derived`, `$props`, `$bindable`, `$effect`), snippets and `{@render}`, event attributes (`onclick`). No `export let`, `$:`, `on:` directives or `<slot>`.
+- **Use the Svelte MCP server** when writing Svelte code: look up docs with `list-sections` / `get-documentation`, and run `svelte-autofixer` on every edited component.
+- **JavaScript + JSDoc, no TypeScript files.** Document like a published project:
+  - components start with an `<!-- @component -->` header (short description + usage example);
+  - props get a `@typedef {Object} Props` with one `@property` per prop, applied with `/** @type {Props} */` on `$props()`;
+  - functions get a description, `@param` and `@returns`; state gets `@type`. Reuse typedefs with `import('...').Type`.
+- **Naming:** `snake_case` for props, callbacks (`on_word_added`), state and functions; kebab-case for new file names.
+- 4 spaces in `.svelte` / `.js` files. UI strings are in French, code and comments in English.
+- Keep components simple: API calls live in `src/lib/services/*.service.js`, data classes in `src/lib/entities/`.
+
+## SvelteKit 3 specifics
+
+- There is **no `svelte.config.js`** anymore: the SvelteKit options are passed to `sveltekit({...})` in `frontend/vite.config.js`.
+- `$app/environment` is now `$app/env` (`browser`, `dev`, `building`).
+- Environment variables are declared in `frontend/src/env.js` (`defineEnvVars`) and imported from `$app/env/public`. Add new variables there; `$env/static/public` no longer works.
+- `$lib` is no longer built in: it is kept through `alias: { $lib: 'src/lib' }` in `vite.config.js`. That option is deprecated (SvelteKit prints a warning, and a `"paths" was overwritten` notice for `jsconfig.json`); the replacement is `#lib` subpath imports (`"imports"` in `package.json`), not migrated yet.
+
+## The `sign-language-widgets` library
+
+Video, sign and tag components come from the sibling repo `../sign-language-widgets` (v3), linked with pnpm: `"sign-language-widgets": "link:..\\..\\sign-language-widgets"`.
+
+- The link resolves to the library's **`dist/`** folder, which is gitignored: after changing the library, run `pnpm build` there. Its own `AGENTS.md` documents every component.
+- `frontend/src/routes/+layout.svelte` imports `sign-language-widgets/global.css` (required: rem scale, theme variables) before `app.css`. Don't import `base.css`: its margin reset and font conflict with Bootstrap.
+- Widgets take **plain data, not MOSI entities**. Convert with `frontend/src/lib/entities/sign-item.js`:
+  - `to_sign_item(entry, { highlighted })`: `LexiconEntry` → `SignItem` `{ id, src, words, editable, highlighted }`;
+  - `to_tag_items(words)`: `{ id, word }[]` → `TagItem[]` `{ id, text }`.
+- Widgets report through `on_*` callback props; the app owns the data and updates it in the callbacks (usually an API call, then a refetch).
+- `SignCard` (one sign): flat props (`src`, `words`, `editable`); word callbacks `on_word_added(text)`, `on_word_updated(word_id, text)`, `on_word_deleted(word_id)` don't receive the sign id, so close over it. It has no `fluid` prop: set `--card-max-width: 100%` on a wrapper to let it fill its container.
+- `SignGroup` (grid / list of signs): the word callbacks get the `SignItem` first. Buttons are written by the app in the `video_actions_left(sign)`, `video_actions_right(sign)` and `actions(sign)` snippets, with `VideoAction` and the library icons. Downloads use a separate `VideoDownloadDialog`. See `frontend/src/lib/components/signs/interaction/sign-search.svelte`.
+- `VideoRecorder` (`bind:status`, `on_recorded(blob)`) and `VideoImporter` (`bind:file`) go inside a `MediaCard`; `TagList` works on `TagItem`s with ids. See `frontend/src/lib/components/sign-creation.svelte`.
+- Recorded blobs have MIME types such as `video/webm;codecs=vp9`: strip the parameters before giving the type to `upload_new_sign` (it derives the file extension from it).
+
+## Known leftovers
+
+- Unused legacy components still in Svelte 4 syntax, replaced by the library and safe to delete once confirmed: `frontend/src/lib/components/signs/display/many/*`, `signs/display/one/{sign-card,sign-list-item,sign-preview,sign-modal}.svelte`, `signs/words/sign-word.svelte`, `signs/interaction/{sign-actions,sign-action,update_sign_words}.svelte`. (`sign-sharing-list.svelte` and `sign-sharing-row.svelte` in `display/one/` are used.)
+- `frontend/Dockerfile` installs with `npm ci` from `package-lock.json`, which is stale (it pins `sign-language-widgets` 1.0.27 from GitHub and SvelteKit 2). npm can't resolve the pnpm `link:` either, so the Docker build of the frontend needs rework before the next deployment.
+- The app overrides the root font size (`65.2%` in `app.css`) while the widgets are designed for `62.5%`: they render slightly larger than in the library demos.

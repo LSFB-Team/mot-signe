@@ -1,6 +1,6 @@
 <script>
     import { goto } from "$app/navigation"
-    import {browser} from '$app/environment'
+    import {browser} from '$app/env'
     import {user as user_store, tried_auto_login} from '$lib/stores/user.js'
 
     let {children} = $props()
