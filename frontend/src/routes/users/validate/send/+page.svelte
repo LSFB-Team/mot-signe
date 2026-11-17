@@ -1,27 +1,25 @@
 <script>
     import TextField from '$lib/components/fields/text-field.svelte'
+    import LoadingButton from '$lib/components/feedback/loading-button.svelte'
     import {send_validation_email} from '$lib/services/login.service.js'
+    import {AsyncTask} from '$lib/utils/async-task.svelte.js'
 
     /** @type {string} */
     let email = $state('')
-    /** @type {string} */
-    let form_state = $state('start')
-    /** @type {string} */
-    let error_message = $state('')
+    /** Email the link was sent to (the field may be edited afterwards). */
+    let sent_to = $state('')
+
+    /** Sending of the email: its errors are shown in the form. */
+    const sending = new AsyncTask(send_validation_email, { report: false })
 
     /**
      * @param {SubmitEvent} event
      */
     async function on_submit(event) {
         event.preventDefault()
-
-        send_validation_email(email)
-            .then(() => (form_state = 'success'))
-            .catch((error) => {
-                form_state = 'invalid'
-                error_message = error.message
-                event.stopPropagation()
-            })
+        if (await sending.run(email)) {
+            sent_to = email
+        }
     }
 </script>
 
@@ -43,21 +41,21 @@
             />
 
             <div class="mb-3">
-                <button class="btn btn-outline-primary me-2" type="submit">
+                <LoadingButton class="btn btn-outline-primary me-2" type="submit" loading={sending.pending}>
                     Renvoyer le lien de validation
-                </button>
+                </LoadingButton>
                 <a href="/users/sign-in" class="btn btn-outline-secondary me-2">
                     Se connecter
                 </a>
             </div>
 
-            {#if form_state === "invalid"}
+            {#if sending.error}
                 <h6 class="text-danger my-1">
-                    {error_message}
+                    {sending.error.message}
                 </h6>
-            {:else if form_state === "success"}
+            {:else if sent_to && !sending.pending}
                 <h6 class="text-success my-1">
-                    Un email de validation a été envoyé à {email}
+                    Un email de validation a été envoyé à {sent_to}
                 </h6>
             {/if}
         </form>

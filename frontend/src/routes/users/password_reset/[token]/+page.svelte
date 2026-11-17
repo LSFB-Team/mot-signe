@@ -1,7 +1,9 @@
 <script>
     import { page } from "$app/state";
     import TextField from "$lib/components/fields/text-field.svelte";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
     import { reset_user_password } from "$lib/services/login.service.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
 
     /** @type {String} **/
     let password = $state("");
@@ -9,8 +11,10 @@
     /** @type {String} **/
     let passwordConfirmation = $state("");
 
-    /** @type {String} **/
-    let form_status = $state("start");
+    /** Reset of the password: its errors are shown below the form. */
+    const resetting = new AsyncTask(reset_user_password, { report: false });
+    /** @type {boolean} True once the password has been reset. */
+    let done = $state(false);
 
     /** @type {boolean} **/
     let password_not_matching = $derived(password !== passwordConfirmation);
@@ -18,20 +22,14 @@
     /** @type {boolean} **/
     let password_too_short = $derived(password.length < 3);
 
-    function handle_password_reset() {
+    /**
+     * Resets the password with the token of the URL.
+     */
+    async function handle_password_reset() {
         if (password_too_short || password_not_matching) {
-            console.log("Password reset");
             return;
         }
-
-        const token = page.params.token;
-        reset_user_password(token, password)
-            .then(() => {
-                form_status = "success";
-            })
-            .catch(() => {
-                form_status = "error";
-            });
+        done = await resetting.run(/** @type {string} */ (page.params.token), password);
     }
 </script>
 
@@ -58,21 +56,23 @@
             />
 
             <div class="mb-3">
-                <button
+                <LoadingButton
+                    type="button"
                     class="btn btn-outline-primary me-2"
+                    loading={resetting.pending}
                     onclick={handle_password_reset}
                 >
                     Réinitialiser mon mot de passe
-                </button>
+                </LoadingButton>
 
-                {#if form_status === "success"}
+                {#if done}
                     <h6 id="password-success" class="alert alert-success mt-4">
                         Votre mot de passe a été mis à jour. Vous pouvez vous
                         connecter
                     </h6>
-                {:else if form_status === "error"}
+                {:else if resetting.error}
                     <h6 id="password-error" class="alert alert-danger mt-4">
-                        Le code de réinitialisation est invalide ou a expiré.
+                        {resetting.error.message}
                     </h6>
                 {/if}
             </div>

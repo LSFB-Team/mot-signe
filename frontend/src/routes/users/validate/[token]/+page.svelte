@@ -4,5 +4,5 @@
 </script>
 
 <section class="mt-2">
-    <ValidateAccount token={page.params.token} />
+    <ValidateAccount token={page.params.token ?? ""} />
 </section>

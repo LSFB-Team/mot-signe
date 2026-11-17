@@ -1,126 +1,95 @@
 import { send_request } from '$lib/services/api.service.js'
-import { HttpError } from '$lib/errors/http-error.js'
-import { NotFoundError } from '$lib/errors/not-found.js'
-import { InternalServerError } from '$lib/errors/internal-server-error.js'
-import { error as error_store } from '$lib/stores/error.js'
 
+/**
+ * API calls about the sharing, approval and deletion of signs (lexicon entries).
+ * Every function throws an `AppError` (see `$lib/errors/app-error.js`) on failure.
+ *
+ * @module
+ */
+
+/** Message of the 404 errors of this module. */
+const NOT_FOUND_MESSAGE = 'Le signe ou le lexique n\'existe pas.'
+
+/**
+ * Shares a sign in a lexicon (it may have to be approved by an administrator).
+ *
+ * @param {string} entry_id - Id of the sign.
+ * @param {string} lexicon_id
+ * @returns {Promise<any>}
+ */
 export async function share_entry_in_lexicon(entry_id, lexicon_id) {
-    let data
-    try {
-        data = await send_request({
-            url: `/lexicon-entries/${entry_id}/share/${lexicon_id}`, method: 'POST', authenticated: true,
-        })
-    } catch (error) {
-        let error_details
-        if (error instanceof HttpError) {
-            const { status } = error
-            if (status === 404) {
-                error_details = new NotFoundError('Le signe ou le lexique n\'existe pas.')
-            } else if (status === 403) {
-                error_details = new NotFoundError('Vous n\'avez pas les droits de partager ce signe dans ce lexique.')
-            } else {
-                error_details = new InternalServerError()
-            }
-            error_store.set(error_details)
-            throw error_details
-        }
-    }
-    return data
+    return send_request({
+        url: `/lexicon-entries/${entry_id}/share/${lexicon_id}`, method: 'POST', authenticated: true,
+        error_messages: {
+            403: 'Vous n\'avez pas les droits de partager ce signe dans ce lexique.',
+            404: NOT_FOUND_MESSAGE,
+        },
+    })
 }
 
-
+/**
+ * Removes a sign from a lexicon.
+ *
+ * @param {string} entry_id - Id of the sign.
+ * @param {string} lexicon_id
+ * @returns {Promise<any>}
+ */
 export async function unshare_entry_in_lexicon(entry_id, lexicon_id) {
-    let data
-    try {
-        data = await send_request({
-            url: `/lexicon-entries/${entry_id}/unshare/${lexicon_id}`, method: 'DELETE', authenticated: true,
-        })
-    } catch (error) {
-        let error_details
-        if (error instanceof HttpError) {
-            const { status } = error
-            if (status === 404) {
-                error_details = new NotFoundError('Le signe ou le lexique n\'existe pas.')
-            } else if (status === 403) {
-                error_details = new NotFoundError('Vous n\'avez pas de changer la visibilité de ce signe dans ce lexique.')
-            } else {
-                error_details = new InternalServerError()
-            }
-            error_store.set(error_details)
-            throw error_details
-        }
-    }
-    return data
+    return send_request({
+        url: `/lexicon-entries/${entry_id}/unshare/${lexicon_id}`, method: 'DELETE', authenticated: true,
+        error_messages: {
+            403: 'Vous n\'avez pas les droits de changer la visibilité de ce signe dans ce lexique.',
+            404: NOT_FOUND_MESSAGE,
+        },
+    })
 }
 
+/**
+ * Approves a sign waiting in a lexicon (administrators only).
+ *
+ * @param {string} entry_id - Id of the sign.
+ * @param {string} lexicon_id
+ * @returns {Promise<any>}
+ */
 export async function approve_entry_in_lexicon(entry_id, lexicon_id) {
-    let data
-    try {
-        data = await send_request({
-            url: `/lexicon-entries/${entry_id}/lexicons/${lexicon_id}/accept`, method: 'PATCH', authenticated: true,
-        })
-    } catch (error) {
-        let error_details
-        if (error instanceof HttpError) {
-            const { status } = error
-            if (status === 404) {
-                error_details = new NotFoundError('Le signe ou le lexique n\'existe pas.')
-            } else if (status === 403) {
-                error_details = new NotFoundError('Vous n\'avez pas les droits d\'effectuer cette opération.')
-            } else {
-                error_details = new InternalServerError()
-            }
-            error_store.set(error_details)
-            throw error_details
-        }
-    }
-    return data
+    return send_request({
+        url: `/lexicon-entries/${entry_id}/lexicons/${lexicon_id}/accept`, method: 'PATCH', authenticated: true,
+        error_messages: {
+            403: 'Vous n\'avez pas les droits d\'effectuer cette opération.',
+            404: NOT_FOUND_MESSAGE,
+        },
+    })
 }
 
+/**
+ * Rejects a sign waiting in a lexicon (administrators only).
+ *
+ * @param {string} entry_id - Id of the sign.
+ * @param {string} lexicon_id
+ * @returns {Promise<any>}
+ */
 export async function reject_entry_in_lexicon(entry_id, lexicon_id) {
-    let data
-    try {
-        data = await send_request({
-            url: `/lexicon-entries/${entry_id}/lexicons/${lexicon_id}/reject`, method: 'PATCH', authenticated: true,
-        })
-    } catch (error) {
-        let error_details
-        if (error instanceof HttpError) {
-            const { status } = error
-            if (status === 404) {
-                error_details = new NotFoundError('Le signe ou le lexique n\'existe pas.')
-            } else if (status === 403) {
-                error_details = new NotFoundError('Vous n\'avez pas les droits d\'effectuer cette opération.')
-            } else {
-                error_details = new InternalServerError()
-            }
-            error_store.set(error_details)
-            throw error_details
-        }
-    }
-    return data
+    return send_request({
+        url: `/lexicon-entries/${entry_id}/lexicons/${lexicon_id}/reject`, method: 'PATCH', authenticated: true,
+        error_messages: {
+            403: 'Vous n\'avez pas les droits d\'effectuer cette opération.',
+            404: NOT_FOUND_MESSAGE,
+        },
+    })
 }
 
+/**
+ * Deletes a sign.
+ *
+ * @param {string} entry_id - Id of the sign.
+ * @returns {Promise<any>}
+ */
 export async function delete_lexicon_entry(entry_id) {
-    let data
-    try {
-        data = await send_request({
-            url: `/lexicon-entries/${entry_id}`, method: 'DELETE', authenticated: true,
-        })
-    } catch (error) {
-        let error_details
-        if (error instanceof HttpError) {
-            const { status } = error
-            if (status === 404) {
-                error_details = new NotFoundError('Le signe ou le lexique n\'existe pas.')
-            } else if (status === 403) {
-                error_details = new NotFoundError('Vous n\'avez pas les droits de supprimer ce signe.')
-            } else {
-                error_details = new InternalServerError()
-            }
-            error_store.set(error_details)
-            throw error_details
-        }
-    }
-    return data
+    return send_request({
+        url: `/lexicon-entries/${entry_id}`, method: 'DELETE', authenticated: true,
+        error_messages: {
+            403: 'Vous n\'avez pas les droits de supprimer ce signe.',
+            404: NOT_FOUND_MESSAGE,
+        },
+    })
 }

@@ -1,35 +1,39 @@
+<!--
+@component
+Renders its content only for a signed-in user. While the automatic sign in is running, a spinner is shown;
+visitors are redirected to the home page.
+
+```svelte
+<NeedAuthentication>
+    <SignCreation />
+</NeedAuthentication>
+```
+-->
+
 <script>
     import { goto } from "$app/navigation"
-    import {browser} from '$app/env'
-    import {user as user_store, tried_auto_login} from '$lib/stores/user.js'
+    import { user as user_store, tried_auto_login } from '$lib/stores/user.js'
 
-    let {children} = $props()
-    let is_authorized = $state(false)
-    let checked = $state(false)
+    /**
+     * @typedef {Object} Props
+     * @property {import('svelte').Snippet} children - Content reserved to signed-in users.
+     */
+
+    /** @type {Props} */
+    let { children } = $props()
 
     $effect(() => {
-        if (!$tried_auto_login) {
-            return
+        if ($tried_auto_login && !$user_store) {
+            goto("/", { replaceState: true })
         }
-
-        if (!browser) {
-            is_authorized = true
-            checked = false
-        }
-        const current_user = $user_store
-        if (!current_user) {
-            console.log("User not logged in. Redirecting...")
-            goto("/", {replaceState: true})
-            is_authorized = false
-        } else {
-            is_authorized = true
-        }
-        checked = true
     })
-
-    $inspect($tried_auto_login)
 </script>
 
-{#if is_authorized && (checked || !browser)}
+{#if $user_store}
     {@render children()}
+{:else if !$tried_auto_login}
+    <div class="text-center text-secondary mt-5" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Connexion en cours...
+    </div>
 {/if}

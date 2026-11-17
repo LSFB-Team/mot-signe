@@ -1,23 +1,24 @@
-import {error, redirect} from '@sveltejs/kit'
-import {browser} from '$app/env'
-import {get_lexicon} from '$lib/services/lexicons.service.js'
+import { redirect } from '@sveltejs/kit'
+import { browser } from '$app/env'
+import { get_lexicon } from '$lib/services/lexicons.service.js'
 
-
-export async function load({params, route}) {
+/**
+ * Loads the lexicon and the membership of the current user.
+ * Its errors (`AppError`: not found, no access, server unreachable...) are turned into the error page
+ * by `handleError` (`src/hooks.client.js`), with their status and French message.
+ *
+ * @type {import('./$types').LayoutLoad}
+ */
+export async function load({ params, route }) {
     if (!browser) {
         return
     }
     const lexicon_id = params.lexicon_id
     if (route.id === '/lexicons/[lexicon_id]') {
-        throw redirect(307, `/lexicons/${lexicon_id}/signs`)
+        redirect(307, `/lexicons/${lexicon_id}/signs`)
     }
-    try {
-        const lexicon_membership = await get_lexicon(lexicon_id)
-        return {
-            lexicon_id: params.lexicon_id,
-            lexicon_membership: lexicon_membership,
-        }
-    } catch (err) {
-        throw error(404, 'Lexicon not found.')
+    return {
+        lexicon_id,
+        lexicon_membership: await get_lexicon(lexicon_id),
     }
 }

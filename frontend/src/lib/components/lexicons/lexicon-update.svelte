@@ -2,7 +2,9 @@
     import TextField from "$lib/components/fields/text-field.svelte";
     import InviteCodeField from "$lib/components/fields/invite-code-field.svelte";
     import LexiconVisibilityField from "$lib/components/fields/lexicon-visibility-field.svelte";
-    import { update_lexicon_info } from "$lib/services/lexicons.service";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
+    import { update_lexicon_info } from "$lib/services/lexicons.service.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
     import LexiconDelete from "./lexicon-delete.svelte";
 
     /**
@@ -13,21 +15,21 @@
     let { id, name, description, source_url, is_public, invitation_code } =
         $props();
 
-    /** @type {String} */
-    let form_state = $state("in_progress");
+    /** Update of the lexicon: its errors are shown in the form. */
+    const updating = new AsyncTask(update_lexicon_info, { report: false });
+    /** @type {boolean} True once the lexicon has been updated. */
+    let done = $state(false);
+    /** True when the name was refused by the API (other errors are shown below the form). */
+    let invalid_name = $derived(updating.error?.status === 422);
 
     /**
+     * Saves the information of the lexicon.
+     *
      * @param {SubmitEvent} event
      */
     async function on_submit(event) {
-        update_lexicon_info(id, name, description, source_url)
-            .then(() => {
-                form_state = "success";
-            })
-            .catch((error) => {
-                console.error(error);
-                form_state = "error";
-            });
+        event.preventDefault();
+        done = await updating.run(id, name, description, source_url ?? "");
     }
 </script>
 
@@ -44,7 +46,7 @@
             name="name"
             label="Nom du lexique"
             placeholder="Un nom facile à retenir !"
-            invalid={form_state === "invalid"}
+            invalid={invalid_name}
             error_message="Le nom du lexique doit faire entre 3 et 50 caractères."
         />
         <TextField
@@ -65,16 +67,20 @@
         />
 
         <div class="mb-3">
-            <button class="btn btn-outline-success me-2" type="submit">
+            <LoadingButton
+                class="btn btn-outline-success me-2"
+                type="submit"
+                loading={updating.pending}
+            >
                 Sauvegarder les modifications
-            </button>
-            {#if form_state === "success"}
+            </LoadingButton>
+            {#if done}
                 <h6 class="alert alert-success mt-3">
                     Le lexique a été modifié avec succès !
                 </h6>
-            {:else if form_state === "error"}
+            {:else if updating.error && !invalid_name}
                 <h6 class="alert alert-danger mt-3">
-                    Une erreur est survenue. Réessayez plus tard.
+                    {updating.error.message}
                 </h6>
             {/if}
         </div>

@@ -1,30 +1,45 @@
 <script>
     import TextField from "$lib/components/fields/text-field.svelte";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
     import { update_user_info } from "$lib/services/user.service.js";
     import { user } from "$lib/stores/user.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
     import { onMount } from "svelte";
 
     let new_firstname = $state("");
     let new_lastname = $state("");
-    let form_state = $state("start");
+
+    /** Update of the profile: its errors are shown in the form. */
+    const updating = new AsyncTask(update_user_info, { report: false });
+    /** @type {boolean} True once the profile has been updated. */
+    let done = $state(false);
+    /** True when the names were refused by the API (other errors, e.g. network, are shown as is). */
+    let invalid = $derived(updating.error?.status === 422);
 
     onMount(() => {
-        new_firstname = $user.firstname;
-        new_lastname = $user.lastname;
+        reset_names();
     });
+
+    /**
+     * Puts back the names of the current user in the fields.
+     */
+    function reset_names() {
+        new_firstname = $user?.firstname ?? "";
+        new_lastname = $user?.lastname ?? "";
+    }
 
     /**
      * @param {SubmitEvent} event
      */
     async function on_submit(event) {
         event.preventDefault();
-        update_user_info({ firstname: new_firstname, lastname: new_lastname })
-            .then(() => (form_state = "success"))
-            .catch(() => {
-                new_firstname = $user.firstname;
-                new_lastname = $user.lastname;
-                form_state = "invalid";
-            });
+        done = await updating.run({
+            firstname: new_firstname,
+            lastname: new_lastname,
+        });
+        if (!done) {
+            reset_names();
+        }
     }
 </script>
 
@@ -51,7 +66,7 @@
                 label="Nom"
                 required={false}
                 error_message="Ce nom est invalide. Vérifiez que celui-ci contient bien entre 3 et 50 caractères valides."
-                invalid={form_state === "invalid"}
+                {invalid}
             />
             <TextField
                 bind:value={new_firstname}
@@ -59,20 +74,24 @@
                 label="Prénom"
                 required={false}
                 error_message="Ce prénom est invalide. Vérifiez que celui-ci contient bien entre 3 et 50 caractères valides."
-                invalid={form_state === "invalid"}
+                {invalid}
             />
 
             <div class="mb-3">
-                <button class="btn btn-outline-primary me-2" type="submit">
+                <LoadingButton
+                    class="btn btn-outline-primary me-2"
+                    type="submit"
+                    loading={updating.pending}
+                >
                     Modifier mes informations
-                </button>
-                {#if form_state === "success"}
+                </LoadingButton>
+                {#if done}
                     <h6 class="text-success my-1">
                         Vos informations ont bien été mises à jour !
                     </h6>
-                {:else if form_state === "invalid"}
+                {:else if updating.error}
                     <h6 class="text-danger my-1">
-                        Veuillez entrer des données valides !
+                        {updating.error.message}
                     </h6>
                 {/if}
             </div>

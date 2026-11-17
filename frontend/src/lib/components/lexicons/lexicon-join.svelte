@@ -1,39 +1,28 @@
 <script>
     import TextField from "$lib/components/fields/text-field.svelte";
-    import { join_lexicon } from "$lib/services/lexicons.service";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
+    import { join_lexicon } from "$lib/services/lexicons.service.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
 
-    /** @type {String} */
+    /** @type {string} */
     let invitation_code = $state("");
 
-    /** @type {String} */
-    let form_state = $state("start");
-
-    /** @type {String} */
-    let error_message = $state("");
+    /** Membership request: its errors are shown under the field. */
+    const joining = new AsyncTask(join_lexicon, { report: false });
+    /** @type {boolean} True once the request has been sent. */
+    let done = $state(false);
 
     /**
+     * Sends the membership request.
+     *
      * @param {SubmitEvent} event
      */
     async function on_submit(event) {
         event.preventDefault();
-        join_lexicon(invitation_code)
-            .then((response) => {
-                form_state = "success";
-                invitation_code = "";
-            })
-            .catch((error) => {
-                console.log(error.status);
-                if (error.status === 400) {
-                    error_message =
-                        "Vous êtes déjà membre ou en attente de ce lexique.";
-                } else if (error.status === 404) {
-                    error_message = "Le code d'invitation est invalide.";
-                } else {
-                    error_message =
-                        "Une erreur est survenue. Réessayez plus tard.";
-                }
-                form_state = "invalid";
-            });
+        done = await joining.run(invitation_code);
+        if (done) {
+            invitation_code = "";
+        }
     }
 </script>
 
@@ -50,16 +39,20 @@
             name="invitation_token"
             label="Code d'invitation"
             placeholder="Code..."
-            invalid={form_state === "invalid"}
-            {error_message}
+            invalid={!!joining.error}
+            error_message={joining.error?.message}
             required={true}
         />
 
         <div class="mb-3">
-            <button class="btn btn-outline-primary me-2" type="submit">
+            <LoadingButton
+                class="btn btn-outline-primary me-2"
+                type="submit"
+                loading={joining.pending}
+            >
                 Rejoindre
-            </button>
-            {#if form_state === "success"}
+            </LoadingButton>
+            {#if done}
                 <h6 class="alert alert-success mt-3">
                     Votre demande d'ajout a été envoyée. Le lexique apparaîtra
                     dans la liste dés que l'administrateur l'aura validée.

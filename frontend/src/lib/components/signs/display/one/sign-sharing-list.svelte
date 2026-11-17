@@ -1,99 +1,113 @@
+<!--
+@component
+Table of the lexicons a sign can be shared in: the lexicons it is already shared in (with the sharing status),
+then the other lexicons of the user where they can share it. Failures are notified.
+
+```svelte
+<SignSharingList {sign_id} lexicons={sign.lexicons} on_share={refresh} on_unshare={refresh} />
+```
+-->
+
 <script>
     import { onMount } from "svelte";
+    import { SvelteSet } from "svelte/reactivity";
     import SignSharingRow from "./sign-sharing-row.svelte";
+    import TaskStatus from "$lib/components/feedback/task-status.svelte";
     import { get_lexicons } from "$lib/services/lexicons.service.js";
     import {
         share_entry_in_lexicon,
         unshare_entry_in_lexicon,
     } from "$lib/services/lexicon_entries.service.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
+    import { report_error } from "$lib/errors/report-error.js";
 
     /**
-     * @typedef {import('$lib/entities/lexicon.js').Lexicon} Lexicon
+     * @typedef {import('$lib/entities/lexicon-entry.js').LexiconSharing} LexiconSharing
+     *
+     * @typedef {Object} Props
+     * @property {string} sign_id - Id of the current sign.
+     * @property {LexiconSharing[]} lexicons - Lexicons the sign is shared in.
+     * @property {() => void} on_unshare - Called once the sign is removed from a lexicon.
+     * @property {() => void} on_share - Called once the sign is shared in a lexicon.
      */
 
-    /**
-     * @typedef {Object} LexiconListProps
-     * @property {string} sign_id - id of the current sign
-     * @property {Lexicon[]} lexicons
-     * @property {() => void} on_unshare - Callback function when an unshare action is triggered
-     * @property {() => void} on_share - Callback function when a share action is triggered
-     */
-
-    /** @type {LexiconListProps} */
+    /** @type {Props} */
     let { sign_id, lexicons, on_unshare, on_share } = $props();
 
-    onMount(() => {
-        update_lexicons();
-    });
+    /** Lexicons of the user: the ones where the sign isn't shared yet are proposed. */
+    const user_lexicons = new AsyncTask(get_lexicons, { report: false });
 
-    let all_lexicons = $derived.by(() => {
-        update_lexicons();
-    });
+    /** Ids of the lexicons whose sharing is being changed. */
+    const pending_lexicon_ids = new SvelteSet();
 
-    function update_lexicons() {
-        let existing_lexicons = lexicons;
-        let lexicons_id = lexicons.map((lexicon) => lexicon.lexicon.id);
-
-        get_lexicons().then((fetched_lexicons) => {
-            let filtered_lexicons = fetched_lexicons.filter((lexicon) => {
-                if (lexicons_id.includes(lexicon.lexicon.id)) {
-                    return false;
-                }
-                if (lexicon.lexicon.is_public && !lexicon.is_admin) {
-                    return false;
-                }
-                return true;
-            });
-
-            let processed = filtered_lexicons.map((lexicon) => ({
+    /** Rows of the table: the current sharings first, then the lexicons where the sign can be shared. */
+    let rows = $derived.by(() => {
+        const shared_ids = new Set(lexicons.map(({ lexicon }) => lexicon.id));
+        const shared = lexicons.map(({ approved, rejected_by_admin, lexicon }) => ({
+            approved,
+            rejected_by_admin,
+            submited: true,
+            lexicon,
+        }));
+        const shareable = (user_lexicons.result ?? [])
+            .filter(
+                ({ lexicon, is_admin }) =>
+                    !shared_ids.has(lexicon.id) &&
+                    (!lexicon.is_public || is_admin),
+            )
+            .map(({ lexicon }) => ({
                 approved: false,
                 rejected_by_admin: false,
                 submited: false,
-                lexicon: lexicon.lexicon,
+                lexicon,
             }));
+        return [...shared, ...shareable];
+    });
 
-            existing_lexicons = existing_lexicons.map((lexicon) => ({
-                approved: lexicon.approved,
-                rejected_by_admin: lexicon.rejected_by_admin,
-                submited: true,
-                lexicon: lexicon.lexicon,
-            }));
+    onMount(() => {
+        user_lexicons.run();
+    });
 
-            all_lexicons = [...existing_lexicons, ...processed];
-        });
+    /**
+     * Changes the sharing of the sign in a lexicon; failures are notified.
+     *
+     * @param {string} lexicon_id
+     * @param {(sign_id: string, lexicon_id: string) => Promise<unknown>} action - Service sharing or unsharing the sign.
+     * @param {() => void} on_done - Called on success.
+     */
+    async function change_sharing(lexicon_id, action, on_done) {
+        pending_lexicon_ids.add(lexicon_id);
+        try {
+            await action(sign_id, lexicon_id);
+            on_done();
+        } catch (error) {
+            report_error(error);
+        } finally {
+            pending_lexicon_ids.delete(lexicon_id);
+        }
     }
 
     /**
-     * @param {string} lexicon_id
+     * @param {string} lexicon_id - Lexicon the sign is removed from.
      */
-    async function handle_unshare(lexicon_id) {
-        unshare_entry_in_lexicon(sign_id, lexicon_id)
-            .then(() => {
-                on_unshare();
-                update_lexicons();
-            })
-            .catch((error) => {
-                console.error("Error unsharing lexicon: ", error);
-            });
+    function handle_unshare(lexicon_id) {
+        change_sharing(lexicon_id, unshare_entry_in_lexicon, on_unshare);
     }
 
     /**
-     * @param {string} lexicon_id
+     * @param {string} lexicon_id - Lexicon the sign is shared in.
      */
-    async function handle_share(lexicon_id) {
-        share_entry_in_lexicon(sign_id, lexicon_id)
-            .then(() => {
-                on_share();
-                update_lexicons();
-            })
-            .catch((error) => {
-                console.error("Error unsharing lexicon: ", error);
-            });
+    function handle_share(lexicon_id) {
+        change_sharing(lexicon_id, share_entry_in_lexicon, on_share);
     }
-    //TODO see why there is a lag iun the update of the sign rows
 </script>
 
 <section>
+    <TaskStatus
+        task={user_lexicons}
+        loading_text="Chargement de vos lexiques..."
+        on_retry={() => user_lexicons.run()}
+    />
     <table class="sharing-list table table-striped">
         <thead>
             <tr>
@@ -103,9 +117,10 @@
             </tr>
         </thead>
         <tbody>
-            {#each all_lexicons as lexicon}
+            {#each rows as row (row.lexicon.id)}
                 <SignSharingRow
-                    {...lexicon}
+                    {...row}
+                    pending={pending_lexicon_ids.has(row.lexicon.id)}
                     on_share={handle_share}
                     on_unshare={handle_unshare}
                 ></SignSharingRow>

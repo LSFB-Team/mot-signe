@@ -1,7 +1,8 @@
 <script>
     import TextField from '$lib/components/fields/text-field.svelte'
+    import LoadingButton from '$lib/components/feedback/loading-button.svelte'
     import {update_user_password} from '$lib/services/user.service.js'
-    import {INVALID_DATA, USER_WRONG_CREDENTIALS} from '$lib/errors/error-codes.js'
+    import {AsyncTask} from '$lib/utils/async-task.svelte.js'
 
     /** @type {HTMLFormElement} */
     let form
@@ -10,10 +11,17 @@
     let new_password = $state('')
     let new_password_confirm = $state('')
 
-    let form_state = $state('start')
     let password_not_matching = $derived(new_password !== new_password_confirm)
-    let ill_formatted_password = $state(false)
-    let wrong_password = $state(false)
+
+    /** Update of the password: its errors are shown in the form. */
+    const updating = new AsyncTask(update_user_password, { report: false })
+    /** @type {boolean} True once the password has been updated. */
+    let done = $state(false)
+
+    let ill_formatted_password = $derived(updating.error?.status === 422)
+    let wrong_password = $derived(updating.error?.status === 400)
+    /** Errors that don't concern a field (network, server...). */
+    let other_error = $derived(updating.error && !ill_formatted_password && !wrong_password ? updating.error : null)
 
     /**
      * @param {SubmitEvent} event
@@ -21,24 +29,10 @@
     async function on_submit(event) {
         event.preventDefault()
         if (password_not_matching) {
-            event.stopPropagation()
             return
         }
-        ill_formatted_password = false
-        wrong_password = false
-        update_user_password({old_password, new_password})
-            .then(() => {
-                form_state = 'success'
-            })
-            .catch(({code}) => {
-                form_state = 'invalid'
-                if (code === INVALID_DATA) {
-                    ill_formatted_password = true
-                } else if (code === USER_WRONG_CREDENTIALS) {
-                    wrong_password = true
-                }
-            })
-            .finally(() => (form.reset()))
+        done = await updating.run({old_password, new_password})
+        form.reset()
     }
 </script>
 
@@ -75,13 +69,15 @@
     />
 
     <div class="mb-3">
-        {#if form_state === 'success'}
+        {#if done}
             <h6 id="password-success" class="alert alert-success">
                 Votre mot de passe a été mis à jour.
             </h6>
+        {:else if other_error}
+            <h6 class="alert alert-danger">{other_error.message}</h6>
         {/if}
-        <button class="btn btn-outline-primary me-2" type="submit">
+        <LoadingButton class="btn btn-outline-primary me-2" type="submit" loading={updating.pending}>
             Modifier mon mot de passe
-        </button>
+        </LoadingButton>
     </div>
 </form>

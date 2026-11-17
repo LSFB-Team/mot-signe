@@ -8,10 +8,8 @@
 
     let lexicon_membership = $derived(data.lexicon_membership);
 
-    /** @type {Lexicon} */
-    let lexicon = $derived(data.lexicon_membership.lexicon);
-
-    $inspect(lexicon);
+    /** @type {Lexicon | undefined} */
+    let lexicon = $derived(data.lexicon_membership?.lexicon);
 </script>
 
 <section class="mt-2">

@@ -1,6 +1,7 @@
 <script>
     import { user as current_user } from "$lib/stores/user.js";
     import { goto } from "$app/navigation";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
 
     /**
      * @typedef {import('$lib/entities/lexicon.js').Lexicon} Lexicon
@@ -12,8 +13,9 @@
      * @property {boolean} submited - Information about the lexicon including its status and actions.
      * @property {boolean} rejected_by_admin - Whether the lexicon was rejected by the admin.
      * @property {Lexicon} lexicon
-     * @property {(lexicon_id: string) => Promise<void>} on_unshare - Callback function when an unshare action is triggered
-     * @property {(lexicon_id: string) => Promise<void>} on_share - Callback function when a share action is triggered
+     * @property {boolean} [pending=false] - If true, the sharing is being changed: the buttons are disabled.
+     * @property {(lexicon_id: string) => void} on_unshare - Callback function when an unshare action is triggered
+     * @property {(lexicon_id: string) => void} on_share - Callback function when a share action is triggered
      */
 
     /** @type {LexiconRowProps} */
@@ -22,6 +24,7 @@
         rejected_by_admin,
         submited,
         lexicon,
+        pending = false,
         on_unshare,
         on_share,
     } = $props();
@@ -51,29 +54,18 @@
 
     <td class="sharing-row_actions">
         {#if submited}
-            {#if rejected_by_admin}
-                <button
-                    class="btn btn-outline-danger btn-sm"
-                    onclick={() => on_unshare(lexicon.id)}
-                    >Ne plus partager</button
-                >
-            {:else if approved}
-                <button
-                    class="btn btn-outline-danger btn-sm"
-                    onclick={() => on_unshare(lexicon.id)}
-                    >Ne plus partager</button
-                >
-            {:else if !approved && !rejected_by_admin}
-                <button
-                    class="btn btn-outline-danger btn-sm"
-                    onclick={() => on_unshare(lexicon.id)}
-                    >Ne plus partager</button
-                >
-            {/if}
+            <LoadingButton
+                type="button"
+                class="btn btn-outline-danger btn-sm"
+                loading={pending}
+                onclick={() => on_unshare(lexicon.id)}>Ne plus partager</LoadingButton
+            >
         {:else}
-            <button
+            <LoadingButton
+                type="button"
                 class="btn btn-outline-success btn-sm"
-                onclick={() => on_share(lexicon.id)}>Partager</button
+                loading={pending}
+                onclick={() => on_share(lexicon.id)}>Partager</LoadingButton
             >
         {/if}
     </td>

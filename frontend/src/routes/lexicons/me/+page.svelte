@@ -2,7 +2,9 @@
     import LexiconSearchMenu from "$lib/components/lexicon-search-menu.svelte";
     import LexiconGrid from "$lib/components/lexicon-grid.svelte";
     import { onMount } from "svelte";
+    import TaskStatus from "$lib/components/feedback/task-status.svelte";
     import { get_lexicons } from "$lib/services/lexicons.service.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
 
     /**
      * @typedef {object} FilterOptions Configuration object for filtering lexicons.
@@ -25,16 +27,17 @@
         admin: false,
     });
 
+    /** Loading of the lexicons of the user: its errors are shown on the page. */
+    const lexicons_loading = new AsyncTask(get_lexicons, { report: false });
+
     /**
      * @typedef {import('$lib/entities/lexicon.js').LexiconMembership} LexiconMembership
      * @type {LexiconMembership[]}
      */
-    let lexicons = $state([]);
+    let lexicons = $derived(lexicons_loading.result ?? []);
 
     onMount(() => {
-        get_lexicons().then(
-            (fetched_lexicons) => (lexicons = fetched_lexicons),
-        );
+        lexicons_loading.run();
     });
 
     let shown_lexicons = $derived.by(() => {
@@ -69,6 +72,11 @@
 <div class="lexicons-page">
     <LexiconSearchMenu bind:filters />
     <div class="lexicons-page_content">
+        <TaskStatus
+            task={lexicons_loading}
+            loading_text="Chargement de vos lexiques..."
+            on_retry={() => lexicons_loading.run()}
+        />
         <LexiconGrid lexicons={shown_lexicons} />
     </div>
 </div>

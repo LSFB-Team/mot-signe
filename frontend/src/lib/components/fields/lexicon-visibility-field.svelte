@@ -1,35 +1,46 @@
 <script>
-    import { switch_lexicon_to_private } from "$lib/services/lexicons.service";
+    import { switch_lexicon_to_private } from "$lib/services/lexicons.service.js";
     import ConfirmModal from "$lib/components/navigation/confirm_modal.svelte";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
 
+    /**
+     * @typedef {Object} Props
+     * @property {string} lexicon_id - Id of the public lexicon.
+     */
+
+    /** @type {Props} */
     let { lexicon_id } = $props();
-    let form_state = $state("in_progress");
-    let delete_lexicon_modal = $state();
 
-    function handle_delete_confirmation() {
-        if (delete_lexicon_modal) {
-            delete_lexicon_modal.open_modal(
-                "Rendre le lexique privé",
-                "Êtes-vous certain de vouloir rendre ce lexique privé ?",
-                make_private,
-            );
-        }
+    /** @type {ConfirmModal | undefined} */
+    let make_private_modal = $state();
+
+    /** Switch to private: its errors are shown below the button. */
+    const switching = new AsyncTask(switch_lexicon_to_private, { report: false });
+    /** @type {boolean} True once the lexicon is private. */
+    let done = $state(false);
+
+    /**
+     * Asks for a confirmation, then makes the lexicon private.
+     */
+    function handle_make_private_confirmation() {
+        make_private_modal?.open_modal(
+            "Rendre le lexique privé",
+            "Êtes-vous certain de vouloir rendre ce lexique privé ?",
+            make_private,
+        );
     }
 
-    function make_private() {
-        switch_lexicon_to_private(lexicon_id)
-            .then(() => {
-                form_state = "success";
-            })
-            .catch((error) => {
-                console.error(error);
-                form_state = "error";
-            });
+    /**
+     * Makes the lexicon private.
+     */
+    async function make_private() {
+        done = await switching.run(lexicon_id);
     }
 </script>
 
 <div class="mt-4">
-    <ConfirmModal bind:this={delete_lexicon_modal}></ConfirmModal>
+    <ConfirmModal bind:this={make_private_modal}></ConfirmModal>
     <h2>Visibilité du lexique</h2>
     <div class="alert alert-warning" role="alert">
         Votre lexique est public. Cela signifie que n'importe quel utilisateur
@@ -39,17 +50,21 @@
         Attention, si vous le rendez privé, vous devrez faire appel à un
         administrateur pour le rendre public à nouveau.
     </div>
-    <button class="btn btn-outline-danger" onclick={handle_delete_confirmation}
-        >Rendre mon lexique privé</button
+    <LoadingButton
+        type="button"
+        class="btn btn-outline-danger"
+        loading={switching.pending}
+        onclick={handle_make_private_confirmation}
+        >Rendre mon lexique privé</LoadingButton
     >
 
-    {#if form_state === "success"}
+    {#if done}
         <div class="alert alert-success mt-4" role="alert">
             Votre lexique est maintenant privé.
         </div>
-    {:else if form_state === "error"}
+    {:else if switching.error}
         <div class="alert alert-danger mt-4" role="alert">
-            Vous n'avez pas les droits de rendre le lexique privé.
+            {switching.error.message}
         </div>
     {/if}
 </div>

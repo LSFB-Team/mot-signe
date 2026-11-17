@@ -23,6 +23,9 @@ Once saved, the user is redirected to their signs.
         upload_new_sign,
     } from "$lib/services/lexicons.service.js";
     import { goto } from "$app/navigation";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
+    import { report_error } from "$lib/errors/report-error.js";
 
     /**
      * @typedef {import('sign-language-widgets').TagItem} TagItem
@@ -81,6 +84,9 @@ Once saved, the user is redirected to their signs.
 
     /** @type {MultiSelectOption[]} */
     let lexicon_options = $state([]);
+
+    /** Upload of the sign: its error is shown above the save button. */
+    const upload = new AsyncTask(upload_new_sign, { report: false });
 
     let has_modified_words = $derived(
         tags.length > 0 && tags[0].text !== DEFAULT_WORD,
@@ -145,7 +151,8 @@ Once saved, the user is redirected to their signs.
     }
 
     /**
-     * Reports an error of the video widgets (camera refused, recording failure...).
+     * Logs an error of the video widgets (camera refused, recording failure...):
+     * the widget already shows a message to the user.
      *
      * @param {unknown} error
      */
@@ -154,7 +161,8 @@ Once saved, the user is redirected to their signs.
     }
 
     /**
-     * Uploads the new sign, then goes to the signs of the user (or home on failure).
+     * Uploads the new sign, then goes to the signs of the user.
+     * On failure, the user stays on the form (keeping the video) and sees the error.
      */
     async function on_save_sign() {
         if (!new_video) {
@@ -165,16 +173,14 @@ Once saved, the user is redirected to their signs.
             .map((lex) => lex.id);
         // Recorded videos have types such as "video/webm;codecs=vp9": keep the bare MIME type.
         const mime_type = new_video.type.split(";")[0];
-        try {
-            await upload_new_sign(
-                new_video,
-                mime_type,
-                tags.map((tag) => tag.text),
-                lexicon_ids,
-            );
+        const uploaded = await upload.run(
+            new_video,
+            mime_type,
+            tags.map((tag) => tag.text),
+            lexicon_ids,
+        );
+        if (uploaded) {
             await goto("/signs/me");
-        } catch (err) {
-            await goto("/");
         }
     }
 
@@ -194,7 +200,7 @@ Once saved, the user is redirected to their signs.
                         },
                     );
             })
-            .catch();
+            .catch(report_error);
     });
 </script>
 
@@ -259,7 +265,11 @@ Once saved, the user is redirected to their signs.
         </div>
     </div>
 
-    {#if !has_modified_words}
+    {#if upload.error}
+        <div class="alert alert-danger" role="alert">
+            Le signe n'a pas pu être ajouté : {upload.error.message}
+        </div>
+    {:else if !has_modified_words}
         <div class="alert alert-danger" role="alert">
             Vous devez définir un (ou plusieurs) mot associés au signe !
         </div>
@@ -272,13 +282,16 @@ Once saved, the user is redirected to their signs.
     <hr />
 
     <div class="sign-creation_actions">
-        <button
+        <LoadingButton
+            type="button"
             class="btn btn-primary btn-lg"
             onclick={on_save_sign}
             disabled={!has_modified_words || !new_video}
+            loading={upload.pending}
+            loading_text="Envoi du signe..."
         >
             Ajouter le signe
-        </button>
+        </LoadingButton>
         <a class="btn btn-outline-secondary btn-lg" href="/signs/me">Annuler</a>
     </div>
 </div>

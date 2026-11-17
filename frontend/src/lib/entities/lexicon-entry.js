@@ -1,15 +1,25 @@
+/**
+ * @typedef {Object} LexiconSharing - Sharing of a sign in a lexicon.
+ * @property {import('$lib/entities/lexicon.js').Lexicon} lexicon - Lexicon the sign is shared in.
+ * @property {boolean} approved - If true, an administrator of the lexicon approved the sign.
+ * @property {boolean} rejected_by_admin - If true, an administrator of the lexicon rejected the sign.
+ */
+
+/**
+ * A sign: its video and its French words, with the lexicons it is shared in.
+ */
 export class LexiconEntry {
     /**
-     *
-     * @param {string} id
-     * @param {string} url
-     * @param {string} mime_type
-     * @param {{id: string, word: string}[]} words
-     * @param {string[]} lexicons
-     * @param {Date} created_at
-     * @param {boolean} editable
-     * @param {boolean} approvable
-     * @param {string | null} author_id
+     * @param {Object} options
+     * @param {string} options.id
+     * @param {string} options.url - URL of the video.
+     * @param {string} options.mime_type - MIME type of the video.
+     * @param {{id: string, word: string}[]} options.words - French words of the sign.
+     * @param {LexiconSharing[]} options.lexicons - Lexicons the sign is shared in.
+     * @param {Date} options.created_at
+     * @param {boolean} options.editable - If true, the current user can edit the sign.
+     * @param {boolean} options.approvable - If true, the current user can approve the sign.
+     * @param {string | null} [options.author_id=null] - Id of the author, if known.
      */
     constructor(
         {

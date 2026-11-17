@@ -27,6 +27,19 @@ Collaborative sign language lexicon ("Give Me a Sign V2"): users record or impor
 - 4 spaces in `.svelte` / `.js` files. UI strings are in French, code and comments in English.
 - Keep components simple: API calls live in `src/lib/services/*.service.js`, data classes in `src/lib/entities/`.
 
+## Frontend errors and loading
+
+Every failure reaching a component is an `AppError` (`src/lib/errors/app-error.js`) whose `message` is French and safe to display: `NetworkError` (server unreachable / offline) or `ApiError` (error status, with `status` and the raw FastAPI `details`). Branch on `instanceof` or `error.status`, never on message texts.
+
+- **Services** don't catch errors and don't touch the UI: they give their French messages per status to `send_request({ ..., error_messages: { 403: '…', 404: '…' } })`; other statuses get `DEFAULT_ERROR_MESSAGES`. A 401 on an authenticated request signs the user out ("session expirée").
+- **Components** run service calls through `AsyncTask` (`src/lib/utils/async-task.svelte.js`): `const task = new AsyncTask(service_fn)`, then `task.run(...args)` (never rejects, resolves to `true` / `false`) and the reactive `task.pending`, `task.error`, `task.result`. Only the latest run updates the state (no stale search results).
+  - Loads: `new AsyncTask(fn, { report: false })` + `<TaskStatus task={…} on_retry={…} />` (`components/feedback/`: spinner, error with "Réessayer").
+  - Forms: `new AsyncTask(fn, { report: false })` + `<LoadingButton loading={task.pending}>` + inline `task.error.message` (fields highlighted from `error.status`).
+  - Actions with no place for a message (row buttons, words, downloads): default `AsyncTask`, or `try/catch` + `report_error(error)` (`src/lib/errors/report-error.js`): a danger notification.
+- No promise without handling (`.catch()` with no argument does nothing). Long operations must be visible: spinner on the button, or a persistent notification (`notifications.add(text, 'info', null)`, then `notifications.remove(id)`).
+- Safety nets, nothing to do in components: `<svelte:boundary>` and `onunhandledrejection` in the root layout; `handleError` in `src/hooks.client.js` + `src/routes/+error.svelte` for `load` errors (a `load` can let its `AppError` propagate).
+- Widgets show their own errors (camera, recording, video) and report them through `on_error`. Library changes requested by the app are listed in `../sign-language-widgets/CHANGES.md`.
+
 ## SvelteKit 3 specifics
 
 - There is **no `svelte.config.js`** anymore: the SvelteKit options are passed to `sveltekit({...})` in `frontend/vite.config.js`.

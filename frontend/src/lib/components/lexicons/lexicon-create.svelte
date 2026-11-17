@@ -1,25 +1,29 @@
 <script>
     import TextField from "$lib/components/fields/text-field.svelte";
-    import { create_new_lexicon } from "$lib/services/lexicons.service";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
+    import { create_new_lexicon } from "$lib/services/lexicons.service.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
     import { goto } from "$app/navigation";
 
-    let form_state = $state("start");
     let name = $state("");
     let description = $state("");
     let url = $state("");
 
+    /** Creation of the lexicon: its errors are shown in the form. */
+    const creating = new AsyncTask(create_new_lexicon, { report: false });
+    /** True when the name was refused by the API (other errors, e.g. network, are shown below). */
+    let invalid_name = $derived(creating.error?.status === 422);
+
     /**
+     * Creates the lexicon, then goes to the lexicons of the user.
+     *
      * @param {SubmitEvent} event
      */
     async function on_submit(event) {
         event.preventDefault();
-        create_new_lexicon(name, description, url)
-            .then((response) => {
-                goto("/lexicons/me");
-            })
-            .catch((error) => {
-                form_state = "invalid";
-            });
+        if (await creating.run(name, description, url)) {
+            await goto("/lexicons/me");
+        }
     }
 </script>
 
@@ -36,7 +40,7 @@
             name="name"
             label="Nom du lexique"
             placeholder="Un nom facile à retenir !"
-            invalid={form_state === "invalid"}
+            invalid={invalid_name}
             error_message="Le nom du lexique doit faire entre 3 et 50 caractères."
         />
         <TextField
@@ -57,12 +61,16 @@
         />
 
         <div class="mb-3">
-            <button class="btn btn-outline-primary me-2" type="submit">
+            <LoadingButton
+                class="btn btn-outline-primary me-2"
+                type="submit"
+                loading={creating.pending}
+            >
                 Créer un lexique
-            </button>
-            {#if form_state === "success"}
-                <h6 class="alert alert-success mt-3">
-                    Le lexique a été créé avec succès !
+            </LoadingButton>
+            {#if creating.error && !invalid_name}
+                <h6 class="alert alert-danger mt-3">
+                    {creating.error.message}
                 </h6>
             {/if}
         </div>

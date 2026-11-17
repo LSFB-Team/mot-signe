@@ -1,83 +1,75 @@
+<!--
+@component
+Sign up form. The fields refused by the API are highlighted; other errors (network...) are shown below the form.
+
+```svelte
+<SignUpForm bind:user_created />
+```
+-->
+
 <script>
     import TextField from "$lib/components/fields/text-field.svelte";
-    import { create_new_user } from "$lib/services/user.service";
+    import LoadingButton from "$lib/components/feedback/loading-button.svelte";
+    import { create_new_user } from "$lib/services/user.service.js";
+    import { AsyncTask } from "$lib/utils/async-task.svelte.js";
+
+    /**
+     * @typedef {Object} Props
+     * @property {boolean} [user_created=false] - Bindable. Set to true once the account is created.
+     */
+
+    /** @type {Props} */
+    let { user_created = $bindable(false) } = $props();
 
     /** @type {HTMLFormElement} */
     let form;
 
+    /** Creation of the account: its errors are shown in the form. */
+    const creating = new AsyncTask(create_new_user, { report: false });
+
+    /**
+     * Names of the fields refused by the API.
+     * @type {string[]}
+     */
+    let invalid_fields = $derived.by(() => {
+        const error = creating.error;
+        if (error?.status === 422 && Array.isArray(error.details)) {
+            return error.details.map((detail) => detail.loc?.[1]);
+        }
+        if (error?.status === 406) return ["email"];
+        if (error?.status === 400) return ["username"];
+        return [];
+    });
+    /** Error that doesn't concern a field (network, server...). */
+    let other_error = $derived(
+        creating.error && invalid_fields.length === 0 ? creating.error : null,
+    );
+
     /** @type {boolean} */
-    let { user_created = $bindable(false) } = $props();
+    let passwords_not_matching = $state(false);
 
-    async function submit_signup_form(event) {
-        reset_form_error(form);
-        const formData = new FormData(form);
-        const username = formData.get("username")?.toString();
-        const email = formData.get("email")?.toString();
-        const firstname = formData.get("firstname")?.toString();
-        const lastname = formData.get("lastname")?.toString();
+    /**
+     * Creates the account with the values of the form.
+     */
+    async function submit_signup_form() {
+        const form_data = new FormData(form);
+        /** @param {string} name */
+        const field = (name) => form_data.get(name)?.toString() ?? "";
 
-        const password = formData.get("password")?.toString();
-        const password_confirm = formData.get("password_confirm")?.toString();
+        passwords_not_matching = field("password") !== field("password_confirm");
+        if (passwords_not_matching) return;
 
-        if (frontend_error(password, password_confirm)) return;
-
-        try {
-            await create_new_user(
-                username,
-                email,
-                lastname,
-                firstname,
-                password,
-            );
-
+        const created = await creating.run(
+            field("username"),
+            field("email"),
+            field("firstname"),
+            field("lastname"),
+            field("password"),
+        );
+        if (created) {
             user_created = true;
             form.reset();
-        } catch (error) {
-            console.log("Error creating user", error.status);
-            if (error.status === 422) {
-                error.details.forEach((error_detail) => {
-                    const field = form.querySelector(`#${error_detail.loc[1]}`);
-                    if (field) {
-                        field.classList.add("is-invalid");
-                    }
-                });
-            } else if (error.status === 406) {
-                const field = form.querySelector("#email");
-                if (field) {
-                    field.classList.add("is-invalid");
-                }
-            } else if (error.status === 400) {
-                const field = form.querySelector("#username");
-                if (field) {
-                    field.classList.add("is-invalid");
-                }
-            }
         }
-    }
-
-    /**
-     * @param {HTMLFormElement} form
-     */
-    function reset_form_error(form) {
-        let components = form.querySelectorAll(".is-invalid");
-        components.forEach((component) => {
-            component.classList.remove("is-invalid");
-        });
-    }
-
-    /**
-     * @param {String} password
-     * @param {String} password_confirm
-     */
-    function frontend_error(password, password_confirm) {
-        let error_in_form = false;
-
-        if (password !== password_confirm) {
-            error_in_form = true;
-            form.querySelector("#password_confirm").classList.add("is-invalid");
-        }
-
-        return error_in_form;
     }
 </script>
 
@@ -97,6 +89,7 @@
             name="username"
             label="Nom d'utilisateur"
             error_message="Ce nom d'utilisateur est invalide ou déjà utilisé. Vérifiez que celui-ci contient bien entre 3 et 50 caractères"
+            invalid={invalid_fields.includes("username")}
         />
 
         <TextField
@@ -104,6 +97,7 @@
             label="Adresse email"
             error_message="L'adresse email est invalide. Peut-être est-elle déjà utilisée par un autre compte."
             type="email"
+            invalid={invalid_fields.includes("email")}
         />
 
         <hr />
@@ -113,6 +107,7 @@
             label="Nom (optionnel)"
             error_message="Ce nom est invalide. Vérifiez que celui-ci contient bien entre 3 et 50 caractères valides."
             required={false}
+            invalid={invalid_fields.includes("lastname")}
         />
 
         <TextField
@@ -120,6 +115,7 @@
             label="Prénom (optionnel)"
             error_message="Ce prénom est invalide. Vérifiez que celui-ci contient bien entre 3 et 50 caractères valides."
             required={false}
+            invalid={invalid_fields.includes("firstname")}
         />
 
         <hr />
@@ -129,6 +125,7 @@
             label="Mot de passe"
             type="password"
             error_message="Ce mot de passe est invalide."
+            invalid={invalid_fields.includes("password")}
         />
 
         <TextField
@@ -136,6 +133,7 @@
             label="Confirmation du mot de passe"
             type="password"
             error_message="Les mots de passe ne correspondent pas."
+            invalid={passwords_not_matching}
         />
 
         <hr />
@@ -157,14 +155,26 @@
 
         <hr />
 
+        {#if other_error}
+            <div class="alert alert-danger" role="alert">
+                {other_error.message}
+            </div>
+        {/if}
+
         <div class="mb-3">
-            <button class="btn btn-outline-primary me-2" type="submit">
+            <LoadingButton
+                class="btn btn-outline-primary me-2"
+                type="submit"
+                loading={creating.pending}
+            >
                 Créer le compte
-            </button>
+            </LoadingButton>
             <a href="/users/sign-in" class="btn btn-outline-secondary me-2">
                 Déjà un compte ?
             </a>
-            <a href="/" class="btn btn-light me-2"> Mot de passe oublié </a>
+            <a href="/users/password_reset" class="btn btn-light me-2">
+                Mot de passe oublié
+            </a>
         </div>
     </form>
 </section>
