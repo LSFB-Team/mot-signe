@@ -10,6 +10,7 @@ The application is made of the following component :
 - **Web Interface** : The user interface of the application developped using [Sveltekit](https://kit.svelte.dev/)
 - **REST API** : Contains all the business logic of the application. Provide endpoints for the web-interface and the extension. The API is coded in [FastAPI](https://fastapi.tiangolo.com/)
 - **Chrome Extension** : Add interactivity to the page browsed by the user. The extension is developped in [Svelte](https://svelte.dev/)
+- **Media service** : Converts the sign videos with ffmpeg (`media/`).
 - **Meïlisearch** : Search engine for the dictionary. This uses [meïlisearch](https://www.meilisearch.com/) and [meili-sync](https://github.com/long2ice/meilisync) for database sync.
 
 ## Contribute to the website
@@ -41,10 +42,11 @@ pnpm run dev
 
 This will activate the hot reload which is handy for development.
 
-To run the database and the API to test your website you can run :
+To run the database and the API to test your website you can run (see [doc/backend.md](doc/backend.md) for the configuration) :
 ```
-docker compose --profile backend up
+docker compose -f compose.yml -f compose.dev.yml --profile backend up --build
 ```
+Emails sent by the API are caught by Mailpit: http://localhost:8025
 
 
 
@@ -55,18 +57,7 @@ This section explain how to contribute to the REST API.
 
 ## Development 
 
-The backend consist of an API code in python using the [fastapi](https://fastapi.tiangolo.com/) framework. The dependencies for the backend are located in `requirements.txt` file. We recommand you to create a [virtual environment](https://docs.python.org/3/library/venv.html) before installing the dependencies with the command :
-
-```
-pip install -r ./backend/requirements.txt
-```
-
-Once the dependencies are installed, you can run the api with the command :
-
-```
-cd ./backend
-fastapi run app/main.py
-``` 
+The backend is a [FastAPI](https://fastapi.tiangolo.com/) API, with a separate ffmpeg service for video conversions (`media/`). See [doc/backend.md](doc/backend.md) to run it, in Docker or on the host with hot reload.
 
 To run the **chrome extension** you first need to install all the node dependencies. The package manager chosen is [pnpm](https://pnpm.io/fr/). To install the dependencies you need to run the following command :
 

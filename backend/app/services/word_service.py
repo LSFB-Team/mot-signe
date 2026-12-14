@@ -4,7 +4,7 @@ from unidecode import unidecode
 from sqlalchemy import select, insert, delete
 
 from app.database import AsyncSession
-from app.models import Word, LexiconEntry
+from app.models import Word
 from app.schemas import WordSchema
 
 
@@ -103,7 +103,6 @@ async def remove_orphaned_words(session: AsyncSession, commit=True) -> None:
 
     statement = select(Word).where(~Word.lexicon_entries.any())
     orphaned_words = (await session.scalars(statement)).all()
-    print(f"Orphaned words: {len(orphaned_words)}")
     if orphaned_words:
         statement = delete(Word).where(
             Word.id.in_([word.id for word in orphaned_words])

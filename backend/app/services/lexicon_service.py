@@ -1,7 +1,7 @@
 from sqlalchemy import select, func, distinct, or_, and_, case, sql, delete
 from sqlalchemy.orm import joinedload, aliased
 from sqlalchemy.exc import IntegrityError
-from base64 import b64encode
+import secrets
 from uuid import uuid4
 
 from app.database import AsyncSession
@@ -104,7 +104,10 @@ def _get_lexicon_membership_schema_from_row(row) -> LexiconMembershipSchema:
         is_approved=(
             membership_data.is_approved if membership_data is not None else True
         ),
-        lexicon=LexiconSchema.model_validate(lexicon_data),
+        lexicon=LexiconSchema.from_entity(
+            lexicon_data,
+            with_invitation_code=membership_data is not None and membership_data.is_admin,
+        ),
         nb_members=nb_members,
         nb_pending_members=nb_pending_members,
         nb_entries=nb_entries,
@@ -167,12 +170,11 @@ async def get_lexicon_members(
     if not lexicon_membership.is_admin:
         statement = statement.where(UserToLexicon.is_approved == True)
     memberships_data = (await session.scalars(statement)).unique()
-    # TODO: remove sensitive data (email, has account been approved, ...)
     return [
         SimpleLexiconMembershipSchema(
             is_admin=data.is_admin,
             is_approved=data.is_approved,
-            member=user_service.get_user_schema_from_entity(data.user),
+            member=user_service.get_public_user_schema(data.user),
         )
         for data in memberships_data
     ]
@@ -182,11 +184,9 @@ async def is_user_lexicon_admin(
     session: AsyncSession, user: UserSchema, lexicon_id: str
 ) -> bool:
     lexicon = await get_lexicon_by_id(lexicon_id, session, user)
-    if not lexicon:
-        return False
 
     query = select(UserToLexicon).where(
-        UserToLexicon.lexicon_id == lexicon.id,
+        UserToLexicon.lexicon_id == lexicon.lexicon.id,
         UserToLexicon.user_id == user.id,
         UserToLexicon.is_admin == True,
     )
@@ -197,17 +197,40 @@ async def is_user_lexicon_admin(
     return admin_membership is not None
 
 
-async def generate_invitation_code(session: AsyncSession, max_length: int = 10):
-    code = b64encode(str(uuid4()).encode("ascii"))[:max_length].decode("ascii")
-    # Check if the code already exists in the database
-    group_with_same_code = (
-        await session.execute(select(Lexicon).where(Lexicon.invitation_code == code))
-    ).scalar_one_or_none()
+async def generate_invitation_code(session: AsyncSession, max_length: int = 10) -> str:
+    """Returns a random invitation code that no lexicon uses yet."""
+    while True:
+        code = secrets.token_urlsafe(max_length)[:max_length]
+        existing = (
+            await session.execute(select(Lexicon.id).where(Lexicon.invitation_code == code))
+        ).first()
+        if existing is None:
+            return code
 
-    if group_with_same_code is not None:
-        # Regenerate code due to conflict with an existing invitation code. Rare but not impossible.
-        return generate_invitation_code(session, max_length)
-    return code
+
+async def _get_admin_lexicon(
+    lexicon_id: str, session: AsyncSession, user: UserSchema
+) -> Lexicon:
+    """
+    Returns the lexicon entity if the user is one of its administrators.
+
+    Raises:
+        UnauthorizedLexiconOperationException: if the lexicon doesn't exist or the user isn't an admin.
+    """
+    statement = (
+        select(Lexicon)
+        .join(UserToLexicon, UserToLexicon.lexicon_id == Lexicon.id)
+        .where(
+            Lexicon.id == lexicon_id,
+            UserToLexicon.user_id == user.id,
+            UserToLexicon.is_approved == True,
+            UserToLexicon.is_admin == True,
+        )
+    )
+    lexicon = (await session.scalars(statement)).first()
+    if lexicon is None:
+        raise UnauthorizedLexiconOperationException("You cannot update this lexicon.")
+    return lexicon
 
 
 async def create_lexicon(
@@ -221,36 +244,24 @@ async def create_lexicon(
     The user creating it is automatically added as an admin of the lexicon.
     """
     lexicon_id = str(uuid4())
-    try:
-        # Generate a unique invitation code
-
-        lexicon = Lexicon(
+    session.add(
+        Lexicon(
             id=lexicon_id,
             name=new_lexicon.name,
-            description=new_lexicon.description,
+            description=new_lexicon.description or "",
             is_public=public,
             source_url=new_lexicon.source_url,
             invitation_code=await generate_invitation_code(session),
         )
-        session.add(lexicon)
-
-    except Exception as e:
-        await session.rollback()
-        raise ValueError(f"Could not create lexicon: {e}")
-
-    try:
-        user_to_lexicon = UserToLexicon(
+    )
+    session.add(
+        UserToLexicon(
             user_id=user.id,
-            lexicon_id=lexicon.id,
+            lexicon_id=lexicon_id,
             is_admin=True,
             is_approved=True,
         )
-        session.add(user_to_lexicon)
-
-    except Exception as e:
-        await session.rollback()
-        raise ValueError(f"Could not add user to lexicon: {e}")
-
+    )
     await session.commit()
     return await get_lexicon_by_id(lexicon_id, session, user)
 
@@ -264,19 +275,9 @@ async def update_lexicon_info(
     """
     Update the information of a lexicon.
     """
-    statement = select(Lexicon, UserToLexicon).where(
-        Lexicon.id == lexicon_id,
-        UserToLexicon.user_id == user.id,
-        UserToLexicon.is_admin == True,
-    )
-    lexicon, _ = (await session.execute(statement)).first()
-
-    if lexicon is None:
-        raise UnauthorizedLexiconOperationException(f"You cannot update this lexicon.")
-    print(lexicon)
+    lexicon = await _get_admin_lexicon(lexicon_id, session, user)
     lexicon.name = lexicon_info.name
-    print(lexicon_info.description)
-    lexicon.description = lexicon_info.description
+    lexicon.description = lexicon_info.description or ""
     lexicon.source_url = lexicon_info.source_url
     await session.commit()
 
@@ -305,7 +306,7 @@ async def join_lexicon(
         await session.commit()
     except IntegrityError:
         await session.rollback()
-        raise ValueError(f"The user is already a (pending ?) member of the lexicon.")
+        raise ValueError("The user is already a (pending ?) member of the lexicon.")
 
 
 async def remove_lexicon_member(
@@ -364,16 +365,7 @@ async def refresh_invitation_code(
     """
     Refresh the invitation code of a lexicon.
     """
-    statement = select(Lexicon, UserToLexicon).where(
-        Lexicon.id == lexicon_id,
-        UserToLexicon.user_id == user.id,
-        UserToLexicon.is_admin == True,
-    )
-    lexicon, _ = (await session.execute(statement)).first()
-
-    if lexicon is None:
-        raise UnauthorizedLexiconOperationException(f"You cannot update this lexicon.")
-
+    lexicon = await _get_admin_lexicon(lexicon_id, session, user)
     new_code = await generate_invitation_code(session)
     lexicon.invitation_code = new_code
     await session.commit()
@@ -384,18 +376,9 @@ async def make_lexicon_private(
     lexicon_id: str, session: AsyncSession, user: UserSchema
 ) -> None:
     """
-    Refresh the invitation code of a lexicon.
+    Make a lexicon private.
     """
-    statement = select(Lexicon, UserToLexicon).where(
-        Lexicon.id == lexicon_id,
-        UserToLexicon.user_id == user.id,
-        UserToLexicon.is_admin == True,
-    )
-    lexicon, _ = (await session.execute(statement)).first()
-
-    if lexicon is None:
-        raise UnauthorizedLexiconOperationException(f"You cannot update this lexicon.")
-
+    lexicon = await _get_admin_lexicon(lexicon_id, session, user)
     lexicon.is_public = False
     await session.commit()
 

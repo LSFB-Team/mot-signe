@@ -1,3 +1,6 @@
+import asyncio
+import logging
+
 from sqlalchemy import or_, and_, select, func, Select, case, Float, asc, desc
 from sqlalchemy.orm import joinedload, selectinload, aliased
 from unidecode import unidecode
@@ -17,6 +20,9 @@ from app.schemas import (
     UserSchema,
 )
 from app.search_engine import meilisearch_client
+
+
+logger = logging.getLogger(__name__)
 
 
 def _get_lexicon_search_statement(
@@ -174,13 +180,12 @@ async def search_words_match(search: str) -> dict[str, float]:
     Get the word matches from the Meilisearch index.
     """
     search = unidecode(search.strip().lower())
-    print(f"Searching for words in Meilisearch: {search}")
-    word_search_results = [
-        (hit["normalized"], hit["_rankingScore"])
-        for hit in meilisearch_client.get_index("words").search(
-            search, {"showRankingScore": True}
-        )["hits"]
-    ]
+    logger.debug("Searching for words in Meilisearch: %s", search)
+    # The Meilisearch client is synchronous: don't block the event loop.
+    results = await asyncio.to_thread(
+        meilisearch_client.get_index("words").search, search, {"showRankingScore": True}
+    )
+    word_search_results = [(hit["normalized"], hit["_rankingScore"]) for hit in results["hits"]]
     return {word: score for word, score in word_search_results}
 
 

@@ -26,14 +26,17 @@ async def download_lexicon_entries(
     extension: str,
     current_user: Annotated[UserSchema, Depends(get_current_user_or_none)],
     session: Annotated[AsyncSession, Depends(get_session)],
-    verbose: bool = Query(default=False),
+    verbose: bool = Query(default=False, description="Deprecated, ignored."),
 ):
     extension = extension.lower()
-    if not extension in ["gif", "webp", "mp4", "webm"]:
+    if extension not in ["gif", "webp", "mp4", "webm"]:
         raise HTTPException(status_code=404)
-    return await lexicon_entry_service.download_lexicon_entry(
-        entry_id, extension, current_user, session, verbose=verbose,
-    )
+    try:
+        return await lexicon_entry_service.download_lexicon_entry(
+            entry_id, extension, current_user, session
+        )
+    except LexiconEntryNotFoundException:
+        raise HTTPException(status_code=404, detail="Lexicon entry not found.")
 
 
 @router.get("/{entry_id}", response_model=LexiconEntrySchema)
@@ -116,11 +119,13 @@ async def update_word_from_sign_route(
     new_word: str = Body(embed=True),
 ):
     """
-    Delete a word from a lexicon entry.
+    Replace a word of a lexicon entry by another one.
 
     Route Parameters:
         entry_id (str): The ID of the lexicon entry.
-        word_id (str): The ID of the word to delete.
+        word_id (str): The ID of the word to replace.
+    Body Parameters:
+        new_word (str): The new word.
     """
     try:
         await lexicon_entry_service.remove_word_from_entry(
@@ -138,8 +143,9 @@ async def update_word_from_sign_route(
         )
 
 
+# Legacy duplicate of the route above, kept for compatibility (unused by the clients).
 @router.patch("/{entry_id}/lexicons/{word_id}", response_model=LexiconEntrySchema)
-async def update_word_from_sign_route(
+async def legacy_update_word_from_sign_route(
     entry_id: str,
     word_id: str,
     current_user: Annotated[UserSchema, Depends(get_current_user)],
@@ -147,11 +153,13 @@ async def update_word_from_sign_route(
     new_word: str = Body(embed=True),
 ):
     """
-    Delete a word from a lexicon entry.
+    Replace a word of a lexicon entry by another one.
 
     Route Parameters:
         entry_id (str): The ID of the lexicon entry.
-        word_id (str): The ID of the word to delete.
+        word_id (str): The ID of the word to replace.
+    Body Parameters:
+        new_word (str): The new word.
     """
     try:
         await lexicon_entry_service.remove_word_from_entry(
@@ -247,7 +255,7 @@ async def reject_sign_recording_form(
         await lexicon_entry_service.update_entry_to_lexicon_status(
             entry_id, lexicon_id, False, current_user, session
         )
-        return {"message": "Lexicon entry accepted successfully."}
+        return {"message": "Lexicon entry rejected successfully."}
     except LexiconEntryNotFoundException:
         raise HTTPException(status_code=404, detail="Lexicon entry not found.")
     except LexiconNotFoundException:

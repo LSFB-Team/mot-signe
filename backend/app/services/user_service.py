@@ -3,19 +3,17 @@ from uuid import uuid4
 from sqlalchemy import or_, select
 from sqlalchemy.orm import selectinload
 
-import app.services.lexicon_service as lexicon_service
 from app.database import AsyncSession
 from app.exceptions import (
     UserNotFoundException,
     OldPasswordDoesNotMatch,
     UserAlreadyExistsException,
     EmailAdressAlreadyInUseException,
-    LexiconNotFoundException,
-    UnauthorizedLexiconOperationException,
 )
 from app.models import User, UserToLexicon
 from app.schemas import (
     UserSchema,
+    PublicUserSchema,
     UserInDBSchema,
     NewUserSchema,
     UpdateUserSchema,
@@ -57,7 +55,10 @@ def get_user_schema_from_entity(
             LexiconMembershipSchema(
                 is_admin=lex_membership_data.is_admin,
                 is_approved=lex_membership_data.is_approved,
-                lexicon=LexiconSchema.model_validate(lex_membership_data.lexicon),
+                lexicon=LexiconSchema.from_entity(
+                    lex_membership_data.lexicon,
+                    with_invitation_code=lex_membership_data.is_admin,
+                ),
             )
             for lex_membership_data in user_entity.lexicons
         ]
@@ -65,6 +66,16 @@ def get_user_schema_from_entity(
         schema_kwargs["hashed_password"] = user_entity.hashed_password
         return UserInDBSchema(**schema_kwargs)
     return UserSchema(**schema_kwargs)
+
+
+def get_public_user_schema(user_entity: User) -> PublicUserSchema:
+    """What other users may see about a user."""
+    return PublicUserSchema(
+        id=user_entity.id,
+        username=user_entity.username,
+        firstname=user_entity.firstname,
+        lastname=user_entity.lastname,
+    )
 
 
 async def get_user_from_id(
@@ -103,27 +114,6 @@ async def get_user_from_username_or_email(
 
     user = get_user_schema_from_entity(user_data, with_sensitive=with_sensitive_data)
     return user
-
-
-async def add_user_to_lexicon(user_id: str, lexicon_id: str, session: AsyncSession):
-    if get_user_from_id(user_id, session) is None:
-        raise UserNotFoundException(f"User {user_id} not found.")
-    if lexicon_service.get_lexicon_by_id(lexicon_id, session) is None:
-        raise LexiconNotFoundException(f"Lexicon {user_id} not found.")
-    user_to_lexicon_statement = select(UserToLexicon).where(
-        UserToLexicon.lexicon_id == lexicon_id, UserToLexicon.user_id == user_id
-    )
-    if (await session.scalars(user_to_lexicon_statement)).first():
-        raise UnauthorizedLexiconOperationException(
-            f"User {user_id} is already in lexicon {lexicon_id}."
-        )
-    new_entity = UserToLexicon(
-        user_id=user_id,
-        lexicon_id=lexicon_id,
-        is_admin=False,
-        is_approved=False,
-    )
-    session.add(new_entity)
 
 
 async def create_new_user(
@@ -185,14 +175,8 @@ async def update_user_password(
 async def validate_user_account(mail: str, session: AsyncSession):
     """
     Set the account verification status to True.
-    Args:
-        validation_token: The token used to validate the account.
-
-    Returns:
-        None
 
     Raises:
-        JWTError: If the token is invalid.
         UserNotFoundException: If the user does not exist.
     """
     statement = select(User).where(User.email == mail)

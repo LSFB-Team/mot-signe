@@ -7,7 +7,6 @@ backups/
 *.mp4
 *.gif
 *.webp
-backend/static/videos/tmp/*.png
 !not-found.webm
 
 
@@ -50,8 +49,6 @@ scripts/outputs
 populate_db_package/d_create_mock_data.sql
 populate_db_package/README.md
 scripts/ressources/website_users.csv
-meilisearch/data/data.ms
-meilisearch/data/dumps
 meilisearch/progress.json
 backend/app/mail.env
 backend/mail.env

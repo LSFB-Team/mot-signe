@@ -5,8 +5,19 @@ Collaborative sign language lexicon ("Give Me a Sign V2"): users record or impor
 ## Layout
 
 - `frontend/` — SvelteKit 3 single-page app (Svelte 5, static adapter, Bootstrap 5 from CDN). Package manager: pnpm.
-- `backend/` — FastAPI REST API (Python), with a database and Meilisearch (see `docker-compose.yml`, `doc/`).
+- `backend/` — FastAPI REST API (Python 3.13), with PostgreSQL, Meilisearch and the media service (see `compose.yml`, `doc/backend.md`).
+- `media/` — stateless ffmpeg conversion micro-service (FastAPI), only called by the backend (`media/README.md`).
 - `chrome_extension/` — browser extension (Svelte + Vite), independent of the frontend.
+
+## Backend
+
+- Run the stack: `docker compose -f compose.yml -f compose.dev.yml --profile backend up --build` (needs the root `.env` and `deploy_config/secrets/*.txt`). Dev extras: Mailpit at http://localhost:8025 catches every email, media service docs at http://localhost:8001/docs.
+- Python environments: conda (miniforge), **conda-forge only**. No automated tests: check imports, then the running stack.
+- The HTTP API is used by `frontend/` and `chrome_extension/`: check both before changing routes, statuses or response fields. Don't modify the database schema without discussing it.
+- Layering: `controllers/` (routes, domain exception → HTTP status), `services/` (logic, queries), `models/` / `schemas/`. Uncaught domain exceptions are mapped by fallback handlers in `main.py`.
+- Never expose other users' emails (use `PublicUserSchema`); `invitation_code` only goes to lexicon admins (`LexiconSchema.from_entity`).
+- Video files are only accessed through `app/video_storage.py`, conversions only through `app/media_client.py` (no ffmpeg in the backend).
+- Use `logging`, not `print`. Settings go in `app/config.py` (and the `.env.example` files, and `compose.yml` if needed).
 
 ## Frontend commands (run in `frontend/`)
 

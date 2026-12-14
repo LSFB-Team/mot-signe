@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from uuid import uuid4
 
 
@@ -9,5 +9,4 @@ class WordSchema(BaseModel):
     definition: str | None
     score: float | None = None
 
-    class Config:
-        from_attributes: bool = True
+    model_config = ConfigDict(from_attributes=True)

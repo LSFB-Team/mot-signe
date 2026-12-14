@@ -20,7 +20,8 @@ services:
     networks:
       - mosi-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      # TCP check: during the first initialization, Postgres only listens on its Unix socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -34,8 +35,10 @@ services:
     depends_on:
       database:
         condition: service_healthy
+      media:
+        condition: service_started
     ports:
-      - "${BACKEND_PORT}:80"    
+      - "${BACKEND_PORT}:80"
     environment:
       FRONTEND_URL: ${FRONTEND_URL}
       BACKEND_URL: ${BACKEND_URL}
@@ -48,9 +51,13 @@ services:
       MEILI_PORT: "7700"
       MEILI_MASTER_KEY_FILE: /run/secrets/meili_master_key
       SECRET_KEY_FILE: /run/secrets/secret_key
+      MEDIA_SERVICE_URL: "http://media:8000"
       MAIL_ADDRESS: ${MAIL_ADDRESS}
       MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT:-465}
+      MAIL_SECURITY: ${MAIL_SECURITY:-ssl}
       MAIL_PASSWORD_FILE: /run/secrets/mail_password
+      DEBUG: ${DEBUG:-false}
     secrets:
       - db_password
       - meili_master_key
@@ -62,6 +69,15 @@ services:
       - ./backend/static/videos:/app/static/videos
       - ./backend/recordings:/app/recordings
   
+  # Video conversions (ffmpeg). Internal: only the backend talks to it.
+  media:
+    build: ./media
+    container_name: ${PROJECT_NAME}_media
+    profiles: [database, backend, frontend]
+    restart: unless-stopped
+    networks:
+      - mosi-net
+
   frontend:
     build: ./frontend
     container_name: ${PROJECT_NAME}_frontend
@@ -83,8 +99,7 @@ services:
       - "${MEILISEARCH_PORT}:7700"
     networks:
       - mosi-net
-    volumes:
-      - ./meilisearch/data:/meili_data
+    # No volume: the index is rebuilt from the database by meilisync (full sync) at startup.
     command: >
       sh -c '
         export MEILI_MASTER_KEY=$$(cat /run/secrets/meili_master_key);
@@ -102,8 +117,12 @@ services:
     volumes:
       - ./meilisearch/sync_config.template.yml:/meilisync/config.template.yml
     depends_on:
-      - meilisearch
-      - database
+      meilisearch:
+        condition: service_started
+        # The index lives only in memory/container: resync when Meilisearch is recreated.
+        restart: true
+      database:
+        condition: service_healthy
     networks:
       - mosi-net
     command: >
@@ -127,8 +146,6 @@ secrets:
     file: ./deploy_config/secrets/secret_key.txt
   meili_master_key:
     file: ./deploy_config/secrets/meili_master_key.txt
-  mail_credential:
-    file: ./deploy_config/secrets/mail_credential.txt
   mail_password:
     file: ./deploy_config/secrets/mail_password.txt
 

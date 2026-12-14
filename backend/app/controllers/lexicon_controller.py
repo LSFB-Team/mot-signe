@@ -107,21 +107,21 @@ async def upload_sign_to_lexicon(
 
 
 @router.post("/{sign_id}/hide/{group_id}")
-async def change_sign_hide_status(
+async def hide_sign_route(
     current_user: Annotated[UserSchema, Depends(get_current_user)],
     sign_id: str,
     group_id: str,
 ):
-    raise NotImplementedError("This endpoint is not implemented yet.")
+    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Not implemented yet.")
 
 
 @router.post("/{sign_id}/show/{group_id}")
-async def change_sign_hide_status(
+async def show_sign_route(
     current_user: Annotated[UserSchema, Depends(get_current_user)],
     sign_id: str,
     group_id: str,
 ):
-    raise NotImplementedError("This endpoint is not implemented yet.")
+    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Not implemented yet.")
 
 
 @router.get("/is_admin/{lexicon_id}")
@@ -154,7 +154,7 @@ async def get_lexicon_route(
 async def update_lexicon_information_route(
     lexicon_id: str,
     lexicon_info: NewLexiconSchema,
-    current_user: Annotated[UserSchema, Depends(get_current_user_or_none)],
+    current_user: Annotated[UserSchema, Depends(get_current_user)],
     db_session: Annotated[AsyncSession, Depends(get_session)],
 ):
     try:
@@ -269,10 +269,12 @@ async def change_member_status(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=err.message)
     except UnauthorizedLexiconOperationException as err:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=err.message)
+    except ValueError as err:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(err))
 
 
 @router.patch("/{lexicon_id}/refresh_code")
-async def change_member_status(
+async def refresh_invitation_code_route(
     lexicon_id: str,
     db_session: Annotated[AsyncSession, Depends(get_session)],
     current_user: Annotated[UserSchema, Depends(get_current_user)],
@@ -293,7 +295,7 @@ async def change_member_status(
 
 
 @router.patch("/{lexicon_id}/make_private")
-async def change_member_status(
+async def make_lexicon_private_route(
     lexicon_id: str,
     db_session: Annotated[AsyncSession, Depends(get_session)],
     current_user: Annotated[UserSchema, Depends(get_current_user)],

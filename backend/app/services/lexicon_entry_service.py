@@ -1,14 +1,15 @@
+import logging
 from datetime import datetime
-from pathlib import Path
 from typing import Optional
 from uuid import uuid4
 
-import aiofiles
 from fastapi import UploadFile, HTTPException, status
+from fastapi.responses import FileResponse
 from sqlalchemy import select, exists, and_, or_, delete
 from sqlalchemy.orm import joinedload, selectinload
 
-import app.services.download_service as download_service
+import app.media_client as media_client
+import app.video_storage as video_storage
 import app.services.lexicon_service as lexicon_service
 import app.services.user_service as user_service
 import app.services.word_service as word_service
@@ -17,6 +18,7 @@ from app.exceptions import (
     LexiconEntryNotFoundException,
     UnauthorizedLexiconOperationException,
     WordNotFoundException,
+    InvalidVideoException,
 )
 from app.models import LexiconEntry, EntryToLexicon, Lexicon, UserToLexicon
 from app.schemas import (
@@ -27,6 +29,19 @@ from app.schemas import (
     EntryToLexiconSchema,
     LexiconSchema,
 )
+
+
+logger = logging.getLogger(__name__)
+
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+ALLOWED_UPLOAD_EXTENSIONS = {"mp4", "webm", "gif", "webp", "mov", "avi", "mkv"}
+ALLOWED_UPLOAD_MIME_TYPES = {
+    "video/mp4", "video/webm", "image/gif", "image/webp",
+    "video/quicktime", "video/avi", "video/x-msvideo", "video/x-matroska",
+}
+# Every uploaded video is normalized to this format by the media service.
+STORED_EXTENSION = "webm"
+STORED_MIME_TYPE = "video/webm"
 
 
 async def can_access_entry(
@@ -141,33 +156,45 @@ async def get_lexical_entry_from_id(
     return get_entry_schema_from_entity(entry_data, current_user=current_user)
 
 
-def check_video_file(video_file: UploadFile):
-    allowed_extensions = {"mp4", "webm", "gif", "webp", "mov", "avi"}
-    allowed_mimetypes = {"video/mp4", "video/webm", "image/gif", "image/webp", "video/quicktime", "video/avi"}
-    file_extension = video_file.filename.split(".")[-1].lower()
-    mimetype = f"video/{file_extension}"
-    if (video_file.content_type not in allowed_mimetypes) or (file_extension not in allowed_extensions):
+def _bare_mime_type(mime_type: str | None) -> str:
+    """`video/webm;codecs=vp9` -> `video/webm`."""
+    return (mime_type or "").split(";")[0].strip().lower()
+
+
+def check_video_file(video_file: UploadFile) -> None:
+    """
+    Checks the extension, MIME type and size of an uploaded video.
+    The actual content is checked by the media service when it converts the video.
+
+    Raises:
+        HTTPException(400): if the file is not accepted.
+    """
+    # Some clients build the filename from the full MIME type (`video.webm;codecs=vp9`).
+    filename = (video_file.filename or "").split(";")[0]
+    extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if (
+        _bare_mime_type(video_file.content_type) not in ALLOWED_UPLOAD_MIME_TYPES
+        or extension not in ALLOWED_UPLOAD_EXTENSIONS
+    ):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid file format. Only this extensions are allowed: {', '.join(allowed_extensions)}",
+            detail=f"Invalid file format. Only these extensions are allowed: {', '.join(sorted(ALLOWED_UPLOAD_EXTENSIONS))}",
         )
-    if video_file.size > 5 * 1024 * 1024:
+    if video_file.size is not None and video_file.size > MAX_UPLOAD_BYTES:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail="Cannot upload video files bigger than 5MB."
         )
-    return file_extension, mimetype
 
 
-async def save_video_file(video_file: UploadFile, filepath: str):
-    try:
-        async with aiofiles.open(filepath, "wb") as out_file:
-            while content := await video_file.read(1024 * 1024):  # Read file in chunks
-                await out_file.write(content)
-    except Exception as e:
+async def _read_upload(video_file: UploadFile) -> bytes:
+    data = await video_file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to save file video file.",
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Cannot upload video files bigger than 5MB."
         )
+    if not data:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Empty video file.")
+    return data
 
 
 async def upload_new_entry(
@@ -176,30 +203,48 @@ async def upload_new_entry(
     user: UserSchema,
     session: AsyncSession,
 ):
-    file_extension, mimetype = check_video_file(video_file)
-    entry_id = str(uuid4())
-    video_path = f"uploads/{entry_id}.webm"
+    """
+    Creates a new entry from an uploaded video. The video is normalized (WebM VP9,
+    no audio) by the media service before being stored.
+
+    Raises:
+        HTTPException(400): invalid file.
+        InvalidVideoException: the media service could not decode the video.
+        MediaServiceUnavailableException: the media service is down.
+        LexiconNotFoundException: one of the lexicons is not accessible.
+    """
+    check_video_file(video_file)
+    raw_video = await _read_upload(video_file)
 
     # Raise an exception if the user cannot access one of the lexicons or if it does not exist
     lex_memberships = [
         await lexicon_service.get_lexicon_by_id(lexicon_id, session, user)
         for lexicon_id in new_entry.lexicon_ids
     ]
+
+    # Convert before touching the database: a failure leaves nothing behind.
+    try:
+        video = await media_client.convert(
+            raw_video, STORED_EXTENSION, video_file.filename or "video", _bare_mime_type(video_file.content_type)
+        )
+    except InvalidVideoException as err:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid video file.") from err
+
+    entry_id = str(uuid4())
+    video_filename = video_storage.upload_filename(entry_id)
     existing_word_entities, new_word_entities = await word_service.get_or_create_words(
         new_entry.words, session, return_entities=True
     )
     entry_entity = LexiconEntry(
         id=entry_id,
-        video_filename=video_path,
+        video_filename=video_filename,
         gloss=None,
-        mime_type=mimetype,
+        mime_type=STORED_MIME_TYPE,
         created_at=datetime.now(),
         author_id=user.id,
     )
-    for entity in existing_word_entities:
-        entry_entity.words.append(entity)
-    for entity in new_word_entities:
-        entry_entity.words.append(entity)
+    entry_entity.words.extend(existing_word_entities)
+    entry_entity.words.extend(new_word_entities)
     session.add(entry_entity)
     for lex_membership in lex_memberships:
         session.add(
@@ -212,15 +257,13 @@ async def upload_new_entry(
         )
     await session.flush()
     lexical_entry = await get_lexical_entry_from_id(entry_id, user, session)
+
+    await video_storage.save_upload(video_filename, video)
     try:
-        if file_extension == "webm":
-            await save_video_file(video_file, f"static/videos/{video_path}")
-        else:
-            await download_service.convert_uploaded_video(video_file, f"static/videos/{video_path}")
-    except HTTPException:
-        await session.rollback()
+        await session.commit()
+    except BaseException:
+        video_storage.delete_entry_files(entry_id, video_filename)
         raise
-    await session.commit()
     return lexical_entry
 
 
@@ -266,18 +309,45 @@ async def download_lexicon_entry(
     target_extension: str,
     current_user: Optional[UserSchema],
     session: AsyncSession,
-    verbose: bool = False,
-):
-    lexicon_entry: LexiconEntrySchema = await get_lexical_entry_from_id(
-        entry_id, current_user, session
-    )
-    return await download_service.convert_video(
-        video_file_path=Path(f"static/videos/{lexicon_entry.video_filename}"),
-        video_mime_type=lexicon_entry.mime_type,
-        target_extension=target_extension,
-        target_output_path=f"static/videos/converted/{entry_id}.{target_extension}",
-        verbose=verbose,
-    )
+) -> FileResponse:
+    """
+    Returns the video of an entry in the requested format. Conversions are done
+    by the media service and cached in `static/videos/converted/`.
+
+    Raises:
+        LexiconEntryNotFoundException: the entry doesn't exist, isn't accessible or its video is missing.
+        MediaServiceUnavailableException: the media service is down.
+    """
+    try:
+        lexicon_entry: LexiconEntrySchema = await get_lexical_entry_from_id(
+            entry_id, current_user, session
+        )
+    except UnauthorizedLexiconOperationException as err:
+        raise LexiconEntryNotFoundException(err.message) from err
+
+    media_type = media_client.OUTPUT_MEDIA_TYPES[target_extension]
+    download_name = f"{entry_id}.{target_extension}"
+    source = video_storage.source_path(lexicon_entry.video_filename)
+
+    if lexicon_entry.mime_type == media_type and source.suffix.lower() == f".{target_extension}":
+        if not source.is_file():
+            raise LexiconEntryNotFoundException(f"Video file of entry {entry_id} is missing.")
+        return FileResponse(source, media_type=media_type, filename=download_name)
+
+    cached = video_storage.converted_path(entry_id, target_extension)
+    if not cached.is_file():
+        try:
+            data = await video_storage.read_source(lexicon_entry.video_filename)
+        except FileNotFoundError as err:
+            raise LexiconEntryNotFoundException(f"Video file of entry {entry_id} is missing.") from err
+        try:
+            converted = await media_client.convert(data, target_extension, source.name, lexicon_entry.mime_type)
+        except InvalidVideoException as err:
+            # The stored video itself is broken: nothing the client can do about it.
+            logger.error("Stored video of entry %s cannot be converted: %s", entry_id, err.message)
+            raise HTTPException(status_code=500, detail="The video of this entry cannot be converted.") from err
+        await video_storage.write_atomic(cached, converted)
+    return FileResponse(cached, media_type=media_type, filename=download_name)
 
 
 def get_entry_schema_from_entity(
@@ -287,20 +357,26 @@ def get_entry_schema_from_entity(
     current_user: Optional[UserSchema] = None,
     word_scores: dict[str, float] | None = None,
 ):
-    if with_author:
-        author = (
-            user_service.get_user_schema_from_entity(entity.author)
-            if entity.author is not None
-            else None
-        )
+    if with_author and entity.author is not None:
+        author = user_service.get_public_user_schema(entity.author)
     else:
         author = None
     if with_lexicons:
+        admin_lexicon_ids = set()
+        if current_user is not None and current_user.lexicons:
+            admin_lexicon_ids = {
+                membership.lexicon.id
+                for membership in current_user.lexicons
+                if membership.is_admin and membership.lexicon is not None
+            }
         lexicons = [
             EntryToLexiconSchema(
                 approved=entry_to_lexicon_data.approved,
                 rejected_by_admin=entry_to_lexicon_data.rejected_by_admin,
-                lexicon=LexiconSchema.model_validate(entry_to_lexicon_data.lexicon),
+                lexicon=LexiconSchema.from_entity(
+                    entry_to_lexicon_data.lexicon,
+                    with_invitation_code=entry_to_lexicon_data.lexicon_id in admin_lexicon_ids,
+                ),
             )
             for entry_to_lexicon_data in entity.lexicons
         ]
@@ -352,7 +428,7 @@ async def add_word_to_sign_entry(
     lexicon_entry_entity = await get_lexical_entry_from_id(
         entry_id, current_user, session, get_entity=True
     )
-    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity)
+    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity, current_user=current_user)
 
     if not can_user_edit_entry(current_user, lexicon_entry_schema):
         raise UnauthorizedLexiconOperationException(
@@ -361,7 +437,7 @@ async def add_word_to_sign_entry(
     word = await word_service.get_or_create_word(new_word, session, return_entity=True)
     if word not in lexicon_entry_entity.words:
         lexicon_entry_entity.words.append(word)
-    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity)
+    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity, current_user=current_user)
     if commit:
         await session.commit()
     return lexicon_entry_schema
@@ -375,17 +451,17 @@ async def remove_word_from_entry(
     commit: bool = True,
 ) -> LexiconEntrySchema:
     """
-    Associate a new word with a lexicon entry.
+    Remove a word from a lexicon entry.
 
     Raises:
         UnauthorizedLexiconOperationException: If the user does not have permission to edit the entry.
         LexiconEntryNotFoundException: If the entry with the given ID does not exist.
-        WordAlreadyAssociatedException: If the word is already associated with the entry.
+        WordNotFoundException: If the word does not exist.
     """
     lexicon_entry_entity = await get_lexical_entry_from_id(
         entry_id, current_user, session, get_entity=True
     )
-    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity)
+    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity, current_user=current_user)
     if not can_user_edit_entry(current_user, lexicon_entry_schema):
         raise UnauthorizedLexiconOperationException(
             f"User has no permission to edit lexicon entry with id {entry_id}."
@@ -398,8 +474,7 @@ async def remove_word_from_entry(
         if existing_word.id == word.id:
             lexicon_entry_entity.words.remove(existing_word)
             break
-        # await word_service.remove_orphaned_words(session, commit=False) TODO: necessary ?
-    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity)
+    lexicon_entry_schema = get_entry_schema_from_entity(lexicon_entry_entity, current_user=current_user)
     if commit:
         await session.commit()
     return lexicon_entry_schema
@@ -536,10 +611,10 @@ async def delete_lexicon_entry(
     session: AsyncSession,
 ) -> None:
     """
-    Accept a lexicon entry in a lexicon.
+    Delete a lexicon entry (author only), then its video files.
 
     Raises:
-        UnauthorizedLexiconOperationException: If the user does not have permission to edit the entry.
+        UnauthorizedLexiconOperationException: If the user is not the author of the entry.
         LexiconEntryNotFoundException: If the entry with the given ID does not exist.
     """
     lexicon_entry_entity = await get_lexical_entry_from_id(
@@ -548,10 +623,11 @@ async def delete_lexicon_entry(
 
     if lexicon_entry_entity.author_id != current_user.id:
         raise UnauthorizedLexiconOperationException(
-            f"User can only delete their own entries."
+            "User can only delete their own entries."
         )
 
-    # Delete the entry from the database
-    statement = delete(LexiconEntry).where(LexiconEntry.id == lexicon_entry_entity.id)
+    entry_id, video_filename = lexicon_entry_entity.id, lexicon_entry_entity.video_filename
+    statement = delete(LexiconEntry).where(LexiconEntry.id == entry_id)
     await session.execute(statement)
     await session.commit()
+    video_storage.delete_entry_files(entry_id, video_filename)

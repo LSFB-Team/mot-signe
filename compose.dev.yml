@@ -1,0 +1,39 @@
+# Development overrides: a local mail catcher and the media service exposed.
+#
+#   docker compose -f compose.yml -f compose.dev.yml --profile backend up --build
+#
+# - Mailpit catches every email sent by the backend: http://localhost:8025
+# - Media service (ffmpeg conversions) API docs: http://localhost:${MEDIA_PORT:-8001}/docs
+#
+# To run the backend on the host instead, use `--profile database` and set
+# MAIL_HOST=127.0.0.1, MAIL_PORT=1025, MAIL_SECURITY=none and
+# MEDIA_SERVICE_URL=http://127.0.0.1:8001 in backend/.env.
+services:
+  mailpit:
+    image: docker.io/axllent/mailpit:latest
+    container_name: ${PROJECT_NAME}_mailpit
+    profiles: [database, backend, frontend]
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+    networks:
+      - mosi-net
+
+  media:
+    ports:
+      - "${MEDIA_PORT:-8001}:8000"
+    environment:
+      LOG_LEVEL: DEBUG
+
+  backend:
+    depends_on:
+      mailpit:
+        condition: service_started
+    environment:
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      MAIL_SECURITY: none
+      # Mailpit accepts anything: don't log in with the production password.
+      MAIL_PASSWORD_FILE: ""
+      DEBUG: "true"

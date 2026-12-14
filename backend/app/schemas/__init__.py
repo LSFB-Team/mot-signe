@@ -8,6 +8,7 @@ from .lexicon_schema import (
 )
 from .user_schema import (
     UserSchema,
+    PublicUserSchema,
     UserInDBSchema,
     NewUserSchema,
     UpdateUserSchema,
@@ -18,4 +19,3 @@ from .word_schema import WordSchema
 from .lexicon_entry_schema import LexiconEntrySchema, NewLexiconEntrySchema
 from .issue_schema import IssueSchema, NewIssueSchema
 
-from .community_schema import CommunitySchema, CommunityMembershipSchema

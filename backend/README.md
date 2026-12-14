@@ -1,12 +1,10 @@
+# MOSI backend
 
-# How to start the backend
+See [../doc/backend.md](../doc/backend.md).
 
-Use this command : `uvicorn app.main:app --reload`
+Quick start on the host (with the other services running, `docker compose -f compose.yml -f compose.dev.yml --profile database up`):
 
-# Color LSFB dico
-
-#01B1AF$
-
-## Run Tests
-
-python -m pytest
+```sh
+cp .env.example .env
+uvicorn app.main:app --reload
+```

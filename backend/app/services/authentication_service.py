@@ -1,4 +1,4 @@
-from datetime import timedelta, datetime
+from datetime import timedelta, datetime, timezone
 from typing import Annotated
 
 from fastapi import HTTPException, status
@@ -42,7 +42,7 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
     to_encode = data.copy()
     if not expires_delta:
         expires_delta = timedelta(days=2)
-    expire = datetime.utcnow() + expires_delta
+    expire = datetime.now(timezone.utc) + expires_delta
     to_encode.update({"exp": expire, "type": "access"})
     encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
     return encoded_jwt
@@ -90,13 +90,13 @@ async def generate_email_validation_token(
     email: str, expires_delta: timedelta | None = None
 ) -> str:
     """
-    This function generate a token for email validation and send it to the user email.
+    Generates the token sent by email to validate an email address.
     """
     to_encode = {"email": email}
 
     if not expires_delta:
         expires_delta = timedelta(days=2)
-    expire = datetime.utcnow() + expires_delta
+    expire = datetime.now(timezone.utc) + expires_delta
     to_encode.update({"exp": expire, "type": "email_validation"})
     encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
 
@@ -105,7 +105,11 @@ async def generate_email_validation_token(
 
 async def validate_email(token: str, session: AsyncSession) -> None:
     """
-    This function generate a token for email validation and send it to the user email.
+    Marks the account of the email address in the token as validated.
+
+    Raises:
+        JWTError: if the token is invalid or expired.
+        UserNotFoundException: if no user has this email address.
     """
     payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
 
@@ -123,10 +127,12 @@ async def generate_reset_password_token(
     email: str, db_session: AsyncSession, expires_delta: timedelta | None = None
 ) -> str:
     """
-    This function generate a token for email validation and send it to the user email.
-    """
+    Generates a password reset token. It contains the end of the current password
+    hash, so it becomes invalid once the password has changed.
 
-    # Retrieve the first letter of the hashed password
+    Raises:
+        UserNotFoundException: if no user has this email address.
+    """
     user = await get_user_from_username_or_email(
         email, db_session, with_sensitive_data=True
     )
@@ -138,7 +144,7 @@ async def generate_reset_password_token(
 
     if not expires_delta:
         expires_delta = timedelta(days=2)
-    expire = datetime.utcnow() + expires_delta
+    expire = datetime.now(timezone.utc) + expires_delta
     to_encode.update({"exp": expire, "type": "reset_password"})
     encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
 
@@ -149,7 +155,11 @@ async def reset_password(
     token: str, new_password: str, db_session: AsyncSession
 ) -> None:
     """
-    This function generate a token for email validation and send it to the user email.
+    Sets a new password using a token from `generate_reset_password_token`.
+
+    Raises:
+        JWTError: if the token is invalid, expired or already used.
+        UserNotFoundException: if the user doesn't exist anymore.
     """
     payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
 

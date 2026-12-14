@@ -1,5 +1,5 @@
 from typing import Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class LexiconSchema(BaseModel):
@@ -7,11 +7,19 @@ class LexiconSchema(BaseModel):
     name: str = Field(min_length=3, max_length=50)
     description: Optional[str] = None
     source_url: Optional[str] = None
-    invitation_code: str = None
+    # Only given to the administrators of the lexicon.
+    invitation_code: Optional[str] = None
     is_public: bool
 
-    class Config:
-        from_attributes: bool = True
+    model_config = ConfigDict(from_attributes=True)
+
+    @classmethod
+    def from_entity(cls, entity, with_invitation_code: bool) -> "LexiconSchema":
+        """Builds the schema of a `Lexicon` entity, hiding its invitation code unless allowed."""
+        schema = cls.model_validate(entity)
+        if not with_invitation_code:
+            schema.invitation_code = None
+        return schema
 
 
 class NewLexiconSchema(BaseModel):
@@ -19,8 +27,7 @@ class NewLexiconSchema(BaseModel):
     description: Optional[str] = None
     source_url: Optional[str] = None
 
-    class Config:
-        from_attributes: bool = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class LexiconMembershipSchema(BaseModel):
@@ -37,7 +44,7 @@ class LexiconMembershipSchema(BaseModel):
 class SimpleLexiconMembershipSchema(BaseModel):
     is_admin: bool
     is_approved: bool
-    member: Optional["UserSchema"] = None
+    member: Optional["PublicUserSchema"] = None
 
 
 class EntryToLexiconSchema(BaseModel):
@@ -46,7 +53,7 @@ class EntryToLexiconSchema(BaseModel):
     lexicon: Optional[LexiconSchema] = None
 
 
-from app.schemas.user_schema import UserSchema
+from app.schemas.user_schema import UserSchema, PublicUserSchema
 
 LexiconMembershipSchema.model_rebuild()
 SimpleLexiconMembershipSchema.model_rebuild()

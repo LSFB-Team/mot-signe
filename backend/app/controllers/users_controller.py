@@ -1,6 +1,7 @@
+import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status, Body, Query
+from fastapi import APIRouter, Depends, HTTPException, status, Body
 
 from app.database import AsyncSession, get_session
 from app.schemas.user_schema import (
@@ -32,6 +33,8 @@ from app.exceptions import (
 )
 from jose import JWTError
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/users", tags=["Users"])
 
 
@@ -49,12 +52,12 @@ async def new_user_route(
     try:
         user = await create_new_user(new_user, db_session)
 
-        # Generate email verification token
         token = await generate_email_validation_token(user.email)
-
-        # Send email verification
-        await send_mail_validation(token, user.email)
-
+        try:
+            await send_mail_validation(token, user.email)
+        except Exception:
+            # The account exists: the user can ask for a new validation email.
+            logger.exception("Could not send the validation email of user %s.", user.id)
     except UserAlreadyExistsException as err:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=err.message)
     except EmailAdressAlreadyInUseException as err:
@@ -109,7 +112,7 @@ async def validate_email_route(
     """
     try:
         await validate_email(token, db_session)
-    except JWTError as err:
+    except JWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token.",
@@ -174,7 +177,7 @@ async def reset_password_route(
         return {"message": "Password reset successfull."}
     except UserNotFoundException as err:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=err.message)
-    except JWTError as err:
+    except JWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token.",

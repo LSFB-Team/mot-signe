@@ -19,6 +19,15 @@ class UserSchema(BaseModel):
     email_verified: bool
 
 
+class PublicUserSchema(BaseModel):
+    """What other users may see about a user (no email, no memberships)."""
+
+    id: str
+    username: str
+    firstname: Optional[str] = None
+    lastname: Optional[str] = None
+
+
 class UserInDBSchema(UserSchema):
     hashed_password: str
 

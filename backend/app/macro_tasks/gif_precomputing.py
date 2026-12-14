@@ -1,30 +1,39 @@
-import os
-from pathlib import Path
+"""
+Precomputes the GIF version of every entry, so that the first download is instant.
+
+Usage (from backend/, with the media service running):
+    python -m app.macro_tasks.gif_precomputing
+"""
+import asyncio
 
 from sqlalchemy import select
 from tqdm import tqdm
 
-from app.database import async_session
-from app.models.lexicon_entry_model import LexiconEntry
-from app.services import download_service
+import app.media_client as media_client
+import app.video_storage as video_storage
+from app.database import async_session_factory
+from app.exceptions import InvalidVideoException
+from app.models import LexiconEntry
 
 
 async def precompute_gif_files():
-    print("Precompute missing gif files...")
-    async with async_session() as session:
-        statement = select(LexiconEntry)
-        entries = (await session.scalars(statement)).all()
-        for lexicon_entry in tqdm(list(entries)):
-            video_path = Path(f"static/videos/{lexicon_entry.video_filename}")
-            gif_path = f"static/videos/gif/{lexicon_entry.id}.gif"
-            if not os.path.isfile(video_path):
-                continue
-            if os.path.isfile(gif_path):
-                continue
-            await download_service.convert_video(
-                video_file_path=video_path,
-                video_mime_type=lexicon_entry.mime_type,
-                target_extension='gif',
-                target_output_path=f"static/videos/converted/{lexicon_entry.id}.gif",
-            )
-    print("Gif precomputation finished.")
+    async with async_session_factory() as session:
+        entries = (await session.scalars(select(LexiconEntry))).all()
+    failed = 0
+    for entry in tqdm(entries):
+        gif_path = video_storage.converted_path(entry.id, "gif")
+        if gif_path.is_file():
+            continue
+        try:
+            data = await video_storage.read_source(entry.video_filename)
+            gif = await media_client.convert(data, "gif", entry.video_filename, entry.mime_type)
+        except (FileNotFoundError, InvalidVideoException) as err:
+            failed += 1
+            tqdm.write(f"Entry {entry.id} ({entry.video_filename}): {err!r}")
+            continue
+        await video_storage.write_atomic(gif_path, gif)
+    print(f"GIF precomputation finished ({failed} failures).")
+
+
+if __name__ == "__main__":
+    asyncio.run(precompute_gif_files())
